@@ -10,7 +10,7 @@ function Intro() {
 
   return (
     <section id="intro"
-      className={`w-full py-16 px-4 transition-opacity intro-section duration-1000 ease-out ${
+      className={`w-full py-16 px-4 transition-opacity duration-1000 ease-out ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

@@ -7,28 +7,22 @@ html, body {
     scrollbar-width: 0%;-ms-overflow-style: none;
     overflow-x: hidden;
 }
-.intro-section {
+#intro {
     position: relative;
     max-width: 100%;
     min-height: 100vh;
-    background-color: red;
-    // background-image: url("/src/assets/intro-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-    border: 15px;
-    z-index: 10;
+    background-image: url("/src/assets/intro-bg.png");
+    background-size: 100% 100%;
 }
-.intro-section::before {
+#intro::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgba(13, 27, 42, 0.6); // overlay bleu nuit
+    background-color: rgba(13, 27, 42, 0.6);
     z-index: 0;
 }
   
-.intro-section > * {
+#intro > * {
     position: relative;
     z-index: 1;
 }

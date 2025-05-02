@@ -6,20 +6,15 @@ html, body {
   overflow-x: hidden;
 }
 
-.intro-section {
+#intro {
   position: relative;
   max-width: 100%;
   min-height: 100vh;
-  background-color: red;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: scroll;
-  border: 15px;
-  z-index: 10;
+  background-image: url("/src/assets/intro-bg.png");
+  background-size: 100% 100%;
 }
 
-.intro-section::before {
+#intro::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -27,7 +22,7 @@ html, body {
   z-index: 0;
 }
 
-.intro-section > * {
+#intro > * {
   position: relative;
   z-index: 1;
 }
