@@ -15,10 +15,10 @@ function Intro() {
       }`}
     >
       <div className="max-w-3xl mx-auto text-center">
-        <h1 className="text-4xl md:text-6xl font-title text-[#0D1B2A] mb-6">
+        <h1 className="text-4xl md:text-6xl font-title mb-6 text-rouge-ambre">
           Un voyage sonore au cœur des traditions vikings
         </h1>
-        <p className="text-lg md:text-xl font-body text-[#0D1B2A]">
+        <p className="text-lg md:text-xl font-body text-linear-intro">
           Náttmál Festival t'invite à une immersion totale dans l’univers nordique. Musiques tribales, danses anciennes, rituels oubliés… Entre fjords et tambours, ressens le souffle des dieux.
         </p>
       </div>

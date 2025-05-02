@@ -13,7 +13,7 @@ function App() {
   const [activePage, setActivePage] = useState("accueil");
 
   return (
-    <div className="bg-bleu-nuit/90 relative min-h-screen z-0">
+    <div className="relative min-h-screen z-0">
       <Header activePage={activePage} setActivePage={setActivePage} />
 
       <main> {/* pour compenser le header fixe */}
