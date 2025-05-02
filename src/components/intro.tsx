@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 function Intro() {
   const [visible, setVisible] = useState(false);
@@ -10,18 +11,35 @@ function Intro() {
 
   return (
     <section id="intro"
-      className={`w-full py-16 px-4 transition-opacity duration-1000 ease-out ${
+      className={`w-full py-16 px-4 transition-opacity duration-1000 intro-content ease-out ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="max-w-3xl mx-auto text-center">
-        <h1 className="text-4xl md:text-6xl font-title mb-6 text-rouge-ambre">
+      <motion.div 
+        className="max-w-3xl mx-auto text-center h-full intro-content bg-bleu-ciel/40 rounded-md"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <motion.h1
+          className="text-4xl md:text-7xl font-title mb-6 text-rouge-ambre"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
+        >
           Un voyage sonore au cœur des traditions vikings
-        </h1>
-        <p className="text-lg md:text-xl font-body text-linear-intro">
-          Náttmál Festival t'invite à une immersion totale dans l’univers nordique. Musiques tribales, danses anciennes, rituels oubliés… Entre fjords et tambours, ressens le souffle des dieux.
-        </p>
-      </div>
+        </motion.h1>
+        <motion.p
+          className="text-lg md:text-2xl font-body text-linear-intro"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.9 }}
+        >
+          Náttmál Festival t'invite à une immersion totale dans l’univers nordique.
+          Musiques tribales, danses anciennes, rituels oubliés… Entre fjords et tambours, ressens le souffle des dieux.
+        </motion.p>
+
+      </motion.div>
     </section>
   );
 }
