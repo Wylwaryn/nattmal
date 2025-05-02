@@ -1,0 +1,9 @@
+@use "./variables" as *;
+
+@function get-color($name) {
+  $value: map-get($colors, $name);
+  @if $value == null {
+    @error "Couleur inconnue : #{$name}";
+  }
+  @return $value;
+}

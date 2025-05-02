@@ -1,0 +1,8 @@
+@use "functions" as *;
+
+@mixin radial-bg($from-name, $to-name, $cutoff: 68%) {
+    $from: get-color($from-name);
+    $to: get-color($to-name);
+  
+    background-image: radial-gradient(#{$from} 0%, #{$to} #{$cutoff});
+  }  

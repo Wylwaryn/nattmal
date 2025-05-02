@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "Les Cerfs",
+    "type": "Association",
+    "description": "Organisation belge spécialisée dans la reconstitution de la vie quotidienne en Scandinavie à l’époque viking, incluant l’artisanat, la cuisine et les jeux traditionnels.",
+    "website":"Association - Les Cerfs",
+    "url": "https://www.cerfs.be/",
+    "picture": "../src/assets/logoLesCerfs.png"
+  },
+  {
+    "id": 2,
+    "name": "Les Loups de Flandre",
+    "type": "Association",
+    "description": "Groupe français représentant les incursions vikings entre 800 et 900, avec démonstrations de vie de camp et savoir-faire artisanal.",
+    "website":"Association - les Loups de Flandres",
+    "url": "https://www.histoire-association.eu/les-loups-de-flandre",
+    "picture": "../src/assets/logoLesLoupsDeFlandre.png"
+  },
+  {
+    "id": 3,
+    "name": "Vika Lag",
+    "type": "Association",
+    "description": "Troupe scandinave mettant en avant le tissage, la broderie et les jouets traditionnels dans un cadre historique du IXe au Xe siècle.",
+    "website":"Pas de site à ce jour",
+    "url": "#",
+    "picture": "../src/assets/logoVikaLag.png"
+  },
+  {
+    "id": 4,
+    "name": "Njordvik",
+    "type": "Association",
+    "description": "Caravane de marchands reconstituant le commerce scandinave du Xe siècle, avec présentation d’épices, bijoux, soie, et objets précieux.",
+    "website":"Association - Njordvik",
+    "url": "https://njordvik.fr/",
+    "picture": "../src/assets/logoNjordvik.png"
+  },
+  {
+    "id": 5,
+    "name": "CMTN",
+    "type": "Association",
+    "description": "l'Organisation Connaissance des Musiques Traditionnelles Nordique est dédiée à la tradition musical nordique.",
+    "website":"Association - Connaissance des Musiques Traditionnelles Nordiques",
+    "url": "https://cmtn-scandinavie.fr/",
+    "picture": "../src/assets/logoCMTN.png"
+  },
+  {
+    "id": 6,
+    "name": "Midgard Historisk Verksted",
+    "type": "Association",
+    "description": "Collectif norvégien valorisant le travail artisanal du bois et du cuir, ainsi que la fabrication de jouets éducatifs inspirés de l’époque viking.",
+    "website":"Pas de site à ce jour",
+    "url": "#",
+    "picture": "../src/assets/logoMHV.png"
+  },
+  {
+    "id": 7,
+    "name": "Nordweg",
+    "type": "Association",
+    "description": "Association franco-belge axée sur les échanges commerciaux, la cuisine viking et les objets du quotidien lors de marchés historiques.",
+    "website":"Pas de site à ce jour",
+    "url": "#",
+    "picture": "../src/assets/logoNordweg.png"
+  },
+  {
+    "id": 8,
+    "name": "Le Clan Havn",
+    "type": "Association",
+    "description": "Troupe française de reconstitution mettant en scène l’artisanat textile, la forge, la sculpture et des jeux anciens dans un campement viking.",
+    "website":"Pas de site à ce jour",
+    "url": "#",
+    "picture": "../src/assets/logoLeClanHavn.png"
+  },
+  {
+    "id": 9,
+    "name": "Draugar Vinland",
+    "type": "Association",
+    "description": "Groupe de passionnés recréant la vie de camp, les rituels, l’artisanat et les activités ludiques de la Scandinavie médiévale.",
+    "website":"Pas de site à ce jour",
+    "url": "#",
+    "picture": "../src/assets/logoDraugarVinland.png"
+  }
+]

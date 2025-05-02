@@ -1,0 +1,186 @@
+[
+  {
+    "id": 1,
+    "name": "Atelier de fabrication de bijoux nordiques",
+    "category": "Atelier",
+    "scene": "Midgard",
+    "schedule": "Jeudi 10h00 - 12h30",
+    "picture": "../src/assets/atelierBijoux.png"
+  },
+  {
+    "id": 2,
+    "name": "Atelier de tissage viking",
+    "category": "Atelier",
+    "scene": "Vanaheim",
+    "schedule": "Jeudi 14h00 - 16h00",
+    "picture": "../src/assets/atelierTissage.png"
+  },
+  {
+    "id": 3,
+    "name": "Démonstration de joutes vikings",
+    "category": "Reconstitutions historiques",
+    "scene": "Asgard",
+    "schedule": "Jeudi 16h30 - 18h30",
+    "picture": "../src/assets/reconstitutionJoutes.png"
+  },
+  {
+    "id": 4,
+    "name": "Concert : Danheim",
+    "category": "Musique",
+    "scene": "Muspelheim",
+    "schedule": "Jeudi 21h30 - 23h00",
+    "picture": "../src/assets/danheim.png"
+  },
+  {
+    "id": 5,
+    "name": "Concert : Faun",
+    "category": "Musique",
+    "scene": "Midgard",
+    "schedule": "Jeudi 23h30 - 01h00",
+    "picture": "../src/assets/faun.png"
+  },
+  {
+    "id": 6,
+    "name": "DJ Set : DJ Fimbul",
+    "category": "Musique",
+    "scene": "Helheim",
+    "schedule": "Vendredi 01h00 - 06h00",
+    "picture": "../src/assets/djSet.png"
+  },
+  {
+    "id": 7,
+    "name": "Atelier runes et calligraphie viking",
+    "category": "Atelier",
+    "scene": "Vanaheim",
+    "schedule": "Vendredi 10h00 - 12h30",
+    "picture": "../src/assets/atelierCalligraphie.png"
+  },
+  {
+    "id": 8,
+    "name": "Atelier de fabrication de boucliers",
+    "category": "Atelier",
+    "scene": "Jotunheim",
+    "schedule": "Vendredi 10h00 - 12h30",
+    "picture": "../src/assets/atelierArmes.png"
+  },
+  {
+    "id": 9,
+    "name": "Frøyadans - Démonstration de danse folklorique scandinave",
+    "category": "Danse",
+    "scene": "Alfheim",
+    "schedule": "Vendredi 14h00 - 16h00",
+    "picture": "../src/assets/danseFolklorique.png"
+  },
+  {
+    "id": 10,
+    "name": "Combat d’honneur entre clans",
+    "category": "Reconstitutions historiques",
+    "scene": "Asgard",
+    "schedule": "Vendredi 16h30 - 18h30",
+    "picture": "../src/assets/reconstitutionDuel.png"
+  },
+  {
+    "id": 11,
+    "name": "Grand Spectacle : Mythes et Légendes Nordiques",
+    "category": "Spectacle",
+    "scene": "Valhalla",
+    "schedule": "Vendredi 20h30 - 23h00",
+    "picture": "../src/assets/spectacleMythes.png"
+  },
+  {
+    "id": 12,
+    "name": "Concert : Skáld",
+    "category": "Musique",
+    "scene": "Niflheim",
+    "schedule": "Vendredi 23h30 - 01h00",
+    "picture": "../src/assets/skald.png"
+  },
+  {
+    "id": 13,
+    "name": "DJ Set : DJ Fimbul",
+    "category": "Musique",
+    "scene": "Helheim",
+    "schedule": "Samedi 01h00 - 06h00",
+    "picture": "../src/assets/djSet.png"
+  },
+  {
+    "id": 14,
+    "name": "Atelier de cuisine viking",
+    "category": "Atelier",
+    "scene": "Midgard",
+    "schedule": "Samedi 10h00 - 12h30",
+    "picture": "../src/assets/atelierCuisine.png"
+  },
+  {
+    "id": 15,
+    "name": "Démonstration de combat viking",
+    "category": "Reconstitutions historiques",
+    "scene": "Asgard",
+    "schedule": "Samedi 14h00 - 16h00",
+    "picture": "../src/assets/reconstitutionBataille.png"
+  },
+  {
+    "id": 16,
+    "name": "Reconstitution d'une cérémonie de mariage viking",
+    "category": "Reconstitutions historiques",
+    "scene": "Asgard",
+    "schedule": "Samedi 16h30 - 18h30",
+    "picture": "../src/assets/reconstitutionMariage.png"
+  },
+  {
+    "id": 17,
+    "name": "Grand Spectacle : L’Appel des Dieux",
+    "category": "Spectacle",
+    "scene": "Valhalla",
+    "schedule": "Samedi 20h30 - 23h00",
+    "picture": "../src/assets/spectacleDieux.png"
+  },
+  {
+    "id": 18,
+    "name": "Concert : Heilung",
+    "category": "Musique",
+    "scene": "Jotunheim",
+    "schedule": "Samedi 23h30 - 01h00",
+    "picture": "../src/assets/heilung.png"
+  },
+  {
+    "id": 19,
+    "name": "DJ Set : DJ Fimbul",
+    "category": "Musique",
+    "scene": "Helheim",
+    "schedule": "Dimanche 01h00 - 06h00",
+    "picture": "../src/assets/djSet.png"
+  },
+  {
+    "id": 20,
+    "name": "Atelier de fabrication de tuniques vikings",
+    "category": "Atelier",
+    "scene": "Midgard",
+    "schedule": "Dimanche 10h00 - 12h30",
+    "picture": "../src/assets/atelierTunique.png"
+  },
+  {
+    "id": 21,
+    "name": "Démonstration de danses guerrières nordiques",
+    "category": "Danse",
+    "scene": "Alfheim",
+    "schedule": "Dimanche 14h30 - 16h30",
+    "picture": "../src/assets/danseGueriere.png"
+  },
+  {
+    "id": 22,
+    "name": "Initiation aux danses guerrières scandinaves",
+    "category": "Danse",
+    "scene": "Alfheim",
+    "schedule": "Dimanche 16h30 - 18h30",
+    "picture": "../src/assets/danseGueriere.png"
+  },
+  {
+    "id": 23,
+    "name": "Concert : Nytt Land",
+    "category": "Musique",
+    "scene": "Vanaheim",
+    "schedule": "Dimanche 22h30 - 00h00",
+    "picture": "../src/assets/nyttLand.png"
+  }
+]

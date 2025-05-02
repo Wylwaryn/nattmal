@@ -1,0 +1,18 @@
+<svg width="1033" height="1033" viewBox="0 0 1033 1033" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1359.4" height="47.0381" transform="matrix(0.707137 -0.707077 0.707137 0.707077 19.1633 980.449)" fill="url(#paint0_radial_49_2)"/>
+<rect width="47.0381" height="1359.4" transform="matrix(0.707137 -0.707077 0.707137 0.707077 19.1633 52.5087)" fill="url(#paint1_radial_49_2)"/>
+<path d="M1013.76 1013.76L980.354 1013.68L1013.68 980.358L1013.76 1013.76Z" fill="#C04C3B"/>
+<path d="M19.2408 19.2822L52.4888 19.3023L19.2609 52.5274L19.2408 19.2822Z" fill="#C04C3B"/>
+<path d="M1013.65 19.3054L1013.72 52.6772L980.279 19.2393L1013.65 19.3054Z" fill="#C04C3B"/>
+<path d="M19.1789 1013.68L19.2333 980.405L52.4522 1013.62L19.1789 1013.68Z" fill="#C04C3B"/>
+<defs>
+<radialGradient id="paint0_radial_49_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(679.7 23.519) rotate(90) scale(23.519 679.7)">
+<stop offset="0.524038" stop-color="#C28840"/>
+<stop offset="1" stop-color="#C04C3B"/>
+</radialGradient>
+<radialGradient id="paint1_radial_49_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.519 679.7) rotate(90) scale(679.7 23.519)">
+<stop offset="0.524038" stop-color="#C28840"/>
+<stop offset="1" stop-color="#C04C3B"/>
+</radialGradient>
+</defs>
+</svg>
