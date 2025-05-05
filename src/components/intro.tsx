@@ -11,12 +11,12 @@ function Intro() {
 
   return (
     <section id="intro"
-      className={`w-full py-16 px-4 transition-opacity duration-1000 intro-content ease-out ${
+      className={`bg-transparent w-full py-16 px-4 transition-opacity duration-1000 intro-content ease-out ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
       <motion.div 
-        className="max-w-3xl mx-auto text-center h-full intro-content bg-bleu-ciel/40 rounded-md"
+        className="max-w-3xl mx-auto text-center h-full intro-content rounded-md"
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}

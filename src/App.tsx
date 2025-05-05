@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/header";
 import Home from "./pages/home";
+import NextFestival from "./pages/next-fetival";
 import './App.css'
 
 // Faux composants de page (tu peux les remplacer plus tard)
@@ -11,18 +12,53 @@ const Contact = () => <div className="p-6 text-center">📞 Contact</div>;
 
 function App() {
   const [activePage, setActivePage] = useState("accueil");
+  useEffect(() => {
+    const path = window.location.pathname.replace("/", "");
+    if (path) setActivePage(path);
+
+    const handlePopState = () => {
+      const newPath = window.location.pathname.replace("/", "");
+      setActivePage(newPath || "accueil");
+    };
+  
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+  useEffect(() => {
+    // Toujours remettre le scroll tout en haut, même avec une ancre
+    window.scrollTo({ top: 0, behavior: "instant" });
+  
+    // Puis si une ancre est présente, scroll vers l’élément après un petit délai
+    const anchor = window.location.hash;
+    if (anchor) {
+      const el = document.querySelector(anchor);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 300);
+      }
+    }
+  }, [activePage]);
+
+  const navigate = (path: string) => {
+    const [page] = path.split("#");
+    setActivePage(page);
+    window.history.pushState({}, "", `/${path}`);
+  };
+  
 
   return (
     <div className="relative min-h-screen z-0">
-      <Header activePage={activePage} setActivePage={setActivePage} />
+        <Header activePage={activePage} setActivePage={navigate} />
 
-      <main> {/* pour compenser le header fixe */}
-        {activePage === "accueil" && <Home />}
-        {activePage === "festival" && <Festival />}
-        {activePage === "galeries" && <Galeries />}
-        {activePage === "infos" && <Infos />}
-        {activePage === "contact" && <Contact />}
-      </main>
+        <main> {/* pour compenser le header fixe */}
+          {activePage === "accueil" && <Home onNavigate={navigate} />}
+          {activePage === "next-festival" && <NextFestival />}
+          {activePage === "festival" && <Festival />}
+          {activePage === "galeries" && <Galeries />}
+          {activePage === "infos" && <Infos />}
+          {activePage === "contact" && <Contact />}
+        </main>
     </div>
   );
 }

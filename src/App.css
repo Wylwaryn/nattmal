@@ -10,6 +10,15 @@ body::-webkit-scrollbar {
   display: none;
 }
 
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
 body {
   font-family: "Eagle Lake";
 }
@@ -32,11 +41,11 @@ body::before {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url("/src/assets/intro-bg.png");
+  background-image: url("/src/assets/intro.png");
   background-size: cover;
   background-position: center;
   z-index: -1;
-  opacity: 0.4;
+  opacity: 0.6;
   filter: grayscale(10%) blur(2px);
   pointer-events: none;
   animation: slow-zoom 15s ease-in-out infinite;
@@ -51,8 +60,30 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
 }
 
 .bg-radial-header {
-  background-image: radial-gradient(#4A68A1 0%, #0D1B2A 68%);
+  background-image: radial-gradient(circle at center, rgb(74, 104, 161) 0%, rgb(13, 27, 42) 75%);
   width: 100%;
+}
+
+.bg-radial-dore {
+  background-image: radial-gradient(circle at center, rgba(194, 136, 64, 0.8) 0%, rgb(194, 136, 64) 40%);
+}
+
+.buttons-sections {
+  background-image: radial-gradient(circle at center, rgba(194, 136, 64, 0.65) 0%, rgb(194, 136, 64) 80%);
+  border: 2px solid;
+  border-color: rgb(13, 27, 42);
+}
+.buttons-sections:hover {
+  background-image: radial-gradient(circle at center, rgba(192, 76, 59, 0.7) 0%, rgb(194, 136, 64) 80%);
+}
+
+.buttons-infos {
+  background-image: radial-gradient(circle at center, rgba(95, 114, 97, 0.65) 0%, rgb(13, 27, 42) 60%);
+  border: 3px solid;
+  border-color: rgb(74, 104, 161);
+}
+.buttons-infos:hover {
+  background-image: radial-gradient(circle at center, rgba(13, 27, 42, 0.65) 0%, rgb(95, 114, 97) 80%);
 }
 
 .intro-content {
@@ -65,14 +96,21 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
 }
 
 .text-linear-intro {
-  background-image: linear-gradient(to bottom, #C04C3B, #5C4033);
+  background-image: linear-gradient(to bottom, rgb(192, 76, 59), rgb(92, 64, 51));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
 .text-radial-intro {
-  background-image: radial-gradient(circle at center, #C28840, #C04C3B);
+  background-image: radial-gradient(circle at center, rgb(194, 136, 64), rgb(192, 76, 59));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.text-radial-rouge {
+  background-image: radial-gradient(circle at center, rgba(192, 76, 59, 0.7), rgb(192, 76, 59));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;

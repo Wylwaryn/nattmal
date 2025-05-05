@@ -9,8 +9,7 @@ interface HeaderProps {
   
 
 const Header = ({ setActivePage, activePage }: HeaderProps) => {
-  const [isOpen, 
-    setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const { transform, isScrolling } = useScrollHeader(headerRef, false);
 

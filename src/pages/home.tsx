@@ -1,14 +1,18 @@
 import Intro from "../components/intro"
-// import Festivals from "../components/festivals"
+import Festivals from "../components/festivals"
 // import Partners from "../components/partners"
 // import TicketsOffice from "../components/tickets"
 
-function Home() {
+interface HomeProps {
+    onNavigate: (page: string) => void;
+  }
+
+function Home({ onNavigate }: HomeProps) {
     return (
         <>
-            <div id="home" >
+            <div id="home">
                 <Intro />
-            {/* <Festivals />      // 2. Accès infos + galerie (nouveau composant) */}
+                <Festivals onNavigate={onNavigate} />
             {/* <TicketsOffice /> */}
             {/* <Partners /> */}
             </div>
