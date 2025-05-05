@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import Header from "./components/header";
 import Home from "./pages/home";
-import NextFestival from "./pages/next-fetival";
+import NextFestival from "./pages/next-festival";
+import CarteInteractive from "./pages/interactive-map";
 import './App.css'
 
 // Faux composants de page (tu peux les remplacer plus tard)
@@ -53,7 +54,8 @@ function App() {
 
         <main> {/* pour compenser le header fixe */}
           {activePage === "accueil" && <Home onNavigate={navigate} />}
-          {activePage === "next-festival" && <NextFestival />}
+          {activePage === "next-festival" && <NextFestival onNavigate={navigate} />}
+          {activePage === "map" && <CarteInteractive />}
           {activePage === "festival" && <Festival />}
           {activePage === "galeries" && <Galeries />}
           {activePage === "infos" && <Infos />}

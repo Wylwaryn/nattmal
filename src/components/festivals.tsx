@@ -10,7 +10,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
     return (
         <section
             id="festivals"
-            className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-gris-granit"
+            className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-vert-sapin"
         >
             {/* Bloc 1 : Accès au festival */}
             <div
@@ -48,7 +48,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 1, ease: "easeOut" }}
-                    className="text-3xl md:text-4xl font-title text-center text-radial-rouge">
+                    className="text-4xl md:text-5xl font-title text-center text-brun-chene">
                     Prochain festival
                 </motion.h2>
 
@@ -61,7 +61,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm rounded-xl p-6 shadow-lg flex flex-col justify-between">
                         <div>
-                            <h3 className="text-2xl font-title mb-4 text-radial-rouge">Artistes</h3>
+                            <h3 className="text-3xl font-title mb-4 text-brun-chene">Artistes</h3>
                             <Artists preview />
                             <p className="text-base font-body text-white/90">
                             Un aperçu des groupes et musiciens invités pour cette édition.
@@ -86,7 +86,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                         transition={{ duration: 0.6, ease: "easeOut" }}
                         className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm rounded-xl p-6 shadow-lg flex flex-col justify-between">
                         <div>
-                            <h3 className="text-2xl font-title mb-4 text-radial-rouge">Programmation</h3>
+                            <h3 className="text-3xl font-title mb-4 text-brun-chene">Programmation</h3>
                             <Programmation preview />
                             <p className="text-base font-body text-white/90">
                             Les moments forts du festival : concerts, ateliers, rituels...

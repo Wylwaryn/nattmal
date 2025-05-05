@@ -5,7 +5,7 @@ interface ArtistsProps {
   }
   
 
-function Artists({ preview }: ArtistsProps) {
+const Artists = ({ preview }: ArtistsProps) => {
     const visibleArtists = preview ? artistsList.slice(0, 3) : artistsList;
 
     // Animation "preview"

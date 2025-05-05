@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-function Intro() {
+const Intro = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -11,20 +11,20 @@ function Intro() {
 
   return (
     <section id="intro"
-      className={`bg-transparent w-full py-16 px-4 transition-opacity duration-1000 intro-content ease-out ${
+      className={`bg-transparent w-full py-16 px-4 transition-opacity duration-1000 intro-content ease-out min-h-screen ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
       <motion.div 
         className="max-w-3xl mx-auto text-center h-full intro-content rounded-md"
         initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
         <motion.h1
           className="text-4xl md:text-7xl font-title mb-6 text-rouge-ambre"
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
         >
           Un voyage sonore au cœur des traditions vikings
@@ -32,7 +32,7 @@ function Intro() {
         <motion.p
           className="text-lg md:text-2xl font-body text-linear-intro"
           initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.9 }}
         >
           Náttmál Festival t'invite à une immersion totale dans l’univers nordique.

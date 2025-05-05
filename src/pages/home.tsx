@@ -7,7 +7,7 @@ interface HomeProps {
     onNavigate: (page: string) => void;
   }
 
-function Home({ onNavigate }: HomeProps) {
+const Home = ({ onNavigate }: HomeProps) => {
     return (
         <>
             <div id="home">

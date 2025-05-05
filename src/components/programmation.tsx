@@ -4,7 +4,7 @@ interface ProgrammationProps {
     preview?: boolean;
   }
 
-function Programmation({ preview }: ProgrammationProps) {
+const Programmation = ({ preview }: ProgrammationProps) => {
     const visibleProgram = preview ? programList.slice(0, 2) : programList;
 
     const previewAnim = {

@@ -84,6 +84,7 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
 }
 .buttons-infos:hover {
   background-image: radial-gradient(circle at center, rgba(13, 27, 42, 0.65) 0%, rgb(95, 114, 97) 80%);
+  border-color: rgb(13, 27, 42);
 }
 
 .intro-content {
@@ -153,5 +154,45 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   bottom: clamp(2px, 0.4vw, 4px);
   right: clamp(2px, 0.4vw, 4px);
   border-left: none;
+  border-top: none;
+}
+
+#festivals {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 80vh;
+  margin-inline: auto;
+  box-sizing: border-box;
+  border: clamp(1px, 0.3vw, 2px) solid rgba(13, 27, 42, 0.4);
+  border-radius: clamp(4px, 1vw, 8px);
+  box-shadow: inset 0 0 0 clamp(2px, 0.4vw, 4px) rgba(13, 27, 42, 0.15), 0 0 clamp(8px, 1vw, 16px) rgba(13, 27, 42, 0.1);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+  overflow: hidden;
+}
+
+#festivals::before,
+#festivals::after {
+  content: "";
+  position: absolute;
+  width: clamp(24px, 5vw, 40px);
+  height: clamp(24px, 5vw, 40px);
+  border: clamp(1px, 0.3vw, 2px) solid rgba(13, 27, 42, 0.5);
+  z-index: 1;
+}
+
+#festivals::before {
+  top: clamp(2px, 0.4vw, 4px);
+  right: clamp(2px, 0.4vw, 4px);
+  border-left: none;
+  border-bottom: none;
+}
+
+#festivals::after {
+  bottom: clamp(2px, 0.4vw, 4px);
+  left: clamp(2px, 0.4vw, 4px);
+  border-right: none;
   border-top: none;
 }/*# sourceMappingURL=App.css.map */
