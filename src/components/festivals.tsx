@@ -8,18 +8,14 @@ interface FestivalProps {
 
 const Festivals = ({ onNavigate }: FestivalProps) => {
     return (
-        <motion.section
+        <section
             id="festivals"
-            initial={{ opacity: 0, y: 0 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
             className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-gris-granit"
         >
             {/* Bloc 1 : Accès au festival */}
             <div
                 id="acces-festival"
-                className="w-full flex flex-col md:flex-row items-center justify-center gap-16"
+                className="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-16"
             >
                 {/* Lien vers infos pratiques */}
                 <motion.button
@@ -28,7 +24,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 1, ease: "easeInOut" }}
-                    className="min-w-64 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections"
+                    className="min-w-40 sm:min-w-64 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections"
                     >
                     Infos pratiques
                 </motion.button>
@@ -39,7 +35,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 1, ease: "easeInOut" }}
-                    className="min-w-64 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections"
+                    className="min-w-40 sm:min-w-64 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections"
                     >
                     Galerie
                 </motion.button>
@@ -108,7 +104,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                     </motion.div>
                 </motion.div>
             </motion.div>
-        </motion.section>
+        </section>
     );
 }
 

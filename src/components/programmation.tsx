@@ -31,7 +31,7 @@ function Programmation({ preview }: ProgrammationProps) {
             <ul
                 className={
                     preview
-                      ? "flex flex-wrap justify-center gap-4 px-4"
+                      ? "flex flex-wrap justify-center gap-4 sm:px-4"
                       : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
                   }
             >
@@ -42,8 +42,8 @@ function Programmation({ preview }: ProgrammationProps) {
                     key={program.id} 
                     className={
                         preview 
-                            ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-4 w-72 overflow-auto"
-                            : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-4 min-w-72 overflow-auto"
+                            ? "flex flex-col items-center border-2 border-cuivre text-center text-bleu-ciel bg-bleu-nuit rounded-xl p-4 w-36 sm:w-44 xl:w-60 2xl:w-72 overflow-auto"
+                            : "flex flex-col items-center border-2 border-cuivre text-center text-bleu-ciel bg-bleu-nuit rounded-xl p-4 min-w-72 overflow-auto"
                     }
                 >
                     <img src={program.picture} alt={program.name} className="w-full h-auto mb-2 rounded" />

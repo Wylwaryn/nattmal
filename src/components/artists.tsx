@@ -35,7 +35,7 @@ function Artists({ preview }: ArtistsProps) {
             <ul 
                 className={
                     preview
-                      ? "flex flex-wrap justify-center gap-4 px-4 mt-20"
+                      ? "flex flex-wrap justify-center gap-4 px-4 xl:mt-20"
                       : "flex gap-6 overflow-x-auto px-4 py-2 scrollbar-hide bg-brun-chene/40"
                   }
             >
@@ -45,7 +45,7 @@ function Artists({ preview }: ArtistsProps) {
                     whileInView={anim.animate}
                     key={artist.id} 
                     className={preview 
-                        ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-36 sm:w-40"
+                        ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-24 sm:w-40"
                         : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 min-w-36 sm:w-40"
                     }
                 >
