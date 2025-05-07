@@ -1,60 +1,158 @@
-import programList from "../data/programmation.json";
+import { useState } from "react";
 import { motion } from "framer-motion";
-interface ProgrammationProps {
-    preview?: boolean;
+import programList from "../data/programmation.json";
+
+// Utilisé pour transformer "Vendredi 16h30 - 18h30"
+const dayMap: Record<string, number> = {
+  Jeudi: 17,
+  Vendredi: 18,
+  Samedi: 19,
+  Dimanche: 20,
+};
+
+function parseSchedule(schedule: string): [Date | null, Date | null] {
+  const match = schedule.match(/(\w+) (\d{1,2})h(\d{2}) - (\d{1,2})h(\d{2})/);
+  if (!match) return [null, null];
+  const [, dayName, h1, m1, h2, m2] = match;
+  const day = dayMap[dayName];
+  if (!day) return [null, null];
+
+  const start = new Date(2025, 6, day, parseInt(h1), parseInt(m1));
+  const end = new Date(2025, 6, day, parseInt(h2), parseInt(m2));
+
+  // 👉 Corrige si la fin est "le lendemain"
+  if (end <= start) {
+    end.setDate(end.getDate() + 1);
   }
 
-const Programmation = ({ preview }: ProgrammationProps) => {
-    const visibleProgram = preview ? programList.slice(0, 2) : programList;
-
-    const previewAnim = {
-        initial: { opacity: 0, scale: 0.8 },
-        animate: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
-      };
-    
-      // Animation "complète"
-      const fullAnim = {
-        initial: { opacity: 0, scale:0.8 },
-        animate: { opacity: 1, scale:1, transition: { duration: 1, ease: "easeOut" } },
-      };
-    
-      const anim = preview ? previewAnim : fullAnim;
-
-    return (
-        <section className="py-12"
-                id="programmation">
-            {!preview && (
-                <h2 className="text-center text-cuivre text-4xl md:text-6xl font-title mb-12 text-rouge-ambre">
-                    PROGRAMME
-                </h2>
-            )}
-            <ul
-                className={
-                    preview
-                      ? "flex flex-wrap justify-center gap-4 sm:px-4"
-                      : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
-                  }
-            >
-                {visibleProgram.map((program) => (
-                <motion.li 
-                    initial={anim.initial}
-                    whileInView={anim.animate}
-                    key={program.id} 
-                    className={
-                        preview 
-                            ? "flex flex-col items-center border-2 border-cuivre text-center text-bleu-ciel bg-bleu-nuit rounded-xl p-4 w-36 sm:w-44 xl:w-60 2xl:w-72 overflow-auto"
-                            : "flex flex-col items-center border-2 border-cuivre text-center text-bleu-ciel bg-bleu-nuit rounded-xl p-4 min-w-72 overflow-auto"
-                    }
-                >
-                    <img src={program.picture} alt={program.name} className="w-full h-auto mb-2 rounded" />
-                    <p className="font-bold text-center">{program.name}</p>
-                    <p className="text-sm">Scène : {program.scene}</p>
-                    <p className="text-sm">Horaire : {program.schedule}</p>
-                </motion.li>
-                ))}
-            </ul>
-        </section>
-    )
+  return [start, end];
 }
 
-export default Programmation
+function getTimeSlot(date: Date): string {
+  const hour = date.getHours();
+  if (hour < 12) return "Matin";
+  if (hour < 18) return "Après-midi";
+  if (hour < 21) return "Soir";
+  return "Nuit";
+}
+  
+interface Props {
+    sceneName?: string;
+    preview?: boolean;
+  }
+  
+
+const Programmation = ({ sceneName, preview }: Props) => {
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedScene, setSelectedScene] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState("");
+
+
+  const now = new Date(2025, 6, 17, 23, 45); // remplace par new Date() en prod
+
+  const categories = Array.from(new Set(programList.map((p) => p.category)));
+  const scenes = Array.from(new Set(programList.map((p) => p.scene)));
+  const slots = ["Matin", "Après-midi", "Soir", "Nuit"];
+
+  const filtered = programList.filter((event) => {
+    const [start, end] = parseSchedule(event.schedule);
+    if (!start || !end || now > end) return false;
+
+
+    if (sceneName && event.scene !== sceneName) return false;
+    if (selectedScene && event.scene !== selectedScene) return false;
+    if (selectedCategory && event.category !== selectedCategory) return false;
+    if (selectedSlot && getTimeSlot(start) !== selectedSlot) return false;
+
+    return true;
+  });
+  const finalList = preview ? filtered.slice(0, 2) : filtered;
+  const isFullView = !preview && !sceneName;
+  return (
+    <section className="py-12" id="programmation">
+      {isFullView && (
+        <h2 className="text-center text-rouge-ambre text-4xl font-title mb-8">
+          PROGRAMME
+        </h2>
+      )}
+
+      {!sceneName && (
+        <div className="flex flex-wrap justify-center gap-4 mb-6">
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          >
+            <option value="">Par catégorie</option>
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
+
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedScene}
+            onChange={(e) => setSelectedScene(e.target.value)}
+          >
+            <option value="">Par scène</option>
+            {scenes.map((scene) => (
+              <option key={scene} value={scene}>{scene}</option>
+            ))}
+          </select>
+
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedSlot}
+            onChange={(e) => setSelectedSlot(e.target.value)}
+          >
+            <option value="">Par horaire</option>
+            {slots.map((slot) => (
+              <option key={slot} value={slot}>{slot}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <ul
+        className={
+          preview
+            ? "flex flex-wrap justify-center gap-4 sm:px-4"
+            : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
+        }
+      >
+        {finalList.map((event) => {
+          const [start, end] = parseSchedule(event.schedule);
+          const isNow = start && end && now >= start && now <= end;
+
+          return(
+            <motion.li
+              key={event.id}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              className={
+                preview
+                  ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
+                  : "min-w-48 text-center sm:min-w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
+              }
+            >
+              <img src={event.picture} alt={event.name} className="rounded mb-2" />
+              <h3 className="font-bold">{event.name}</h3>
+              {isNow && (
+                <span className="text-xs text-green-400 font-semibold">🟢 En cours</span>
+              )}
+              <p className="text-sm">Scène : {event.scene}</p>
+              <p className="text-sm">Horaire : {event.schedule}</p>
+            </motion.li>
+          );
+        })}
+        {filtered.length === 0 && (
+          <li className="text-center text-gray-400 italic">
+            Aucun événement correspondant.
+          </li>
+        )}
+      </ul>
+    </section>
+  );
+};
+
+export default Programmation;

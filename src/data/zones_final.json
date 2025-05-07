@@ -1,7 +1,7 @@
 [
   {
     "id": "entree-1",
-    "name": "Entrée 1",
+    "name": "Entrée NO",
     "x": 41,
     "y": 276,
     "zoneType": "entree",
@@ -9,7 +9,7 @@
   },
   {
     "id": "entree-2",
-    "name": "Entrée 2",
+    "name": "Entrée SO",
     "x": 109,
     "y": 507,
     "zoneType": "entree",
@@ -17,7 +17,7 @@
   },
   {
     "id": "entree-3",
-    "name": "Entrée 3",
+    "name": "Entrée SE",
     "x": 343,
     "y": 480,
     "zoneType": "entree",
@@ -25,7 +25,7 @@
   },
   {
     "id": "entree-4",
-    "name": "Entrée 4",
+    "name": "Entrée E",
     "x": 332,
     "y": 202,
     "zoneType": "entree",
@@ -33,7 +33,7 @@
   },
   {
     "id": "entree-5",
-    "name": "Entrée 5",
+    "name": "Entrée N",
     "x": 288,
     "y": 146,
     "zoneType": "entree",
@@ -164,7 +164,7 @@
     "name": "kids place",
     "x": 129,
     "y": 303,
-    "zoneType": "espace enfants",
+    "zoneType": "kids",
     "info": "Animations pour enfants"
   },
   {
@@ -172,7 +172,7 @@
     "name": "Snacks",
     "x": 183,
     "y": 322,
-    "zoneType": "pour manger",
+    "zoneType": "snack",
     "info": "Snacks & boissons"
   },
   {

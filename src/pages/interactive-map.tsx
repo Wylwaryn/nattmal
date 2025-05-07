@@ -1,8 +1,9 @@
+import { useState, useRef } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import zones from "../data/zones_final.json";
 import mapImage from "../assets/map-festival.png";
 import CheckboxFilter from "../components/map-filter";
-import { useFestivalFilters } from "../hook/useFestivalFilters";
+import ZoneInfoPanel from "../components/zoneInfoPanel";
 
 interface Zone {
   id: string;
@@ -13,15 +14,42 @@ interface Zone {
   info: string;
 }
 
-const CarteInteractive = () => {
-  const { filters, /*toggleFilter*/ } = useFestivalFilters();
-  const visibleZones = zones.filter((zone) =>
-  filters.zoneType.length === 0 || filters.zoneType.includes(zone.zoneType)
-);
+const categories = [
+  { label: "Entrées", value: "entree" },
+  { label: "Scènes", value: "scene" },
+  { label: "Toilettes", value: "toilette" },
+  { label: "Snacks", value: "snack" },
+  { label: "Enfants", value: "kids" },
+  { label: "Souvenirs", value: "boutique" },
+];
 
+const CarteInteractive = () => {
+  const [filters, setFilters] = useState<string[]>([]);
+  const [selectedZone, setSelectedZone] = useState<Zone | null>(null);
+  const infoRef = useRef<HTMLDivElement | null>(null);
+
+  const toggleFilter = (value: string) => {
+    setFilters((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
+    );
+  };
+
+  const visibleZones = zones.filter(
+    (zone) => filters.length === 0 || filters.includes(zone.zoneType)
+  );
+  const handleZoneClick = (zone: Zone) => {
+    setSelectedZone(zone);
+    setTimeout(() => {
+      infoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100); // petite attente pour que l'encart soit monté dans le DOM
+  };
   return (
-    <section className="flex flex-col relative w-full h-[600] bg-gris-granit items-center rounded-xl shadow-lg overflow-hidden">
-      <CheckboxFilter />
+    <section className="flex flex-col relative w-full min-h-[600px] items-center rounded-xl shadow-lg overflow-hidden">
+      <CheckboxFilter
+        filters={filters}
+        onToggleFilter={toggleFilter}
+        categories={categories}
+      />
       <TransformWrapper
         initialScale={1}
         minScale={0.5}
@@ -30,17 +58,17 @@ const CarteInteractive = () => {
         doubleClick={{ disabled: true }}
       >
         <TransformComponent wrapperClass="w-full h-full">
-        <svg viewBox="0 0 400 600" width="400" height="600" className="block">
+          <svg viewBox="0 0 400 600" width="400" height="600" className="block mb-6">
             <image
-                href={mapImage}
-                x="0"
-                y="0"
-                width="400"                
-                height="600"
-                preserveAspectRatio="none"
+              href={mapImage}
+              x="0"
+              y="0"
+              width="400"
+              height="600"
+              preserveAspectRatio="none"
             />
             {visibleZones.map((zone: Zone) => (
-              <g key={zone.id} >
+              <g key={zone.id} onClick={() => handleZoneClick(zone)}>
                 <circle
                   cx={zone.x}
                   cy={zone.y}
@@ -63,8 +91,13 @@ const CarteInteractive = () => {
           </svg>
         </TransformComponent>
       </TransformWrapper>
+      {selectedZone && (
+        <div ref={infoRef}>
+          <ZoneInfoPanel zone={selectedZone} onClose={() => setSelectedZone(null)} />
+        </div>
+      )}
     </section>
   );
-}
+};
 
-export default CarteInteractive
+export default CarteInteractive;

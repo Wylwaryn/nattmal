@@ -16,19 +16,18 @@ const NextFestival = ({onNavigate}: NextFestivalProps) => {
       <h1 className="w-full text-radial-rouge text-5xl text-center border-rouge-ambre border-2 py-6 rounded-lg">
         Infos du prochain festival
       </h1>
-      <Artists />
-      <Programmation />
       <motion.button
         onClick={() => onNavigate("map")}
         initial={{ opacity: 0, x: 80 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 1, ease: "easeInOut" }}
-        className="min-w-40 sm:min-w-64 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections"
+        className="w-48 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections mx-auto"
       >
-          Cartes interactive
+          Carte interactive
       </motion.button>
-      {/* <CarteInteractive /> */}
+      <Artists />
+      <Programmation />
     </section>
   );
 }

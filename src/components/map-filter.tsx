@@ -1,25 +1,21 @@
-import { useFestivalFilters } from "../hook/useFestivalFilters";
+interface Props {
+  filters: string[];
+  onToggleFilter: (value: string) => void;
+  categories: { label: string; value: string }[];
+}
 
-const categories = [
-  { label: "Entrées", value: "entree" },
-  { label: "Scènes", value: "scene" },
-  { label: "Toilettes", value: "toilette" },
-  { label: "Snacks", value: "snack" },
-  { label: "Enfants", value: "kids" },
-  { label: "Souvenirs", value: "souvenir" },
-];
-
-const CheckboxFilter = () => {
-  const { filters, toggleFilter } = useFestivalFilters();
-
+const CheckboxFilter = ({ filters, onToggleFilter, categories }: Props) => {
   return (
-    <div className="flex flex-wrap gap-4 mb-6">
+    <div className="flex flex-wrap gap-4 my-6 p-4 bg-brun-chene rounded-lg">
       {categories.map((cat) => (
-        <label key={cat.value} className="flex items-center gap-2 text-sm font-medium text-white">
+        <label
+          key={cat.value}
+          className="flex items-center gap-2 text-sm font-medium text-white"
+        >
           <input
             type="checkbox"
-            checked={filters.zoneType.includes(cat.value)}
-            onChange={() => toggleFilter("zoneType", cat.value)}
+            checked={filters.includes(cat.value)}
+            onChange={() => onToggleFilter(cat.value)}
             className="accent-cuivre"
           />
           {cat.label}
