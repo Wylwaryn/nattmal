@@ -1,7 +1,6 @@
 import Artists from "../components/artists";
 import Programmation from "../components/programmation";
 import { motion } from "framer-motion";
-// import CarteInteractive from "../components/interactive-map";
 
 interface NextFestivalProps {
   onNavigate: (page: string) => void;
