@@ -41,7 +41,7 @@ body::before {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-image: url("/src/assets/intro.png");
+  background-image: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)), url("/src/assets/intro.png");
   background-size: cover;
   background-position: center;
   z-index: -1;
