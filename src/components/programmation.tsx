@@ -30,9 +30,9 @@ function parseSchedule(schedule: string): [Date | null, Date | null] {
 
 function getTimeSlot(date: Date): string {
   const hour = date.getHours();
-  if (hour < 12) return "Matin";
-  if (hour < 18) return "Après-midi";
-  if (hour < 21) return "Soir";
+  if (8 <= hour && hour < 12) return "Matin";
+  if (12 <= hour && hour < 17) return "Après-midi";
+  if (17 <= hour && hour < 22) return "Soir";
   return "Nuit";
 }
   
@@ -48,11 +48,17 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const [selectedSlot, setSelectedSlot] = useState("");
 
 
-  const now = new Date(2025, 6, 17, 23, 45); // remplace par new Date() en prod
+  const now = new Date(2025, 6, 17, 10, 45); // remplace par new Date() en prod
 
   const categories = Array.from(new Set(programList.map((p) => p.category)));
   const scenes = Array.from(new Set(programList.map((p) => p.scene)));
-  const slots = ["Matin", "Après-midi", "Soir", "Nuit"];
+  const slots = [
+    { label: "Matin 8 - 12", value: "Matin" },
+    { label: "Après-midi 12 - 17", value: "Après-midi" },
+    { label: "Soir 17 - 22", value: "Soir" },
+    { label: "Nuit 22 - 8", value: "Nuit" }
+  ];
+  
 
   const filtered = programList.filter((event) => {
     const [start, end] = parseSchedule(event.schedule);
@@ -69,9 +75,9 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const finalList = preview ? filtered.slice(0, 2) : filtered;
   const isFullView = !preview && !sceneName;
   return (
-    <section className="py-12" id="programmation">
+    <section className="py-4 sm:py-8 lg:py-12" id="programmation">
       {isFullView && (
-        <h2 className="text-center text-rouge-ambre text-4xl font-title mb-8">
+        <h2 className="text-center text-rouge-ambre text-4xl lg:text-6xl font-title mb-8">
           PROGRAMME
         </h2>
       )}
@@ -107,7 +113,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
           >
             <option value="">Par horaire</option>
             {slots.map((slot) => (
-              <option key={slot} value={slot}>{slot}</option>
+              <option key={slot.value} value={slot.value}>{slot.label}</option>
             ))}
           </select>
         </div>
@@ -116,7 +122,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
       <ul
         className={
           preview
-            ? "flex flex-wrap justify-center gap-4 sm:px-4"
+            ? "flex flex-row justify-center gap-4 sm:px-4"
             : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
         }
       >
@@ -132,7 +138,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
               className={
                 preview
                   ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
-                  : "min-w-48 text-center sm:min-w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
+                  : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
               }
             >
               <img src={event.picture} alt={event.name} className="rounded mb-2" />

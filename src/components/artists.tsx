@@ -25,10 +25,10 @@ const Artists = ({ preview }: ArtistsProps) => {
     return (
         <section
             id="artists"
-            className="py-12"
+            className="py-4 sm:py-8 lg:py-12"
         >
             {!preview && (
-                <h2 className="text-center text-cuivre text-4xl md:text-6xl font-title mb-12 text-rouge-ambre">
+                <h2 className="text-center text-cuivre text-4xl md:text-6xl font-title mb-2 sm:mb-12 text-rouge-ambre">
                     ARTISTES
                 </h2>
             )}
@@ -45,7 +45,7 @@ const Artists = ({ preview }: ArtistsProps) => {
                     whileInView={anim.animate}
                     key={artist.id} 
                     className={preview 
-                        ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-24 sm:w-40"
+                        ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-20 sm:w-40"
                         : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 min-w-36 sm:w-40"
                     }
                 >

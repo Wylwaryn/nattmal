@@ -52,14 +52,14 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                     Prochain festival
                 </motion.h2>
 
-                <motion.div className="flex flex-col md:flex-row gap-8 w-full">
+                <motion.div className="flex flex-col lg:flex-row gap-8 w-full">
                     {/* Carte Artistes */}
                     <motion.div 
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm rounded-xl p-6 shadow-lg flex flex-col justify-between">
+                        className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm rounded-xl lg:w-1/2 p-6 shadow-lg flex flex-col justify-between">
                         <div>
                             <h3 className="text-3xl font-title mb-4 text-brun-chene">Artistes</h3>
                             <Artists preview />
@@ -84,7 +84,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm rounded-xl p-6 shadow-lg flex flex-col justify-between">
+                        className="flex-1 bg-bleu-ciel/30 backdrop-blur-sm lg:w-1/2 rounded-xl p-6 shadow-lg flex flex-col justify-between">
                         <div>
                             <h3 className="text-3xl font-title mb-4 text-brun-chene">Programmation</h3>
                             <Programmation preview />
