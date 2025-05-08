@@ -1,0 +1,24 @@
+[
+    {
+      "id": 1,
+      "name": "Pass Journée",
+      "description": "Accès à une journée au choix du festival.",
+      "price": 20,
+      "picture": "../src/assets/dayPass.png"
+    },
+    {
+      "id": 2,
+      "name": "Pass Week-end",
+      "description": "Accès au samedi et dimanche du festival.",
+      "price": 35,
+      "picture": "../src/assets/wePass.png"
+    },
+    {
+      "id": 3,
+      "name": "Pass Festival",
+      "description": "Accès aux 4 jours du festival.",
+      "price": 59,
+      "picture": "../src/assets/fullPass.png"
+    }
+  ]
+  

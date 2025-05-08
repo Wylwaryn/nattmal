@@ -87,6 +87,17 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   border-color: rgb(13, 27, 42);
 }
 
+.buttons-buy {
+  background-image: radial-gradient(circle at center, rgba(141, 153, 174, 0.8) 0%, rgb(194, 136, 64) 100%);
+  border: 3px solid;
+  border-color: rgb(141, 153, 174);
+  color: rgb(0, 0, 0);
+}
+.buttons-buy:hover {
+  background-image: radial-gradient(circle at center, rgba(194, 136, 64, 0.8) 0%, rgb(141, 153, 174) 100%);
+  border-color: rgb(194, 136, 64);
+}
+
 .intro-content {
   background-color: rgba(141, 153, 174, 0.5);
   padding: clamp(1rem, 3vw, 2rem);
