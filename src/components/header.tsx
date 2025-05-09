@@ -44,7 +44,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         transform,
         transition: isScrolling ? 'none' : 'transform 800ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className="static top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-ciel min-h-20"
+      className="sticky top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-ciel min-h-20"
     >
       {/* Colonne 1 : Logo */}
       <div className="flex items-center h-min-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">

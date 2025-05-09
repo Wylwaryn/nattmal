@@ -2,7 +2,8 @@ import { useState } from "react";
 import Intro from "../components/intro";
 import Festivals from "../components/festivals";
 import TicketsOffice from "../components/ticketsOffice";
-import PurchasePage from "../components/purchasePage"; // on le crée après
+import PurchasePage from "../components/purchasePage";
+import Partners from "../components/parteners";
 
 import tickets from "../data/pass.json";
 
@@ -30,6 +31,7 @@ const Home = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
         {selectedTicket && (
           <PurchasePage ticket={selectedTicket} onBack={handleBack} />
         )}
+        <Partners />
       </div>
     </>
   );
