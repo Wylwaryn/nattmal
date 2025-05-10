@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 export type FilterState = {
-  zoneType: string[];     // ex: "scene", "toilettes", "snack"
-  scene: string[];        // noms des scènes (Valhalla, Midgard...)
-  horaire: string[];      // ex: "Matin", "Après-midi", "Soir"
-  categorie: string[];    // ateliers, concerts, etc.
+  zoneType: string[]; // ex: "scene", "toilettes", "snack"
+  scene: string[]; // noms des scènes (Valhalla, Midgard...)
+  horaire: string[]; // ex: "Matin", "Après-midi", "Soir"
+  categorie: string[]; // ateliers, concerts, etc.
 };
 
 const defaultFilters: FilterState = {

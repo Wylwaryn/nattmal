@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 const useScrollSpy = (sectionIds: string[], offset = 0) => {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -6,7 +6,7 @@ const useScrollSpy = (sectionIds: string[], offset = 0) => {
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
 
-    sectionIds.forEach(id => {
+    sectionIds.forEach((id) => {
       const element = document.getElementById(id);
       if (!element) return;
 
@@ -27,7 +27,7 @@ const useScrollSpy = (sectionIds: string[], offset = 0) => {
     });
 
     return () => {
-      observers.forEach(observer => observer.disconnect());
+      observers.forEach((observer) => observer.disconnect());
     };
   }, [sectionIds, offset]);
 
