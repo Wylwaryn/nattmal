@@ -15,8 +15,8 @@ const TicketsOffice = ({ onBuy }: Props) => {
         {tickets.map((ticket) => (
           <motion.div
             key={ticket.id}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="bg-bleu-nuit rounded-xl shadow-lg max-w-xs p-6 flex flex-col items-center text-bleu-ciel"
           >

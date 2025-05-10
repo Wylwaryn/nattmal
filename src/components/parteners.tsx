@@ -13,11 +13,11 @@ const Partners = () => {
     <section id="partners" className="py-16 px-4 bg-parchemin-chaud">
       <h2 className="text-center text-3xl lg:text-6xl text-brun-chene font-title mb-12">Partenaires</h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4 max-w-6xl mx-auto">
+      <div className="flex flex-wrap gap-4 max-w-6xl mx-auto justify-center">
         {partners.map((partner) => (
           <motion.button
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             key={partner.id}
             layoutId={`partner-${partner.id}`}
@@ -31,7 +31,7 @@ const Partners = () => {
                 });
                 setSelectedPartner(partner);
               }}              
-            className="bg-white rounded-lg overflow-hidden p-2 hover:scale-105 transition-transform"
+            className="bg-white rounded-lg overflow-hidden p-2 max-w-20 sm:max-w-40"
           >
             <img
               src={partner.picture}

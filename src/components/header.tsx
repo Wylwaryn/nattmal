@@ -44,10 +44,10 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
           ? "none"
           : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className="sticky top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-nuit min-h-20"
+      className="fixed top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-nuit min-h-20 lg:max-h-20"
     >
       {/* Colonne 1 : Logo */}
-      <div className="flex items-center h-min-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">
+      <div className="flex items-center h-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">
         <button
           onClick={() => {
             setActivePage("accueil");
@@ -59,20 +59,20 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
           <img
             src={Logo}
             alt="Logo du festival"
-            className="w-full h-auto p-2 rounded-full"
+            className="w-auto max-h-20 p-2 rounded-full"
           />
         </button>
       </div>
 
       {/* Colonne 2 : Titre */}
-      <div className="flex items-center justify-end h-min-20 basis-8/12 sm:basis-7/12 lg:basis-6/12">
+      <div className="flex items-center justify-end max-h-20 basis-8/12 sm:basis-7/12 lg:basis-6/12">
         <h1 className="text-md sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
         </h1>
       </div>
 
       {/* Colonne 3 : Bouton burger */}
-      <div className="flex items-center justify-end h-min-20 basis-1/12 sm:basis-4/12 lg:hidden">
+      <div className="flex items-center justify-end max-h-20 basis-1/12 sm:basis-4/12 lg:hidden">
         <button
           className="lg:hidden p-2"
           onClick={() => setIsOpen((prev) => !prev)}
@@ -133,14 +133,14 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            setActivePage("festival");
+            setActivePage("actualités");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
-            activePage === "festival" ? "text-brun-chene underline" : ""
+            activePage === "actualités" ? "text-brun-chene underline" : ""
           }`}
         >
-          Le Festival
+          Actualités
         </button>
         <button
           onClick={() => {

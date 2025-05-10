@@ -7,7 +7,7 @@ import './App.css'
 import Footer from "./components/footer";
 
 // Faux composants de page (tu peux les remplacer plus tard)
-const Festival = () => <div className="p-6 text-center">🎉 Page du festival</div>;
+const Actualités = () => <div className="p-6 text-center">🎉 Page des actualités</div>;
 const Galeries = () => <div className="p-6 text-center">🖼️ Page des galeries</div>;
 const Infos = () => <div className="p-6 text-center">ℹ️ Infos pratiques</div>;
 const Contact = () => <div className="p-6 text-center">📞 Contact</div>;
@@ -53,11 +53,11 @@ function App() {
     <div className="relative min-h-screen z-0">
         <Header activePage={activePage} setActivePage={navigate} />
 
-        <main> {/* pour compenser le header fixe */}
+        <main className="pt-20">
           {activePage === "accueil" && <Home onNavigate={navigate} />}
           {activePage === "next-festival" && <NextFestival onNavigate={navigate} />}
           {activePage === "map" && <CarteInteractive />}
-          {activePage === "festival" && <Festival />}
+          {activePage === "actualités" && <Actualités />}
           {activePage === "galeries" && <Galeries />}
           {activePage === "infos" && <Infos />}
           {activePage === "contact" && <Contact />}

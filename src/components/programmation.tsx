@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import programList from "../data/programmation.json";
+import useIsMobile from "../hook/useIsMobile";
 
 // Utilisé pour transformer "Vendredi 16h30 - 18h30"
 const dayMap: Record<string, number> = {
@@ -68,7 +69,12 @@ const Programmation = ({ sceneName, preview }: Props) => {
 
     return true;
   });
-  const finalList = preview ? filtered.slice(0, 2) : filtered;
+  const isMobile = useIsMobile();
+  const finalList = preview
+    ? isMobile
+      ? filtered.slice(0, 1)
+      : filtered.slice(0, 2)
+    : filtered;
   const isFullView = !preview && !sceneName;
   return (
     <section className="py-4 sm:py-8 lg:py-12" id="programmation">
