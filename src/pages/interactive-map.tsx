@@ -58,7 +58,12 @@ const CarteInteractive = () => {
         doubleClick={{ disabled: true }}
       >
         <TransformComponent wrapperClass="w-full h-full">
-          <svg viewBox="0 0 400 600" width="400" height="600" className="block mb-6">
+          <svg
+            viewBox="0 0 400 600"
+            width="400"
+            height="600"
+            className="block mb-6"
+          >
             <image
               href={mapImage}
               x="0"
@@ -93,7 +98,10 @@ const CarteInteractive = () => {
       </TransformWrapper>
       {selectedZone && (
         <div ref={infoRef}>
-          <ZoneInfoPanel zone={selectedZone} onClose={() => setSelectedZone(null)} />
+          <ZoneInfoPanel
+            zone={selectedZone}
+            onClose={() => setSelectedZone(null)}
+          />
         </div>
       )}
     </section>

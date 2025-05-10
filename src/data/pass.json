@@ -1,24 +1,23 @@
 [
-    {
-      "id": 1,
-      "name": "Pass Journée",
-      "description": "Accès à une journée au choix du festival.",
-      "price": 18,
-      "picture": "../src/assets/dayPass.png"
-    },
-    {
-      "id": 2,
-      "name": "Pass Week-end",
-      "description": "Accès au samedi et dimanche du festival.",
-      "price": 30,
-      "picture": "../src/assets/wePass.png"
-    },
-    {
-      "id": 3,
-      "name": "Pass Festival",
-      "description": "Accès aux 4 jours du festival.",
-      "price": 55,
-      "picture": "../src/assets/fullPass.png"
-    }
-  ]
-  
+  {
+    "id": 1,
+    "name": "Pass Journée",
+    "description": "Accès à une journée au choix du festival.",
+    "price": 18,
+    "picture": "../src/assets/dayPass.png"
+  },
+  {
+    "id": 2,
+    "name": "Pass Week-end",
+    "description": "Accès au samedi et dimanche du festival.",
+    "price": 30,
+    "picture": "../src/assets/wePass.png"
+  },
+  {
+    "id": 3,
+    "name": "Pass Festival",
+    "description": "Accès aux 4 jours du festival.",
+    "price": 55,
+    "picture": "../src/assets/fullPass.png"
+  }
+]

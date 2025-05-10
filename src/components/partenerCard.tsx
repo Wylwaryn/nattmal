@@ -9,17 +9,16 @@ interface Props {
 }
 
 const PartnerCard = ({ partner, onClose, origin }: Props) => {
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-          if (e.key === "Escape") onClose();
-        };
-      
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-      }, [onClose]);
-      
-    if (!origin) return null;
-      
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  if (!origin) return null;
 
   // Calculs pour scale + translate
   const targetWidth = 384; // valeur logique pour max-w-md (~24rem)

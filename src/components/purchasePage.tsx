@@ -208,7 +208,10 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                       value={names[i]?.split(" ")[0] || ""}
                       onChange={(e) => {
                         const lastName = names[i]?.split(" ")[1] || "";
-                        handleNameChange(i, `${e.target.value} ${lastName}`.trim());
+                        handleNameChange(
+                          i,
+                          `${e.target.value} ${lastName}`.trim()
+                        );
                       }}
                       className="flex-1 p-2 rounded bg-white text-black"
                       required
@@ -219,7 +222,10 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                       value={names[i]?.split(" ")[1] || ""}
                       onChange={(e) => {
                         const firstName = names[i]?.split(" ")[0] || "";
-                        handleNameChange(i, `${firstName} ${e.target.value}`.trim());
+                        handleNameChange(
+                          i,
+                          `${firstName} ${e.target.value}`.trim()
+                        );
                       }}
                       className="flex-1 p-2 rounded bg-white text-black"
                       required

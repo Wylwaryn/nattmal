@@ -10,7 +10,7 @@ const Partners = () => {
 
 
   return (
-    <section id="partners" className="py-16 px-4 bg-Papyrus-use">
+    <section id="partners" className="py-16 px-4 bg-parchemin-chaud">
       <h2 className="text-center text-3xl lg:text-6xl text-brun-chene font-title mb-12">Partenaires</h2>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4 max-w-6xl mx-auto">

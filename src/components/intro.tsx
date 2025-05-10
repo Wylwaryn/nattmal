@@ -10,12 +10,13 @@ const Intro = () => {
   }, []);
 
   return (
-    <section id="intro"
+    <section
+      id="intro"
       className={`bg-transparent w-full py-16 px-4 transition-opacity duration-1000 ease-out min-h-screen ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <motion.div 
+      <motion.div
         className="max-w-3xl mx-auto text-center h-full intro-content rounded-md"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -35,13 +36,13 @@ const Intro = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.9 }}
         >
-          Náttmál Festival t'invite à une immersion totale dans l’univers nordique.
-          Musiques tribales, danses anciennes, rituels oubliés… Entre fjords et tambours, ressens le souffle des dieux.
+          Náttmál Festival t'invite à une immersion totale dans l’univers
+          nordique. Musiques tribales, danses anciennes, rituels oubliés… Entre
+          fjords et tambours, ressens le souffle des dieux.
         </motion.p>
-
       </motion.div>
     </section>
   );
-}
+};
 
 export default Intro;

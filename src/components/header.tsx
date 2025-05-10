@@ -1,12 +1,11 @@
-import { useState, useRef, useEffect } from 'react';
-import useScrollHeader from '../hook/useScrollHeader';
-import Logo from '../assets/logo.png';
+import { useState, useRef, useEffect } from "react";
+import useScrollHeader from "../hook/useScrollHeader";
+import Logo from "../assets/logo.png";
 
 interface HeaderProps {
-    setActivePage: (page: string) => void;
-    activePage: string;
-  }
-  
+  setActivePage: (page: string) => void;
+  activePage: string;
+}
 
 const Header = ({ setActivePage, activePage }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,23 +16,22 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') 
-        setIsOpen(false);
+      if (e.key === "Escape") setIsOpen(false);
     };
 
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (target.closest('button, nav')) return;
-      
+      if (target.closest("button, nav")) return;
+
       setIsOpen(false);
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
 
@@ -42,25 +40,27 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
       ref={headerRef}
       style={{
         transform,
-        transition: isScrolling ? 'none' : 'transform 800ms cubic-bezier(0.22, 1, 0.36, 1)',
+        transition: isScrolling
+          ? "none"
+          : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className="sticky top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-ciel min-h-20"
+      className="sticky top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-nuit min-h-20"
     >
       {/* Colonne 1 : Logo */}
       <div className="flex items-center h-min-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">
         <button
-            onClick={() => {
-                setActivePage("accueil");
-                setIsOpen(false);
-            }}
-            className="flex items-center h-full w-full"
-            aria-label="Retour à l'accueil"
+          onClick={() => {
+            setActivePage("accueil");
+            setIsOpen(false);
+          }}
+          className="flex items-center h-full w-full"
+          aria-label="Retour à l'accueil"
         >
-            <img
-                src={Logo}
-                alt="Logo du festival"
-                className="w-full h-auto p-2 rounded-full"
-            />
+          <img
+            src={Logo}
+            alt="Logo du festival"
+            className="w-full h-auto p-2 rounded-full"
+          />
         </button>
       </div>
 
@@ -75,17 +75,36 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
       <div className="flex items-center justify-end h-min-20 basis-1/12 sm:basis-4/12 lg:hidden">
         <button
           className="lg:hidden p-2"
-          onClick={() => 
-            setIsOpen(prev => !prev)}
+          onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Toggle menu"
         >
           {isOpen ? (
-            <svg className="w-6 h-6 text-cuivre-dore" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="w-6 h-6 text-brun-chene"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           ) : (
-            <svg className="w-6 h-6 text-cuivre-dore" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              className="w-6 h-6 text-brun-chene"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           )}
         </button>
@@ -95,56 +114,66 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
       <nav
         id="main-nav"
         className={`
-          w-full ${isOpen ? 'flex' : 'hidden'} 
+          w-full ${isOpen ? "flex" : "hidden"} 
           flex-col items-center gap-4 py-4 font-subtitle
-          text-bleu-ciel md:text-sm xl:text-lg
+          text-bleu-nuit md:text-sm xl:text-lg
           lg:flex lg:flex-row lg:justify-end lg:items-center lg:w-auto lg:bg-transparent lg:py-0 lg:basis-5/12
         `}
       >
-        <button onClick={() => { 
-            setActivePage("accueil"); 
-            setIsOpen(false); }} 
-            className={`subtitle hover:text-cuivre-dore ${
-            activePage === "accueil" ? "text-cuivre-dore underline" : ""
-        }`}
+        <button
+          onClick={() => {
+            setActivePage("accueil");
+            setIsOpen(false);
+          }}
+          className={`subtitle hover:text-brun-chene ${
+            activePage === "accueil" ? "text-brun-chene underline" : ""
+          }`}
         >
-            Accueil
+          Accueil
         </button>
-        <button onClick={() => { 
-            setActivePage("festival"); 
-            setIsOpen(false); }} 
-            className={`subtitle hover:text-cuivre-dore ${
-            activePage === "festival" ? "text-cuivre-dore underline" : ""
-        }`}
+        <button
+          onClick={() => {
+            setActivePage("festival");
+            setIsOpen(false);
+          }}
+          className={`subtitle hover:text-brun-chene ${
+            activePage === "festival" ? "text-brun-chene underline" : ""
+          }`}
         >
-            Le Festival
+          Le Festival
         </button>
-        <button onClick={() => { 
-            setActivePage("galeries"); 
-            setIsOpen(false); }} 
-            className={`subtitle hover:text-cuivre-dore ${
-            activePage === "galeries" ? "text-cuivre-dore underline" : ""
-        }`}
+        <button
+          onClick={() => {
+            setActivePage("galeries");
+            setIsOpen(false);
+          }}
+          className={`subtitle hover:text-brun-chene ${
+            activePage === "galeries" ? "text-brun-chene underline" : ""
+          }`}
         >
-            Galeries
+          Galeries
         </button>
-        <button onClick={() => { 
-            setActivePage("infos"); 
-            setIsOpen(false); }} 
-            className={`subtitle hover:text-cuivre-dore ${
-            activePage === "infos" ? "text-cuivre-dore underline" : ""
-        }`}
+        <button
+          onClick={() => {
+            setActivePage("infos");
+            setIsOpen(false);
+          }}
+          className={`subtitle hover:text-brun-chene ${
+            activePage === "infos" ? "text-brun-chene underline" : ""
+          }`}
         >
-            Infos
+          Infos
         </button>
-        <button onClick={() => { 
-            setActivePage("contact"); 
-            setIsOpen(false); }} 
-            className={`subtitle hover:text-cuivre-dore ${
-            activePage === "contact" ? "text-cuivre-dore underline" : ""
-        }`}
+        <button
+          onClick={() => {
+            setActivePage("contact");
+            setIsOpen(false);
+          }}
+          className={`subtitle hover:text-brun-chene ${
+            activePage === "contact" ? "text-brun-chene underline" : ""
+          }`}
         >
-            Contact
+          Contact
         </button>
       </nav>
     </header>

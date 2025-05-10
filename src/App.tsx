@@ -4,6 +4,7 @@ import Home from "./pages/home";
 import NextFestival from "./pages/next-festival";
 import CarteInteractive from "./pages/interactive-map";
 import './App.css'
+import Footer from "./components/footer";
 
 // Faux composants de page (tu peux les remplacer plus tard)
 const Festival = () => <div className="p-6 text-center">🎉 Page du festival</div>;
@@ -61,6 +62,8 @@ function App() {
           {activePage === "infos" && <Infos />}
           {activePage === "contact" && <Contact />}
         </main>
+
+        <Footer />
     </div>
   );
 }

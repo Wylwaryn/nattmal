@@ -2,7 +2,6 @@ import Programmation from "./programmation";
 import snacks from "../data/snacks.json";
 import SnackMenuCard from "./snackMenuCard";
 
-
 interface Zone {
   id: string;
   name: string;
@@ -18,44 +17,50 @@ interface Props {
 }
 
 const ZoneInfoPanel = ({ zone, onClose }: Props) => {
-    const renderContent = () => {
-        switch (zone.zoneType) {
-            case "scene": {
-                return <Programmation sceneName={zone.name} />;
-            }
-            case "snack":
-                return (
-                    <div className="flex flex-col lg:flex-row items-center gap-6">
-                        {snacks.map((snack) => (
-                            <SnackMenuCard key={snack.id} snack={snack} />
-                        ))}
-                    </div>
-                );           
-            case "kids":
-            return <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Beatae quod ratione excepturi labore, hic eveniet suscipit facilis fugit corrupti nesciunt! <br /><span>merci de pas laisser vos enfants seuls</span></p>;
-            case "toilette":
-            return <p>Merci de laisser ces zones propres</p>;
-            case "boutique":
-            return <p>Description de la boutique “{zone.name}”.</p>;
-            case "entree":
-            return <p>{zone.info}</p>;
-            default:
-            return <p>Type de zone non reconnu.</p>;
-        }
-    };
-    
-    return (
-        <div className="items-center right-4 bg-white rounded-lg shadow-xl p-4 min-w-[280px] max-w-full z-50 border border-gray-300">
-            <div className="flex justify-between items-center mb-2">
-                <h2 className="text-lg font-semibold">{zone.name}</h2>
-                <button onClick={onClose} className="text-gray-500 hover:text-black">
-                    ✕
-                </button>
-            </div>
-            {renderContent()}
-        </div>
-    );
+  const renderContent = () => {
+    switch (zone.zoneType) {
+      case "scene": {
+        return <Programmation sceneName={zone.name} />;
+      }
+      case "snack":
+        return (
+          <div className="flex flex-col lg:flex-row items-center gap-6">
+            {snacks.map((snack) => (
+              <SnackMenuCard key={snack.id} snack={snack} />
+            ))}
+          </div>
+        );
+      case "kids":
+        return (
+          <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Beatae
+            quod ratione excepturi labore, hic eveniet suscipit facilis fugit
+            corrupti nesciunt! <br />
+            <span>merci de pas laisser vos enfants seuls</span>
+          </p>
+        );
+      case "toilette":
+        return <p>Merci de laisser ces zones propres</p>;
+      case "boutique":
+        return <p>Description de la boutique “{zone.name}”.</p>;
+      case "entree":
+        return <p>{zone.info}</p>;
+      default:
+        return <p>Type de zone non reconnu.</p>;
+    }
+  };
+
+  return (
+    <div className="items-center right-4 bg-white rounded-lg shadow-xl p-4 min-w-[280px] max-w-full z-50 border border-gray-300">
+      <div className="flex justify-between items-center mb-2">
+        <h2 className="text-lg font-semibold">{zone.name}</h2>
+        <button onClick={onClose} className="text-gray-500 hover:text-black">
+          ✕
+        </button>
+      </div>
+      {renderContent()}
+    </div>
+  );
 };
-  
-  export default ZoneInfoPanel;
-  
+
+export default ZoneInfoPanel;

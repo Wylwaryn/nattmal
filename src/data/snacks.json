@@ -1,83 +1,70 @@
 [
-    {
-      "id": "snack-1",
-      "name": "Viking Burger",
-      "type": "Burger",
-      "menu": {
-        "plats": [
-          "Burger au sanglier fumé",
-          "Burger végétarien au champignon et fromage fumé",
-          "Burger au saumon mariné façon gravlax"
-        ],
-        "accompagnements": [
-          "Frites de panais",
-          "Chips de betterave"
-        ]
-      }
-    },
-    {
-      "id": "snack-2",
-      "name": "Skald Kjøkken",
-      "type": "Tradition nordique",
-      "menu": {
-        "plats": [
-          "Pain plat au hareng mariné",
-          "Soupe de poisson nordique",
-          "Tarte à la viande de cerf"
-        ],
-        "accompagnements": [
-          "Salade de chou au vinaigre de miel",
-          "Pommes de terre sautées au sel viking"
-        ]
-      }
-    },
-    {
-      "id": "snack-3",
-      "name": "Mjød & Mørbrad",
-      "type": "Tradition nordique",
-      "menu": {
-        "plats": [
-          "Brochettes de porc aux airelles",
-          "Ragoût d’agneau au thym",
-          "Saucisse nordique au pain noir"
-        ],
-        "accompagnements": [
-          "Purée de pois cassés",
-          "Galettes de seigle"
-        ]
-      }
-    },
-    {
-      "id": "snack-4",
-      "name": "Dragon Wrap",
-      "type": "Street food",
-      "menu": {
-        "plats": [
-          "Wrap au poulet grillé",
-          "Wrap aux légumes rôtis",
-          "Wrap au bœuf et sauce au yaourt"
-        ],
-        "accompagnements": [
-          "Salade croquante",
-          "Chips maison"
-        ]
-      }
-    },
-    {
-      "id": "snack-5",
-      "name": "Fjord Crêpes",
-      "type": "Dulce salé",
-      "menu": {
-        "plats": [
-          "Crêpe au fromage de brebis et miel",
-          "Crêpe au jambon fumé et oignons confits",
-          "Crêpe au saumon fumé et aneth"
-        ],
-        "accompagnements": [
-          "Salade verte",
-          "Galette sucrée à la cannelle"
-        ]
-      }
+  {
+    "id": "snack-1",
+    "name": "Viking Burger",
+    "type": "Burger",
+    "menu": {
+      "plats": [
+        "Burger au sanglier fumé",
+        "Burger végétarien au champignon et fromage fumé",
+        "Burger au saumon mariné façon gravlax"
+      ],
+      "accompagnements": ["Frites de panais", "Chips de betterave"]
     }
-  ]
-  
+  },
+  {
+    "id": "snack-2",
+    "name": "Skald Kjøkken",
+    "type": "Tradition nordique",
+    "menu": {
+      "plats": [
+        "Pain plat au hareng mariné",
+        "Soupe de poisson nordique",
+        "Tarte à la viande de cerf"
+      ],
+      "accompagnements": [
+        "Salade de chou au vinaigre de miel",
+        "Pommes de terre sautées au sel viking"
+      ]
+    }
+  },
+  {
+    "id": "snack-3",
+    "name": "Mjød & Mørbrad",
+    "type": "Tradition nordique",
+    "menu": {
+      "plats": [
+        "Brochettes de porc aux airelles",
+        "Ragoût d’agneau au thym",
+        "Saucisse nordique au pain noir"
+      ],
+      "accompagnements": ["Purée de pois cassés", "Galettes de seigle"]
+    }
+  },
+  {
+    "id": "snack-4",
+    "name": "Dragon Wrap",
+    "type": "Street food",
+    "menu": {
+      "plats": [
+        "Wrap au poulet grillé",
+        "Wrap aux légumes rôtis",
+        "Wrap au bœuf et sauce au yaourt"
+      ],
+      "accompagnements": ["Salade croquante", "Chips maison"]
+    }
+  },
+  {
+    "id": "snack-5",
+    "name": "Fjord Crêpes",
+    "type": "Dulce salé",
+    "menu": {
+      "plats": [
+        "Crêpe au fromage de brebis et miel",
+        "Crêpe au jambon fumé et oignons confits",
+        "Crêpe au saumon fumé et aneth"
+      ],
+      "accompagnements": ["Salade verte", "Galette sucrée à la cannelle"]
+    }
+  }
+]

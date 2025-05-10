@@ -35,18 +35,16 @@ function getTimeSlot(date: Date): string {
   if (17 <= hour && hour < 22) return "Soir";
   return "Nuit";
 }
-  
+
 interface Props {
-    sceneName?: string;
-    preview?: boolean;
-  }
-  
+  sceneName?: string;
+  preview?: boolean;
+}
 
 const Programmation = ({ sceneName, preview }: Props) => {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedScene, setSelectedScene] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
-
 
   const now = new Date(2025, 6, 17, 10, 45); // remplace par new Date() en prod
 
@@ -56,14 +54,12 @@ const Programmation = ({ sceneName, preview }: Props) => {
     { label: "Matin 8 - 12", value: "Matin" },
     { label: "Après-midi 12 - 17", value: "Après-midi" },
     { label: "Soir 17 - 22", value: "Soir" },
-    { label: "Nuit 22 - 8", value: "Nuit" }
+    { label: "Nuit 22 - 8", value: "Nuit" },
   ];
-  
 
   const filtered = programList.filter((event) => {
     const [start, end] = parseSchedule(event.schedule);
     if (!start || !end || now > end) return false;
-
 
     if (sceneName && event.scene !== sceneName) return false;
     if (selectedScene && event.scene !== selectedScene) return false;
@@ -91,7 +87,9 @@ const Programmation = ({ sceneName, preview }: Props) => {
           >
             <option value="">Par catégorie</option>
             {categories.map((cat) => (
-              <option key={cat} value={cat}>{cat}</option>
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
             ))}
           </select>
 
@@ -102,7 +100,9 @@ const Programmation = ({ sceneName, preview }: Props) => {
           >
             <option value="">Par scène</option>
             {scenes.map((scene) => (
-              <option key={scene} value={scene}>{scene}</option>
+              <option key={scene} value={scene}>
+                {scene}
+              </option>
             ))}
           </select>
 
@@ -113,7 +113,9 @@ const Programmation = ({ sceneName, preview }: Props) => {
           >
             <option value="">Par horaire</option>
             {slots.map((slot) => (
-              <option key={slot.value} value={slot.value}>{slot.label}</option>
+              <option key={slot.value} value={slot.value}>
+                {slot.label}
+              </option>
             ))}
           </select>
         </div>
@@ -130,7 +132,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
           const [start, end] = parseSchedule(event.schedule);
           const isNow = start && end && now >= start && now <= end;
 
-          return(
+          return (
             <motion.li
               key={event.id}
               initial={{ opacity: 0, scale: 0.8 }}
@@ -141,10 +143,16 @@ const Programmation = ({ sceneName, preview }: Props) => {
                   : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
               }
             >
-              <img src={event.picture} alt={event.name} className="rounded mb-2" />
+              <img
+                src={event.picture}
+                alt={event.name}
+                className="rounded mb-2"
+              />
               <h3 className="font-bold">{event.name}</h3>
               {isNow && (
-                <span className="text-xs text-green-400 font-semibold">🟢 En cours</span>
+                <span className="text-xs text-green-400 font-semibold">
+                  🟢 En cours
+                </span>
               )}
               <p className="text-sm">Scène : {event.scene}</p>
               <p className="text-sm">Horaire : {event.schedule}</p>
