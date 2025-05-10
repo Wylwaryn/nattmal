@@ -3,13 +3,13 @@ import Header from "./components/header";
 import Home from "./pages/home";
 import NextFestival from "./pages/next-festival";
 import CarteInteractive from "./pages/interactive-map";
-import './App.css'
 import Footer from "./components/footer";
+import Infos from "./pages/infos";
+import './App.css'
 
 // Faux composants de page (tu peux les remplacer plus tard)
 const Actualités = () => <div className="p-6 text-center">🎉 Page des actualités</div>;
 const Galeries = () => <div className="p-6 text-center">🖼️ Page des galeries</div>;
-const Infos = () => <div className="p-6 text-center">ℹ️ Infos pratiques</div>;
 const Contact = () => <div className="p-6 text-center">📞 Contact</div>;
 
 function App() {
@@ -59,7 +59,7 @@ function App() {
           {activePage === "map" && <CarteInteractive />}
           {activePage === "actualités" && <Actualités />}
           {activePage === "galeries" && <Galeries />}
-          {activePage === "infos" && <Infos />}
+          {activePage === "infos" && <Infos onNavigate={navigate} />}
           {activePage === "contact" && <Contact />}
         </main>
 
