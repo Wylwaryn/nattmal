@@ -12,7 +12,7 @@ const Intro = () => {
   return (
     <section
       id="intro"
-      className={`bg-transparent w-full py-16 px-4 transition-opacity duration-1000 ease-out min-h-screen ${
+      className={`border-section-left w-full py-16 px-4 transition-opacity duration-1000 ease-out min-h-screen ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

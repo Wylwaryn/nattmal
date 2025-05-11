@@ -7,7 +7,7 @@ interface Props {
 
 const TicketsOffice = ({ onBuy }: Props) => {
   return (
-    <section className="py-12 bg-parchemin-ancien" id="tickets">
+    <section className="py-12 bg-parchemin-ancien border-section-left" id="tickets">
       <h2 className="text-3xl lg:text-6xl font-title text-center text-brun-chene mb-8">
         Billetterie
       </h2>

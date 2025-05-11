@@ -5,6 +5,7 @@ import NextFestival from "./pages/next-festival";
 import CarteInteractive from "./pages/interactive-map";
 import Footer from "./components/footer";
 import Infos from "./pages/infos";
+import Transport from "./pages/transports";
 import './App.css'
 
 // Faux composants de page (tu peux les remplacer plus tard)
@@ -60,6 +61,7 @@ function App() {
           {activePage === "actualités" && <Actualités />}
           {activePage === "galeries" && <Galeries />}
           {activePage === "infos" && <Infos onNavigate={navigate} />}
+          {activePage === "transport" && <Transport />}
           {activePage === "contact" && <Contact />}
         </main>
 
