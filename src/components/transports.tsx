@@ -2,7 +2,7 @@ const Transport = () => {
   return (
     <div
       id="transport"
-      className="bg-parchemin-ancien/90 text-bleu-nuit font-serif px-4 py-10 max-w-screen-lg mx-auto space-y-10"
+      className="text-bleu-nuit font-serif px-4 py-10 max-w-screen-lg mx-auto space-y-10 text-center"
     >
       <h1 className="text-3xl font-title text-center mb-8 text-brun-chene">
         Accès & Transports
@@ -27,7 +27,7 @@ const Transport = () => {
               className="underline hover:text-cuivre-dore"
             >
               Parking nord-ouest
-            </a>{" "}
+            </a>
           </li>
           <li>
             📍{" "}
@@ -38,7 +38,7 @@ const Transport = () => {
               className="underline hover:text-cuivre-dore"
             >
               Parking sud-ouest
-            </a>{" "}
+            </a>
           </li>
           <li>
             📍{" "}
@@ -49,7 +49,7 @@ const Transport = () => {
               className="underline hover:text-cuivre-dore"
             >
               Parking sud-est
-            </a>{" "}
+            </a>
           </li>
           <li>
             📍{" "}
@@ -60,7 +60,7 @@ const Transport = () => {
               className="underline hover:text-cuivre-dore"
             >
               Parking est
-            </a>{" "}
+            </a>
           </li>
           <li>
             📍{" "}
@@ -71,7 +71,7 @@ const Transport = () => {
               className="underline hover:text-cuivre-dore"
             >
               Parking nord
-            </a>{" "}
+            </a>
           </li>
         </ul>
       </section>

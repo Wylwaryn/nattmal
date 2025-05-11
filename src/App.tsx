@@ -5,16 +5,20 @@ import NextFestival from "./pages/next-festival";
 import CarteInteractive from "./pages/interactive-map";
 import Footer from "./components/footer";
 import Infos from "./pages/infos";
-import Transport from "./pages/transports";
-import './App.css'
+import "./App.css";
 
 // Faux composants de page (tu peux les remplacer plus tard)
-const Actualités = () => <div className="p-6 text-center">🎉 Page des actualités</div>;
-const Galeries = () => <div className="p-6 text-center">🖼️ Page des galeries</div>;
+const Actualités = () => (
+  <div className="p-6 text-center">🎉 Page des actualités</div>
+);
+const Galeries = () => (
+  <div className="p-6 text-center">🖼️ Page des galeries</div>
+);
 const Contact = () => <div className="p-6 text-center">📞 Contact</div>;
 
 function App() {
   const [activePage, setActivePage] = useState("accueil");
+
   useEffect(() => {
     const path = window.location.pathname.replace("/", "");
     if (path) setActivePage(path);
@@ -23,14 +27,14 @@ function App() {
       const newPath = window.location.pathname.replace("/", "");
       setActivePage(newPath || "accueil");
     };
-  
+
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
   useEffect(() => {
     // Toujours remettre le scroll tout en haut, même avec une ancre
     window.scrollTo({ top: 0, behavior: "instant" });
-  
+
     // Puis si une ancre est présente, scroll vers l’élément après un petit délai
     const anchor = window.location.hash;
     if (anchor) {
@@ -45,27 +49,35 @@ function App() {
 
   const navigate = (path: string) => {
     const [page] = path.split("#");
+
+    const currentPage = activePage;
+    if (currentPage && currentPage !== page) {
+      sessionStorage.setItem("lastPage", currentPage);
+      if (!sessionStorage.getItem("firstPage")) {
+        sessionStorage.setItem("firstPage", currentPage);
+      }
+    }
+
     setActivePage(page);
     window.history.pushState({}, "", `/${path}`);
-  };
-  
+  }; // ✅ ← cette accolade manquait
 
   return (
     <div className="relative min-h-screen z-0">
-        <Header activePage={activePage} setActivePage={navigate} />
+      <Header activePage={activePage} onNavigate={navigate} />
+      <main className="pt-20">
+        {activePage === "accueil" && <Home onNavigate={navigate} />}
+        {activePage === "next-festival" && (
+          <NextFestival onNavigate={navigate} />
+        )}
+        {activePage === "map" && <CarteInteractive />}
+        {activePage === "actualités" && <Actualités />}
+        {activePage === "galeries" && <Galeries />}
+        {activePage === "infos" && <Infos onNavigate={navigate} />}
+        {activePage === "contact" && <Contact />}
+      </main>
 
-        <main className="pt-20">
-          {activePage === "accueil" && <Home onNavigate={navigate} />}
-          {activePage === "next-festival" && <NextFestival onNavigate={navigate} />}
-          {activePage === "map" && <CarteInteractive />}
-          {activePage === "actualités" && <Actualités />}
-          {activePage === "galeries" && <Galeries />}
-          {activePage === "infos" && <Infos onNavigate={navigate} />}
-          {activePage === "transport" && <Transport />}
-          {activePage === "contact" && <Contact />}
-        </main>
-
-        <Footer />
+      <Footer />
     </div>
   );
 }

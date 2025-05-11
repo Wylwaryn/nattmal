@@ -3,11 +3,11 @@ import useScrollHeader from "../hook/useScrollHeader";
 import Logo from "../assets/logo.png";
 
 interface HeaderProps {
-  setActivePage: (page: string) => void;
+  onNavigate: (page: string) => void;
   activePage: string;
 }
 
-const Header = ({ setActivePage, activePage }: HeaderProps) => {
+const Header = ({ onNavigate, activePage }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const { transform, isScrolling } = useScrollHeader(headerRef, false);
@@ -50,7 +50,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
       <div className="flex items-center h-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">
         <button
           onClick={() => {
-            setActivePage("accueil");
+            onNavigate("accueil");
             setIsOpen(false);
           }}
           className="flex items-center h-full w-full"
@@ -122,7 +122,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
       >
         <button
           onClick={() => {
-            setActivePage("accueil");
+            onNavigate("accueil");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
@@ -133,7 +133,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            setActivePage("actualités");
+            onNavigate("actualités");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
@@ -144,7 +144,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            setActivePage("galeries");
+            onNavigate("galeries");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
@@ -155,7 +155,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            setActivePage("infos");
+            onNavigate("infos");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
@@ -166,7 +166,7 @@ const Header = ({ setActivePage, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            setActivePage("contact");
+            onNavigate("contact");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${

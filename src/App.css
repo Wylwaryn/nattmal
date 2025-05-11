@@ -114,6 +114,10 @@ h6,
   border-color: rgb(194, 136, 64);
 }
 
+.buttons-nav-active {
+  background-image: radial-gradient(circle at 50% -50%, rgb(194, 136, 64) 0%, rgba(212, 185, 150, 0.8) 70%);
+}
+
 .intro-content {
   background-color: rgba(141, 153, 174, 0.702);
   padding: clamp(1rem, 3vw, 2rem);
@@ -144,9 +148,6 @@ h6,
 
 .border-section-left {
   position: relative;
-  width: 100%;
-  max-width: 100%;
-  min-height: 80vh;
   margin-inline: auto;
   box-sizing: border-box;
   border: clamp(1px, 0.3vw, 2px) solid rgba(13, 27, 42, 0.4);
@@ -155,9 +156,7 @@ h6,
   padding: clamp(1.25rem, 4vw, 2.5rem);
   overflow: hidden;
 }
-
-.border-section-left::before,
-.border-section-left::after {
+.border-section-left::before, .border-section-left::after {
   content: "";
   position: absolute;
   width: clamp(24px, 5vw, 40px);
@@ -165,14 +164,12 @@ h6,
   border: clamp(1px, 0.3vw, 2px) solid rgba(13, 27, 42, 0.5);
   z-index: 1;
 }
-
 .border-section-left::before {
   top: clamp(2px, 0.4vw, 4px);
   left: clamp(2px, 0.4vw, 4px);
   border-right: none;
   border-bottom: none;
 }
-
 .border-section-left::after {
   bottom: clamp(2px, 0.4vw, 4px);
   right: clamp(2px, 0.4vw, 4px);
@@ -190,9 +187,7 @@ h6,
   padding: clamp(1.25rem, 4vw, 2.5rem);
   overflow: hidden;
 }
-
-.border-section-right::before,
-.border-section-right::after {
+.border-section-right::before, .border-section-right::after {
   content: "";
   position: absolute;
   width: clamp(24px, 5vw, 40px);
@@ -200,14 +195,12 @@ h6,
   border: clamp(1px, 0.3vw, 2px) solid rgba(13, 27, 42, 0.5);
   z-index: 1;
 }
-
 .border-section-right::before {
   top: clamp(2px, 0.4vw, 4px);
   right: clamp(2px, 0.4vw, 4px);
   border-left: none;
   border-bottom: none;
 }
-
 .border-section-right::after {
   bottom: clamp(2px, 0.4vw, 4px);
   left: clamp(2px, 0.4vw, 4px);
