@@ -90,27 +90,27 @@ h6,
   border-color: rgb(13, 27, 42);
 }
 .buttons-sections:hover {
-  background-image: radial-gradient(circle at center, rgba(192, 76, 59, 0.7) 0%, rgb(194, 136, 64) 80%);
+  background-image: radial-gradient(circle at 50% -75%, rgba(192, 76, 59, 0.65) 0%, rgb(194, 136, 64) 90%);
 }
 
 .buttons-infos {
-  background-image: radial-gradient(circle at center, rgba(95, 114, 97, 0.65) 0%, rgb(13, 27, 42) 60%);
+  background-image: radial-gradient(circle at 0% -50%, rgba(95, 114, 97, 0.65) 0%, rgb(13, 27, 42) 60%);
   border: 3px solid;
   border-color: rgb(74, 104, 161);
 }
 .buttons-infos:hover {
-  background-image: radial-gradient(circle at center, rgba(13, 27, 42, 0.65) 0%, rgb(95, 114, 97) 80%);
+  background-image: radial-gradient(circle at 100% 125%, rgb(13, 27, 42) 0%, rgba(95, 114, 97, 0.65) 60%);
   border-color: rgb(13, 27, 42);
 }
 
 .buttons-buy {
-  background-image: radial-gradient(circle at center, rgba(141, 153, 174, 0.8) 0%, rgb(194, 136, 64) 100%);
+  background-image: radial-gradient(circle at 0 -50%, rgba(141, 153, 174, 0.8) 0%, rgb(194, 136, 64) 100%);
   border: 3px solid;
   border-color: rgb(141, 153, 174);
   color: rgb(0, 0, 0);
 }
 .buttons-buy:hover {
-  background-image: radial-gradient(circle at center, rgba(194, 136, 64, 0.8) 0%, rgb(141, 153, 174) 100%);
+  background-image: radial-gradient(circle at 100% 125%, rgba(194, 136, 64, 0.8) 0%, rgb(141, 153, 174) 100%);
   border-color: rgb(194, 136, 64);
 }
 
