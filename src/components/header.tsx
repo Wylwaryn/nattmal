@@ -133,7 +133,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         </button>
         <button
           onClick={() => {
-            onNavigate("actualités");
+            onNavigate("actualities");
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${

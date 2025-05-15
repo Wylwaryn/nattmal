@@ -5,16 +5,14 @@ import NextFestival from "./pages/next-festival";
 import CarteInteractive from "./pages/interactive-map";
 import Footer from "./components/footer";
 import Infos from "./pages/infos";
+import Actualities from "./pages/actualities";
+import Contact from "./pages/contact";
 import "./App.css";
 
 // Faux composants de page (tu peux les remplacer plus tard)
-const Actualités = () => (
-  <div className="p-6 text-center">🎉 Page des actualités</div>
-);
 const Galeries = () => (
   <div className="p-6 text-center">🖼️ Page des galeries</div>
 );
-const Contact = () => <div className="p-6 text-center">📞 Contact</div>;
 
 function App() {
   const [activePage, setActivePage] = useState("accueil");
@@ -48,7 +46,7 @@ function App() {
   }, [activePage]);
 
   const navigate = (path: string) => {
-    const [page] = path.split("#");
+    const [page, section] = path.split(/[#:]/);
 
     const currentPage = activePage;
     if (currentPage && currentPage !== page) {
@@ -59,19 +57,20 @@ function App() {
     }
 
     setActivePage(page);
+    if (page === "contact" && section) {
+      sessionStorage.setItem("contactSection", section);
+    }
     window.history.pushState({}, "", `/${path}`);
-  }; // ✅ ← cette accolade manquait
+  };
 
   return (
     <div className="relative min-h-screen z-0">
       <Header activePage={activePage} onNavigate={navigate} />
       <main className="pt-20">
         {activePage === "accueil" && <Home onNavigate={navigate} />}
-        {activePage === "next-festival" && (
-          <NextFestival onNavigate={navigate} />
-        )}
+        {activePage === "next-festival" && <NextFestival />}
         {activePage === "map" && <CarteInteractive />}
-        {activePage === "actualités" && <Actualités />}
+        {activePage === "actualities" && <Actualities onNavigate={navigate} />}
         {activePage === "galeries" && <Galeries />}
         {activePage === "infos" && <Infos onNavigate={navigate} />}
         {activePage === "contact" && <Contact />}

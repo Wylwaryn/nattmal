@@ -1,12 +1,9 @@
 import Artists from "../components/artists";
 import Programmation from "../components/programmation";
-import { motion } from "framer-motion";
 
-interface NextFestivalProps {
-  onNavigate: (page: string) => void;
-}
 
-const NextFestival = ({ onNavigate }: NextFestivalProps) => {
+
+const NextFestival = () => {
   return (
     <section
       id="next-festival"
@@ -15,16 +12,6 @@ const NextFestival = ({ onNavigate }: NextFestivalProps) => {
       <h1 className="w-3/4 self-center text-brun-chene text-5xl text-center border-rouge-ambre border-2 py-6 rounded-lg">
         Infos du prochain festival
       </h1>
-      <motion.button
-        onClick={() => onNavigate("map")}
-        initial={{ opacity: 0, x: 80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1, ease: "easeInOut" }}
-        className="w-48 font-bold px-6 py-3 rounded-2xl shadow-lg buttons-sections mx-auto"
-      >
-        Carte interactive
-      </motion.button>
       <Artists />
       <Programmation />
     </section>

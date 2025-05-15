@@ -2,7 +2,7 @@ const FAQ = () => {
   return (
     <div
       id="faq"
-      className="text-bleu-nuit font-serif px-4 py-10 max-w-screen-lg mx-auto space-y-10 text-center"
+      className="text-bleu-nuit flex flex-col font-serif px-4 w-3/4 mx-auto gap-6 text-center"
     >
       <h1 className="text-3xl font-title text-center mb-8 text-brun-chene">
         FAQ – Questions fréquentes
