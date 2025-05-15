@@ -176,6 +176,21 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
           Contact
         </button>
       </nav>
+      <div className="fixed right-4 top-24 z-10 text-sm font-medium text-bleu-ciel font-serif">
+        <button
+          onClick={() => onNavigate("auth#login")}
+          className="hover:underline mr-2"
+        >
+          Login
+        </button>
+        |
+        <button
+          onClick={() => onNavigate("auth#signup")}
+          className="hover:underline ml-2"
+        >
+          Sign-Up
+        </button>
+      </div>
     </header>
   );
 };

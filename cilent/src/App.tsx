@@ -9,6 +9,8 @@ import Actualities from "./pages/actualities";
 import Contact from "./pages/contact";
 import Galeries from "./pages/galeries";
 import Legal from "./pages/legal";
+import Account from "./pages/account";
+import Auth from "./pages/auth";
 import "./App.css";
 
 function App() {
@@ -75,6 +77,8 @@ function App() {
         {activePage === "infos" && <Infos onNavigate={navigate} />}
         {activePage === "contact" && <Contact />}
         {activePage === "legal" && <Legal />}
+        {activePage === "auth" && <Auth />}
+        {activePage === "account" && <Account />}
       </main>
 
       <Footer />
