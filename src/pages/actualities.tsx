@@ -17,7 +17,7 @@ const Actualities = ({ onNavigate }: ActualitiesProps) => {
 
   return (
     <div
-      className="max-w-3xl bg-parchemin-ancien border-section-left mx-auto px-4 py-12 font-serif text-bleu-nuit"
+      className="max-w-3xl bg-parchemin-ancien border-section-right mx-auto px-4 py-12 font-serif text-bleu-nuit"
       id="actualities"
     >
       <h1 className="text-3xl font-title text-center text-brun-chene mb-12">

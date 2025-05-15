@@ -7,12 +7,9 @@ import Footer from "./components/footer";
 import Infos from "./pages/infos";
 import Actualities from "./pages/actualities";
 import Contact from "./pages/contact";
+import Galeries from "./pages/galeries";
+import Legal from "./pages/legal";
 import "./App.css";
-
-// Faux composants de page (tu peux les remplacer plus tard)
-const Galeries = () => (
-  <div className="p-6 text-center">🖼️ Page des galeries</div>
-);
 
 function App() {
   const [activePage, setActivePage] = useState("accueil");
@@ -46,7 +43,7 @@ function App() {
   }, [activePage]);
 
   const navigate = (path: string) => {
-    const [page, section] = path.split(/[#:]/);
+    const [page] = path.split(/[#:]/);
 
     const currentPage = activePage;
     if (currentPage && currentPage !== page) {
@@ -59,6 +56,9 @@ function App() {
     setActivePage(page);
     if (page === "contact" && section) {
       sessionStorage.setItem("contactSection", section);
+    }
+    if (page === "legal" && section) {
+      sessionStorage.setItem("legalSection", section);
     }
     window.history.pushState({}, "", `/${path}`);
   };
@@ -74,6 +74,7 @@ function App() {
         {activePage === "galeries" && <Galeries />}
         {activePage === "infos" && <Infos onNavigate={navigate} />}
         {activePage === "contact" && <Contact />}
+        {activePage === "legal" && <Legal />}
       </main>
 
       <Footer />

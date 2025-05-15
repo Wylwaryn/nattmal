@@ -30,9 +30,9 @@ const footerSections = [
   {
     title: "Légal",
     links: [
-      { label: "Mentions légales", href: "#" },
-      { label: "Conditions générales de vente", href: "#" },
-      { label: "Politique de confidentialité", href: "#" },
+      { label: "Mentions légales", href: "/legal#mentions" },
+      { label: "Conditions générales de vente", href: "/legal#cgv" },
+      { label: "Politique de confidentialité", href: "/legal#confidentialite" },
     ],
   },
 ];
