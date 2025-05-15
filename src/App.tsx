@@ -43,7 +43,7 @@ function App() {
   }, [activePage]);
 
   const navigate = (path: string) => {
-    const [page] = path.split(/[#:]/);
+    const [page, section] = path.split(/[#:]/);
 
     const currentPage = activePage;
     if (currentPage && currentPage !== page) {
