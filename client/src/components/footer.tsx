@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
-import FooterPlanDuSite from "./footerPlanDuSite";
+import FooterPlanDuSite from "./footerSiteMap";
 
 const Footer = () => {
   return (

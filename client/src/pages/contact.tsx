@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import ContactUsager from "../components/contact-usager";
-import ContactPartenaire from "../components/contact-partenaire";
-import ContactBenevole from "../components/contact-benevole";
-import ContactArtiste from "../components/contact-artiste";
+import ContactUsager from "../components/contact-users";
+import ContactPartenaire from "../components/contact-partners";
+import ContactBenevole from "../components/contact-volunteers";
+import ContactArtiste from "../components/contact-artists";
 
 const Contact = () => {
   const [type, setType] = useState("usager");

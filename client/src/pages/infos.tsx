@@ -1,5 +1,5 @@
 import { useState } from "react";
-import GeneralsInfos from "../components/infos-générales";
+import GeneralsInfos from "../components/general-infos";
 import Transport from "../components/transports";
 import FAQ from "../components/FAQ";
 
