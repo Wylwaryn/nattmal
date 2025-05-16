@@ -1,0 +1,41 @@
+# --- Fichiers Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.pyc
+
+# --- Environnement virtuel ---
+venv/
+.env
+
+# --- Base de données locale (ex: SQLite, à ignorer si tu passes à PostgreSQL) ---
+*.sqlite3
+
+# --- Fichiers d'import / données locales ---
+data/*.json
+
+# --- Fichiers de logs ou temporaires ---
+*.log
+*.pot
+*.mo
+*.pyc
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+
+# --- Cache Django et migrations auto-générées ---
+*.migrations/
+**/migrations/__pycache__/
+**/migrations/*.pyc
+**/migrations/*.pyo
+
+# --- Fichiers de cache Django admin (si jamais utilisés) ---
+staticfiles/
+media/
+
+# --- VSCode / IDE ---
+.vscode/
+.idea/
