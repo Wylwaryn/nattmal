@@ -1,20 +1,77 @@
+import { useEffect, useState } from "react";
+import { authFetch } from "../utils/authFetch";
+
 const Account = () => {
-  const fakeUser = {
-    name: "Jean Ragnarsson",
-    email: "jean.ragnarsson@valhalla.com"
-  };
+  const [user, setUser] = useState<{ username: string; email: string } | null>(
+    null
+  );
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmInput, setConfirmInput] = useState("");
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const res = await authFetch("/api/me/");
+        if (!res.ok) throw new Error("Échec du chargement du profil");
+        const data = await res.json();
+        setUser({ username: data.username, email: data.email });
+      } catch (err) {
+        if (err instanceof Error) {
+          alert(err.message);
+        } else {
+          alert("Erreur inconnue");
+        }
+        setUser(null);
+      }
+    };
+
+    fetchProfile();
+  }, []);
 
   const handleLogout = () => {
-    alert("Déconnexion simulée");
-    // Ici, tu peux faire un navigate("accueil") ou reset d’état plus tard
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    alert("Déconnecté !");
+    setUser(null);
   };
 
-  const handleDelete = () => {
-    const confirmDelete = confirm("Es-tu sûr de vouloir supprimer ton compte ?");
-    if (confirmDelete) {
-      alert("Compte supprimé (simulation)");
+  const handleDelete = async () => {
+    if (!user) return;
+    if (confirmInput !== user.username) {
+      alert("Le champ ne correspond pas à votre nom d'utilisateur");
+      return;
+    }
+    const token = localStorage.getItem("accessToken");
+    if (!token) return;
+
+    try {
+      const res = await fetch("/api/delete-account/", {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!res.ok) throw new Error("Erreur lors de la suppression");
+
+      alert("Compte supprimé");
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+      setUser(null);
+
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1500); // redirection après 1.5s
+    } catch (err) {
+      if (err instanceof Error) {
+        alert(err.message);
+      } else {
+        alert("Erreur inconnue");
+      }
     }
   };
+
+  if (!user) {
+    return <p className="text-center text-bleu-nuit">Chargement...</p>;
+  }
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 font-serif text-bleu-nuit bg-parchemin-ancien border-section-left space-y-8">
@@ -23,8 +80,12 @@ const Account = () => {
       </h1>
 
       <div className="space-y-2 text-left">
-        <p><span className="font-semibold">Nom :</span> {fakeUser.name}</p>
-        <p><span className="font-semibold">Email :</span> {fakeUser.email}</p>
+        <p>
+          <span className="font-semibold">Nom :</span> {user.username}
+        </p>
+        <p>
+          <span className="font-semibold">Email :</span> {user.email}
+        </p>
       </div>
 
       <div className="flex flex-col gap-4 mt-6">
@@ -34,12 +95,37 @@ const Account = () => {
         >
           Se déconnecter
         </button>
-        <button
-          onClick={handleDelete}
-          className="bg-rouge-ambre text-white font-semibold py-2 px-4 rounded-lg hover:bg-rouge-ambre/90 transition"
-        >
-          Supprimer mon compte
-        </button>
+
+        {!confirmDelete && (
+          <button
+            onClick={() => setConfirmDelete(true)}
+            className="bg-rouge-ambre text-white font-semibold py-2 px-4 rounded-lg hover:bg-rouge-ambre/90 transition"
+          >
+            Supprimer mon compte
+          </button>
+        )}
+
+        {confirmDelete && (
+          <div className="space-y-2">
+            <p className="text-sm text-red-700">
+              Tape ton nom d'utilisateur <strong>{user.username}</strong> pour
+              confirmer :
+            </p>
+            <input
+              type="text"
+              className="w-full px-4 py-2 rounded-lg border border-rouge-ambre"
+              value={confirmInput}
+              onChange={(e) => setConfirmInput(e.target.value)}
+              placeholder="Nom d'utilisateur"
+            />
+            <button
+              onClick={handleDelete}
+              className="w-full bg-rouge-ambre text-white font-semibold py-2 px-4 rounded-lg hover:bg-rouge-ambre/90 transition"
+            >
+              Confirmer la suppression
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
