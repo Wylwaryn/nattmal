@@ -100,4 +100,3 @@ class Gallery(models.Model):
         return f"Galerie {self.year}"
     class Meta:
         verbose_name_plural = "Galeries"
-
