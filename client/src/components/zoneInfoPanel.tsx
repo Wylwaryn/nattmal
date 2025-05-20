@@ -1,5 +1,6 @@
 import Programmation from "./programmation";
-import snacks from "../data/snacks.json";
+import { useEffect, useState } from "react";
+import { authFetch } from "../utils/authFetch";
 import SnackMenuCard from "./snackMenuCard";
 
 interface Zone {
@@ -10,13 +11,37 @@ interface Zone {
   zoneType: string;
   info: string;
 }
-
+interface Snack {
+  id: string;
+  name: string;
+  type: string;
+  plats: string[];
+  accompagnements: string[];
+  zone_name: string;
+}
 interface Props {
   zone: Zone;
   onClose: () => void;
 }
 
 const ZoneInfoPanel = ({ zone, onClose }: Props) => {
+  const [snacks, setSnacks] = useState<Snack[]>([]);
+
+  useEffect(() => {
+    if (zone.zoneType === "snack") {
+      const fetchSnacks = async () => {
+        try {
+          const res = await authFetch("/api/snacks/");
+          if (!res.ok) throw new Error("Erreur lors du chargement des snacks");
+          const data = await res.json();
+          setSnacks(data);
+        } catch (err) {
+          console.error(err);
+        }
+      };
+      fetchSnacks();
+    }
+  }, [zone]);
   const renderContent = () => {
     switch (zone.zoneType) {
       case "scene": {

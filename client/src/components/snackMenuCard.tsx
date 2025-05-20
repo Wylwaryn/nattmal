@@ -2,10 +2,8 @@ interface Snack {
   id: string;
   name: string;
   type: string;
-  menu: {
-    plats: string[];
-    accompagnements: string[];
-  };
+  plats: string[];
+  accompagnements: string[];
 }
 
 interface Props {
@@ -23,7 +21,7 @@ const SnackMenuCard = ({ snack }: Props) => {
       <div className="mb-4">
         <h4 className="text-lg font-semibold text-brun-chene mb-2">Plats</h4>
         <ul className="list-disc list-inside space-y-1">
-          {snack.menu.plats.map((plat, i) => (
+          {snack.plats.map((plat, i) => (
             <li key={i}>{plat}</li>
           ))}
         </ul>
@@ -34,7 +32,7 @@ const SnackMenuCard = ({ snack }: Props) => {
           Accompagnements
         </h4>
         <ul className="list-disc list-inside space-y-1">
-          {snack.menu.accompagnements.map((side, i) => (
+          {snack.accompagnements.map((side, i) => (
             <li key={i}>{side}</li>
           ))}
         </ul>

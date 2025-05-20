@@ -1,4 +1,5 @@
-import rawEvents from "../data/actualities.json";
+import { useEffect, useState } from "react";
+import { authFetch } from "../utils/authFetch";
 
 interface ActualitiesProps {
   onNavigate: (path: string) => void;
@@ -13,7 +14,22 @@ type Actualite = {
 };
 
 const Actualities = ({ onNavigate }: ActualitiesProps) => {
-  const eventsData = rawEvents as Actualite[];
+  const [eventsData, setEventsData] = useState<Actualite[]>([]);
+
+  useEffect(() => {
+    const fetchActualities = async () => {
+      try {
+        const res = await authFetch("/api/actualities/");
+        if (!res.ok)
+          throw new Error("Erreur lors du chargement des actualités");
+        const data = await res.json();
+        setEventsData(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchActualities();
+  }, []);
 
   return (
     <div
@@ -29,7 +45,9 @@ const Actualities = ({ onNavigate }: ActualitiesProps) => {
           <div key={index} className="relative group">
             <div className="absolute -left-[30px] top-1 w-5 h-5 bg-cuivre-dore rounded-full border-2 border-white shadow-md" />
             <p className="text-sm italic text-gris-granit">{event.date}</p>
-            <h2 className="text-xl font-bold mb-1 text-cuivre-dore">{event.title}</h2>
+            <h2 className="text-xl font-bold mb-1 text-cuivre-dore">
+              {event.title}
+            </h2>
             <p className="mb-2">{event.content}</p>
             <button
               onClick={() => onNavigate(event.route)}

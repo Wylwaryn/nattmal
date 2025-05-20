@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
-import zones from "../data/zones_final.json";
+import { authFetch } from "../utils/authFetch";
 import mapImage from "../assets/map-festival.png";
 import CheckboxFilter from "../components/map-filter";
 import ZoneInfoPanel from "../components/zoneInfoPanel";
@@ -24,9 +24,23 @@ const categories = [
 ];
 
 const CarteInteractive = () => {
+  const [zones, setZones] = useState<Zone[]>([]);
   const [filters, setFilters] = useState<string[]>([]);
   const [selectedZone, setSelectedZone] = useState<Zone | null>(null);
   const infoRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const fetchZones = async () => {
+      try {
+        const res = await authFetch("/api/zones/");
+        if (!res.ok) throw new Error("Erreur lors du chargement des zones");
+        const data = await res.json();
+        setZones(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchZones();
+  }, []);
 
   const toggleFilter = (value: string) => {
     setFilters((prev) =>

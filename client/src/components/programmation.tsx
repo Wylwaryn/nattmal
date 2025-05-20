@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import programList from "../data/programmation.json";
+import { authFetch } from "../utils/authFetch";
 import useIsMobile from "../hook/useIsMobile";
 
-// Utilisé pour transformer "Vendredi 16h30 - 18h30"
 const dayMap: Record<string, number> = {
   Jeudi: 17,
   Vendredi: 18,
@@ -21,11 +20,7 @@ function parseSchedule(schedule: string): [Date | null, Date | null] {
   const start = new Date(2025, 6, day, parseInt(h1), parseInt(m1));
   const end = new Date(2025, 6, day, parseInt(h2), parseInt(m2));
 
-  // 👉 Corrige si la fin est "le lendemain"
-  if (end <= start) {
-    end.setDate(end.getDate() + 1);
-  }
-
+  if (end <= start) end.setDate(end.getDate() + 1);
   return [start, end];
 }
 
@@ -37,20 +32,44 @@ function getTimeSlot(date: Date): string {
   return "Nuit";
 }
 
+interface Event {
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  schedule: string;
+  picture: string;
+  zone: string;
+}
+
 interface Props {
   sceneName?: string;
   preview?: boolean;
 }
 
 const Programmation = ({ sceneName, preview }: Props) => {
+  const [programList, setProgramList] = useState<Event[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedScene, setSelectedScene] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
+  const now = new Date(2025, 6, 17, 10, 45);
 
-  const now = new Date(2025, 6, 17, 10, 45); // remplace par new Date() en prod
+  useEffect(() => {
+    const fetchProgrammation = async () => {
+      try {
+        const res = await authFetch("/api/programmation/");
+        if (!res.ok) throw new Error("Erreur lors du chargement de la programmation");
+        const data = await res.json();
+        setProgramList(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchProgrammation();
+  }, []);
 
   const categories = Array.from(new Set(programList.map((p) => p.category)));
-  const scenes = Array.from(new Set(programList.map((p) => p.scene)));
+  const scenes = Array.from(new Set(programList.map((p) => p.zone)));
   const slots = [
     { label: "Matin 8 - 12", value: "Matin" },
     { label: "Après-midi 12 - 17", value: "Après-midi" },
@@ -61,14 +80,13 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const filtered = programList.filter((event) => {
     const [start, end] = parseSchedule(event.schedule);
     if (!start || !end || now > end) return false;
-
-    if (sceneName && event.scene !== sceneName) return false;
-    if (selectedScene && event.scene !== selectedScene) return false;
+    if (sceneName && event.zone !== sceneName) return false;
+    if (selectedScene && event.zone !== selectedScene) return false;
     if (selectedCategory && event.category !== selectedCategory) return false;
     if (selectedSlot && getTimeSlot(start) !== selectedSlot) return false;
-
     return true;
   });
+
   const isMobile = useIsMobile();
   const finalList = preview
     ? isMobile
@@ -76,6 +94,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
       : filtered.slice(0, 2)
     : filtered;
   const isFullView = !preview && !sceneName;
+
   return (
     <section className="py-4 sm:py-8 lg:py-12" id="programmation">
       {isFullView && (
@@ -86,54 +105,28 @@ const Programmation = ({ sceneName, preview }: Props) => {
 
       {!sceneName && (
         <div className="flex flex-wrap justify-center gap-4 mb-6">
-          <select
-            className="border px-3 py-1 rounded"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-          >
+          <select className="border px-3 py-1 rounded" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
             <option value="">Par catégorie</option>
             {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
+              <option key={cat} value={cat}>{cat}</option>
             ))}
           </select>
-
-          <select
-            className="border px-3 py-1 rounded"
-            value={selectedScene}
-            onChange={(e) => setSelectedScene(e.target.value)}
-          >
+          <select className="border px-3 py-1 rounded" value={selectedScene} onChange={(e) => setSelectedScene(e.target.value)}>
             <option value="">Par scène</option>
             {scenes.map((scene) => (
-              <option key={scene} value={scene}>
-                {scene}
-              </option>
+              <option key={scene} value={scene}>{scene}</option>
             ))}
           </select>
-
-          <select
-            className="border px-3 py-1 rounded"
-            value={selectedSlot}
-            onChange={(e) => setSelectedSlot(e.target.value)}
-          >
+          <select className="border px-3 py-1 rounded" value={selectedSlot} onChange={(e) => setSelectedSlot(e.target.value)}>
             <option value="">Par horaire</option>
             {slots.map((slot) => (
-              <option key={slot.value} value={slot.value}>
-                {slot.label}
-              </option>
+              <option key={slot.value} value={slot.value}>{slot.label}</option>
             ))}
           </select>
         </div>
       )}
 
-      <ul
-        className={
-          preview
-            ? "flex flex-row justify-center gap-4 sm:px-4"
-            : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
-        }
-      >
+      <ul className={preview ? "flex flex-row justify-center gap-4 sm:px-4" : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"}>
         {finalList.map((event) => {
           const [start, end] = parseSchedule(event.schedule);
           const isNow = start && end && now >= start && now <= end;
@@ -143,32 +136,18 @@ const Programmation = ({ sceneName, preview }: Props) => {
               key={event.id}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              className={
-                preview
-                  ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
-                  : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
-              }
+              className={preview ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel" : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"}
             >
-              <img
-                src={event.picture}
-                alt={event.name}
-                className="rounded mb-2"
-              />
+              <img src={event.picture} alt={event.name} className="rounded mb-2" />
               <h3 className="font-bold">{event.name}</h3>
-              {isNow && (
-                <span className="text-xs text-green-400 font-semibold">
-                  🟢 En cours
-                </span>
-              )}
-              <p className="text-sm">Scène : {event.scene}</p>
+              {isNow && <span className="text-xs text-green-400 font-semibold">🟢 En cours</span>}
+              <p className="text-sm">Scène : {event.zone}</p>
               <p className="text-sm">Horaire : {event.schedule}</p>
             </motion.li>
           );
         })}
         {filtered.length === 0 && (
-          <li className="text-center text-gray-400 italic">
-            Aucun événement correspondant.
-          </li>
+          <li className="text-center text-gray-400 italic">Aucun événement correspondant.</li>
         )}
       </ul>
     </section>

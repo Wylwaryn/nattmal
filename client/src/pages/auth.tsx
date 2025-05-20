@@ -12,7 +12,8 @@ const Auth = () => {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const identify = (form.elements.namedItem("identify") as HTMLInputElement).value;
+    const identify = (form.elements.namedItem("identify") as HTMLInputElement)
+      .value;
     const password = (form.elements.namedItem("password") as HTMLInputElement)
       .value;
 
@@ -45,6 +46,7 @@ const Auth = () => {
     const username = (form.elements.namedItem("username") as HTMLInputElement)
       .value;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const category = (form.elements.namedItem("category") as HTMLSelectElement).value;
     const password = (form.elements.namedItem("password") as HTMLInputElement)
       .value;
 
@@ -52,7 +54,7 @@ const Auth = () => {
       const res = await fetch("/api/signup/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password, category: "user" }),
+        body: JSON.stringify({ username, email, password, category}),
       });
 
       if (!res.ok) throw new Error("Échec de l’inscription");
@@ -116,6 +118,19 @@ const Auth = () => {
               className="w-full px-4 py-2 rounded-lg border border-gris-granit focus:ring-cuivre-dore focus:outline-none"
               required
             />
+          </div>
+          <div>
+            <label className="block font-semibold mb-1">Catégorie</label>
+            <select
+              name="category"
+              className="w-full px-4 py-2 rounded-lg border border-gris-granit focus:ring-cuivre-dore focus:outline-none"
+              required
+            >
+              <option value="user">Visiteur</option>
+              <option value="volunteer">Bénévole</option>
+              <option value="artist">Artiste</option>
+              <option value="partner">Partenaire</option>
+            </select>
           </div>
           <div>
             <label className="block font-semibold mb-1">Mot de passe</label>

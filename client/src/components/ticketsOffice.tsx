@@ -1,11 +1,19 @@
-import tickets from "../data/pass.json";
 import { motion } from "framer-motion";
 
+interface Ticket {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  picture: string;
+}
+
 interface Props {
+  tickets: Ticket[];
   onBuy: (ticketId: number) => void;
 }
 
-const TicketsOffice = ({ onBuy }: Props) => {
+const TicketsOffice = ({ tickets, onBuy }: Props) => {
   return (
     <section className="py-12 bg-parchemin-ancien border-section-left" id="tickets">
       <h2 className="text-3xl lg:text-6xl font-title text-center text-brun-chene mb-8">

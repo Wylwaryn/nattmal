@@ -1,6 +1,29 @@
-import galleryData from "../data/galeries.json"
+import { useEffect, useState } from "react";
+import { authFetch } from "../utils/authFetch";
+
+interface GalleryEntry {
+  year: string;
+  photos: string[];
+  videos: string[];
+}
 
 const Galeries = () => {
+  const [galleryData, setGalleryData] = useState<GalleryEntry[]>([]);
+
+  useEffect(() => {
+    const fetchGalleries = async () => {
+      try {
+        const res = await authFetch("/api/galleries/");
+        if (!res.ok) throw new Error("Erreur de chargement des galeries");
+        const data = await res.json();
+        setGalleryData(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchGalleries();
+  }, []);
+
   return (
     <div className="px-4 py-12 max-w-screen-lg mx-auto font-serif text-bleu-nuit bg-parchemin-ancien border-section-left">
       <h1 className="text-3xl font-title text-center text-brun-chene mb-12">

@@ -1,13 +1,36 @@
-import artistsList from "../data/artists.json";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { authFetch } from "../utils/authFetch";
+
+interface Artist {
+  id: number;
+  name: string;
+  picture: string;
+}
+
 interface ArtistsProps {
   preview?: boolean;
 }
 
 const Artists = ({ preview }: ArtistsProps) => {
+  const [artistsList, setArtistsList] = useState<Artist[]>([]);
+
+  useEffect(() => {
+    const fetchArtists = async () => {
+      try {
+        const res = await authFetch("/api/artists/");
+        if (!res.ok) throw new Error("Erreur lors du chargement des artistes");
+        const data = await res.json();
+        setArtistsList(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchArtists();
+  }, []);
+
   const visibleArtists = preview ? artistsList.slice(0, 3) : artistsList;
 
-  // Animation "preview"
   const previewAnim = {
     initial: { opacity: 0, scale: 0.8 },
     animate: {
@@ -17,7 +40,6 @@ const Artists = ({ preview }: ArtistsProps) => {
     },
   };
 
-  // Animation "complète"
   const fullAnim = {
     initial: { opacity: 0, scale: 0.8 },
     animate: {

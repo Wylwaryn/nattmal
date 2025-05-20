@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
 
 const Account = () => {
-  const [user, setUser] = useState<{ username: string; email: string } | null>(
-    null
-  );
+  const [user, setUser] = useState<{
+    username: string;
+    email: string;
+    category: string;
+  } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmInput, setConfirmInput] = useState("");
   useEffect(() => {
@@ -13,7 +15,11 @@ const Account = () => {
         const res = await authFetch("/api/me/");
         if (!res.ok) throw new Error("Échec du chargement du profil");
         const data = await res.json();
-        setUser({ username: data.username, email: data.email });
+        setUser({
+          username: data.username,
+          email: data.email,
+          category: data.category,
+        });
       } catch (err) {
         if (err instanceof Error) {
           alert(err.message);
@@ -85,6 +91,9 @@ const Account = () => {
         </p>
         <p>
           <span className="font-semibold">Email :</span> {user.email}
+        </p>
+        <p>
+          <span className="font-semibold">Rôle :</span> {user.category}
         </p>
       </div>
 
