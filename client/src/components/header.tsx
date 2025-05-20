@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useSession } from "../hook/useSession";
 import useScrollHeader from "../hook/useScrollHeader";
 import Logo from "../assets/logo.png";
 
@@ -11,6 +12,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const { transform, isScrolling } = useScrollHeader(headerRef, false);
+  const { user, setUser } = useSession();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -177,19 +179,44 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         </button>
       </nav>
       <div className="fixed right-4 top-24 z-10 text-sm font-medium text-bleu-ciel font-serif">
-        <button
-          onClick={() => onNavigate("auth#login")}
-          className="hover:underline mr-2"
-        >
-          Login
-        </button>
-        |
-        <button
-          onClick={() => onNavigate("auth#signup")}
-          className="hover:underline ml-2"
-        >
-          Sign-Up
-        </button>
+        {!user ? (
+          <>
+            <button
+              onClick={() => onNavigate("auth#login")}
+              className="hover:underline mr-2"
+            >
+              Login
+            </button>
+            |
+            <button
+              onClick={() => onNavigate("auth#signup")}
+              className="hover:underline ml-2"
+            >
+              Sign-Up
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              onClick={() => onNavigate("account")}
+              className="hover:underline mr-2"
+            >
+              Mon compte
+            </button>
+            |
+            <button
+              onClick={() => {
+                localStorage.removeItem("accessToken");
+                localStorage.removeItem("refreshToken");
+                setUser(null);
+                onNavigate("accueil");
+              }}
+              className="hover:underline ml-2"
+            >
+              Déconnexion
+            </button>
+          </>
+        )}
       </div>
     </header>
   );

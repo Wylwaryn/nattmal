@@ -92,9 +92,39 @@ const Account = () => {
         <p>
           <span className="font-semibold">Email :</span> {user.email}
         </p>
-        <p>
-          <span className="font-semibold">Rôle :</span> {user.category}
-        </p>
+        <p className="font-semibold">Rôle :</p>
+        <select
+          value={user.category}
+          onChange={async (e) => {
+            const newCategory = e.target.value;
+            const token = localStorage.getItem("accessToken");
+            try {
+              const res = await fetch("/api/update-category/", {
+                method: "PATCH",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ category: newCategory }),
+              });
+              if (!res.ok) throw new Error("Erreur lors de la mise à jour");
+              alert("Catégorie mise à jour !");
+              setUser((prev) => prev && { ...prev, category: newCategory });
+            } catch (err: unknown) {
+              if (err instanceof Error) {
+                alert(err.message);
+              } else {
+                alert("Erreur inconnue");
+              }
+            }
+          }}
+          className="w-full px-4 py-2 rounded-lg border border-gris-granit"
+        >
+          <option value="user">Visiteur</option>
+          <option value="volunteer">Bénévole</option>
+          <option value="artist">Artiste</option>
+          <option value="partner">Partenaire</option>
+        </select>
       </div>
 
       <div className="flex flex-col gap-4 mt-6">

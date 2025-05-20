@@ -87,3 +87,18 @@ class DeleteAccountView(APIView):
 
         user.delete()
         return Response({"detail": "Compte supprimé"}, status=status.HTTP_204_NO_CONTENT)
+
+class UpdateCategoryView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def patch(self, request):
+        user = request.user
+        new_category = request.data.get("category")
+        valid_categories = dict(User.CATEGORY_CHOICES).keys()
+
+        if new_category not in valid_categories:
+            return Response({"detail": "Catégorie invalide"}, status=400)
+
+        user.category = new_category
+        user.save()
+        return Response({"detail": "Catégorie mise à jour"}, status=200)

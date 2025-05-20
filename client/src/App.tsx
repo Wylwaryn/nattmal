@@ -10,11 +10,14 @@ import Contact from "./pages/contact";
 import Galeries from "./pages/galeries";
 import Legal from "./pages/legal";
 import Account from "./pages/account";
-import Auth from "./pages/auth";
+import Auth from "./pages/authModal";
 import "./App.css";
+import { SessionProvider } from "./context/sessionProvider";
 
 function App() {
   const [activePage, setActivePage] = useState("accueil");
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authSection, setAuthSection] = useState<"login" | "signup">("login");
 
   useEffect(() => {
     const path = window.location.pathname.replace("/", "");
@@ -45,44 +48,58 @@ function App() {
   }, [activePage]);
 
   const navigate = (path: string) => {
-    const [page, section] = path.split(/[#:]/);
+  const [page, section] = path.split(/[#:]/);
 
-    const currentPage = activePage;
-    if (currentPage && currentPage !== page) {
-      sessionStorage.setItem("lastPage", currentPage);
-      if (!sessionStorage.getItem("firstPage")) {
-        sessionStorage.setItem("firstPage", currentPage);
-      }
-    }
+  // Gestion spéciale pour auth#login ou auth#signup
+  if (page === "auth") {
+    setAuthSection((section === "signup" ? "signup" : "login"));
+    setShowAuthModal(true);
+    return;
+  }
 
-    setActivePage(page);
-    if (page === "contact" && section) {
-      sessionStorage.setItem("contactSection", section);
+  const currentPage = activePage;
+  if (currentPage && currentPage !== page) {
+    sessionStorage.setItem("lastPage", currentPage);
+    if (!sessionStorage.getItem("firstPage")) {
+      sessionStorage.setItem("firstPage", currentPage);
     }
-    if (page === "legal" && section) {
-      sessionStorage.setItem("legalSection", section);
-    }
-    window.history.pushState({}, "", `/${path}`);
-  };
+  }
+
+  setActivePage(page);
+  if (page === "contact" && section) {
+    sessionStorage.setItem("contactSection", section);
+  }
+  if (page === "legal" && section) {
+    sessionStorage.setItem("legalSection", section);
+  }
+
+  window.history.pushState({}, "", `/${path}`);
+};
+
 
   return (
-    <div className="relative min-h-screen z-0">
-      <Header activePage={activePage} onNavigate={navigate} />
-      <main className="pt-20">
-        {activePage === "accueil" && <Home onNavigate={navigate} />}
-        {activePage === "next-festival" && <NextFestival />}
-        {activePage === "map" && <CarteInteractive />}
-        {activePage === "actualities" && <Actualities onNavigate={navigate} />}
-        {activePage === "galeries" && <Galeries />}
-        {activePage === "infos" && <Infos onNavigate={navigate} />}
-        {activePage === "contact" && <Contact />}
-        {activePage === "legal" && <Legal />}
-        {activePage === "auth" && <Auth />}
-        {activePage === "account" && <Account />}
-      </main>
-
-      <Footer />
-    </div>
+    <SessionProvider>
+      <div className="relative min-h-screen z-0">
+        <Header activePage={activePage} onNavigate={navigate} />
+        <main className="pt-20">
+          {activePage === "accueil" && <Home onNavigate={navigate} />}
+          {activePage === "next-festival" && <NextFestival />}
+          {activePage === "map" && <CarteInteractive />}
+          {activePage === "actualities" && (
+            <Actualities onNavigate={navigate} />
+          )}
+          {activePage === "galeries" && <Galeries />}
+          {activePage === "infos" && <Infos onNavigate={navigate} />}
+          {activePage === "contact" && <Contact />}
+          {activePage === "legal" && <Legal />}
+          {showAuthModal && (
+  <Auth section={authSection} onClose={() => setShowAuthModal(false)} />
+)}
+          {activePage === "account" && <Account />}
+        </main>
+        <Footer />
+      </div>
+    </SessionProvider>
   );
 }
 
