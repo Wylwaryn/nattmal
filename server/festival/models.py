@@ -100,3 +100,15 @@ class Gallery(models.Model):
         return f"Galerie {self.year}"
     class Meta:
         verbose_name_plural = "Galeries"
+
+class Order(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.IntegerField()  # en centimes
+    quantity = models.IntegerField()
+    participants = models.JSONField()
+    days = models.JSONField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    email = models.EmailField()
+
+    def __str__(self):
+        return f"{self.name} ({self.price/100:.2f} €)"

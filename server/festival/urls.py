@@ -1,6 +1,6 @@
 # festival/urls.py
 from django.urls import path
-from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView
+from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView, CreateCheckoutSessionView
 
 urlpatterns = [
     path("artists/", ArtistListAPIView.as_view(), name="artist-list"),
@@ -11,4 +11,5 @@ urlpatterns = [
     path("galleries/", GalleryListView.as_view()),
     path("snacks/", SnackListView.as_view()),
     path("zones/", ZoneListView.as_view()),
+    path("create-checkout-session/", CreateCheckoutSessionView.as_view(), name="create-checkout-session"),
 ]

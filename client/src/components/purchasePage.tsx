@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { loadStripe } from "@stripe/stripe-js";
 
 interface Ticket {
   id: number;
@@ -20,6 +21,8 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
   const [selectedDays, setSelectedDays] = useState<string[]>([]);
   const [peopleCount, setPeopleCount] = useState(1);
   const [names, setNames] = useState<string[]>([""]);
+  const [email, setEmail] = useState("");
+  const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
   const toggleDay = (day: string) => {
     setSelectedDays((prev) =>
@@ -41,6 +44,57 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
     setPeopleCount(value);
     setNames(Array.from({ length: value }, (_, i) => names[i] || ""));
   };
+
+  const handlePayment = async () => {
+    const stripe = await stripePromise;
+
+    const total = ticket.price * peopleCount * (ticket.id === 1 ? dayCount : 1);
+
+    const res = await fetch("/api/create-checkout-session/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        label: ticket.name,
+        price: total * 100,
+        quantity: 1,
+        participants: names,
+        days: ticket.id === 1 ? selectedDays : [],
+        email, // ← ici
+      }),
+    });
+
+    const data = await res.json();
+    await stripe?.redirectToCheckout({ sessionId: data.id });
+  };
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const token = localStorage.getItem("accessToken");
+      if (!token) return;
+
+      try {
+        const res = await fetch("/api/me/", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!res.ok) throw new Error();
+
+        const data = await res.json();
+        if (data.username) {
+          setNames((prev) => [data.username, ...prev.slice(1)]);
+        }
+        if (data.email) {
+          setEmail(data.email);
+        }
+      } catch {
+        console.log("Utilisateur non connecté ou erreur de chargement.");
+      }
+    };
+
+    fetchUserData();
+  }, []);
 
   return (
     <section className="py-12 bg-gris-granit text-white px-4">
@@ -166,16 +220,29 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                   </div>
                 ))}
               </div>
+              <div>
+                <label className="block mb-2 font-semibold">
+                  Email de contact
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-2 rounded bg-white text-black"
+                  required
+                />
+              </div>
 
               <p className="text-right text-lg font-bold text-cuivre">
                 Total : {ticket.price * dayCount * peopleCount} €
               </p>
 
               <button
-                type="submit"
+                type="button"
+                onClick={handlePayment}
                 className="bg-cuivre hover:bg-rouge-ambre text-white font-bold py-2 px-4 rounded mt-4"
               >
-                Continuer vers le paiement
+                Payer
               </button>
             </form>
           )}
@@ -239,10 +306,11 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
               </p>
 
               <button
-                type="submit"
+                type="button"
+                onClick={handlePayment}
                 className="bg-cuivre hover:bg-rouge-ambre text-white font-bold py-2 px-4 rounded mt-4"
               >
-                Continuer vers le paiement
+                Payer
               </button>
             </form>
           )}

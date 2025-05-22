@@ -11,6 +11,7 @@ import Galeries from "./pages/galeries";
 import Legal from "./pages/legal";
 import Account from "./pages/account";
 import Auth from "./pages/authModal";
+import Success from "./pages/success";
 import "./App.css";
 import { SessionProvider } from "./context/sessionProvider";
 
@@ -96,6 +97,8 @@ function App() {
   <Auth section={authSection} onClose={() => setShowAuthModal(false)} />
 )}
           {activePage === "account" && <Account />}
+          {activePage === "success" && <Success />}
+          {activePage === "cancel" && <p className="text-center text-rouge-ambre py-12">Paiement annulé.</p>}
         </main>
         <Footer />
       </div>
