@@ -109,6 +109,7 @@ class Order(models.Model):
     days = models.JSONField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     email = models.EmailField()
+    stripe_session_id = models.CharField(max_length=255, blank=True, null=True)
 
     def __str__(self):
         return f"{self.name} ({self.price/100:.2f} €)"
