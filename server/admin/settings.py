@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-dwu!a+^^k%+ho$4c8t(0)c@^3251l71)q3e26q8x&+j_3nkz@o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["nattmal.onrender.com"]
 
 
 # Application definition
