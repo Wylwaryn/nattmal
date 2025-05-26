@@ -3,8 +3,6 @@
 # Sortie en cas d'erreur
 set -o errexit
 
-cd server
-
 # Applique les migrations Django
 echo ">>> Migration de la base de données"
 python manage.py migrate
