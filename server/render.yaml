@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: nattmal-backend
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn admin.wsgi:application"
+    rootDir: server
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: "admin.settings"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: DATABASE_URL
+        fromService:
+          name: nattmal-db
+          type: pserv
+          property: connectionString
+
+databases:
+  - name: nattmal-db
+    plan: free
+    postgresMajorVersion: "13"
