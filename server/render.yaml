@@ -18,7 +18,7 @@ services:
         sync: false
       - key: DATABASE_URL
         fromService:
-          name: nattmal-bd
+          name: dpg-d0q9r6ripnbc73e6avb0-a
           type: pserv
           property: connectionString
 
