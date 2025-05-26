@@ -80,8 +80,11 @@ WSGI_APPLICATION = 'admin.wsgi.application'
 import dj_database_url
 
 DATABASES = {
-    'default': dj_database_url.config(conn_max_age=600)
+    'default': dj_database_url.config(default=None, conn_max_age=600)
 }
+
+if DATABASES['default'] is None:
+    raise Exception("🚨 La variable d'environnement DATABASE_URL est manquante !")
 
 
 
