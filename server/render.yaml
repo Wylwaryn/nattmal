@@ -3,7 +3,7 @@ services:
     name: nattmal-backend
     runtime: python
     plan: free
-    buildCommand: "./build.sh"
+    buildCommand: "./server/build.sh"
     startCommand: "gunicorn admin.wsgi:application"
     rootDir: server
     envVars:
