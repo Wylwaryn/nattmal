@@ -3,8 +3,8 @@ services:
     name: nattmal-backend
     runtime: python
     plan: free
-    buildCommand: "pip install -r requirements.txt && ./server/build.sh"
-    startCommand: "PYTHONPATH=./server gunicorn admin.wsgi:application"
+    buildCommand: "pip install -r requirements.txt && ./build.sh"
+    startCommand: "gunicorn admin.wsgi:application"
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: "admin.settings"
