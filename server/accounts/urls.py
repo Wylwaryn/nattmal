@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import SignupView, LoginView, ProfileView, DeleteAccountView, UpdateCategoryView
+from .views import SignupView, LoginView, ProfileView, DeleteAccountView, UpdateCategoryView, UpdateUsernameView, ChangePasswordView
 
 urlpatterns = [
     path("signup/", SignupView.as_view(), name="signup"),
@@ -7,4 +7,6 @@ urlpatterns = [
     path("me/", ProfileView.as_view(), name="me"),
     path("delete-account/", DeleteAccountView.as_view(), name="delete-account"),
     path("update-category/", UpdateCategoryView.as_view(), name="update-category"),
+    path("update-username/", UpdateUsernameView.as_view(), name="update-username"),
+    path("change-password/", ChangePasswordView.as_view(), name="change-password"),
 ]

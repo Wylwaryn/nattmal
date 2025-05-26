@@ -39,3 +39,7 @@ media/
 # --- VSCode / IDE ---
 .vscode/
 .idea/
+
+# outil pour test de dev
+
+devtools.py

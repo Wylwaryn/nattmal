@@ -150,3 +150,10 @@ REST_FRAMEWORK = {
 STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY")
 STRIPE_PUBLISHABLE_KEY = config("STRIPE_PUBLISHABLE_KEY")
 STRIPE_WEBHOOK_SECRET = "whsec_..."
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(days=7),  # par exemple
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=30),
+}

@@ -240,7 +240,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
               <button
                 type="button"
                 onClick={handlePayment}
-                className="bg-cuivre hover:bg-rouge-ambre text-white font-bold py-2 px-4 rounded mt-4"
+                className="buttons-buy flex self-center text-bleu-nuit font-bold py-2 px-4 rounded mt-4"
               >
                 Payer
               </button>
@@ -308,7 +308,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
               <button
                 type="button"
                 onClick={handlePayment}
-                className="bg-cuivre hover:bg-rouge-ambre text-white font-bold py-2 px-4 rounded mt-4"
+                className="buttons-buy flex self-center text-white font-bold py-2 px-4 rounded mt-4"
               >
                 Payer
               </button>

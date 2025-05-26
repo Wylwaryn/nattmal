@@ -1,4 +1,5 @@
 from django.db import models
+from uuid import uuid4
 
 class Artist(models.Model):
     name = models.CharField(max_length=100)
@@ -113,3 +114,12 @@ class Order(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.price/100:.2f} €)"
+
+class Ticket(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="tickets")
+    name = models.CharField(max_length=200)
+    qr_code = models.CharField(max_length=64, unique=True, default=uuid4)
+    pdf = models.FileField(upload_to="tickets/")
+
+    def __str__(self):
+        return f"{self.name} – {self.order.name}"

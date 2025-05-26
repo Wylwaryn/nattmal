@@ -6,6 +6,18 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 User = get_user_model()
 
+import re
+
+def is_strong_password(password: str) -> bool:
+    return (
+        len(password) >= 8 and
+        re.search(r"[A-Z]", password) and         # au moins une majuscule
+        re.search(r"[a-z]", password) and         # au moins une minuscule
+        re.search(r"[0-9]", password) and         # au moins un chiffre
+        re.search(r"[!@#$%^&*(),.?\":{}|<>]", password)  # au moins un caractère spécial
+    )
+
+
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -62,7 +74,10 @@ class SignupView(APIView):
 
         if not all([username, email, password]):
             return Response({"detail": "Champs manquants."}, status=status.HTTP_400_BAD_REQUEST)
-
+        if not is_strong_password(password):
+            return Response({
+                "detail": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
+            }, status=status.HTTP_400_BAD_REQUEST)
         if User.objects.filter(username=username).exists():
             return Response({"detail": "Nom d'utilisateur déjà utilisé."}, status=status.HTTP_400_BAD_REQUEST)
         if User.objects.filter(email=email).exists():
@@ -102,3 +117,38 @@ class UpdateCategoryView(APIView):
         user.category = new_category
         user.save()
         return Response({"detail": "Catégorie mise à jour"}, status=200)
+    
+class UpdateUsernameView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def patch(self, request):
+        new_username = request.data.get("username")
+        if not new_username:
+            return Response({"detail": "Nom d'utilisateur requis."}, status=400)
+        if User.objects.filter(username=new_username).exists():
+            return Response({"detail": "Ce nom d'utilisateur est déjà utilisé."}, status=400)
+
+        user = request.user
+        user.username = new_username
+        user.save()
+        return Response({"detail": "Nom d'utilisateur mis à jour."}, status=200)
+
+class ChangePasswordView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        old_password = request.data.get("old_password")
+        new_password = request.data.get("new_password")
+
+        if not user.check_password(old_password):
+            return Response({"detail": "Mot de passe actuel incorrect."}, status=403)
+
+        # if not is_strong_password(new_password):
+        #     return Response({
+        #         "detail": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
+        #     }, status=400)
+
+        user.set_password(new_password)
+        user.save()
+        return Response({"detail": "Mot de passe mis à jour avec succès."}, status=200)

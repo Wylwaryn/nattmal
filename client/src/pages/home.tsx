@@ -6,6 +6,7 @@ import PurchasePage from "../components/purchasePage";
 import Partners from "../components/parteners";
 import { authFetch } from "../utils/authFetch";
 
+// Interface TypeScript représentant un billet
 interface Ticket {
   id: number;
   name: string;
@@ -14,10 +15,14 @@ interface Ticket {
   picture: string;
 }
 
+// Composant principal de la page d'accueil
 const Home = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
+  // ID du billet actuellement sélectionné (pour affichage de la page d'achat)
   const [selectedTicketId, setSelectedTicketId] = useState<number | null>(null);
+  // Liste des billets disponibles, récupérés depuis l'API
   const [tickets, setTickets] = useState<Ticket[]>([]);
 
+  // Effet de récupération des billets à l'affichage de la page
   useEffect(() => {
     const fetchTickets = async () => {
       try {
@@ -32,28 +37,36 @@ const Home = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
     fetchTickets();
   }, []);
 
+  // Callback déclenché lors de l'achat d'un billet
   const handleBuy = (id: number) => {
     setSelectedTicketId(id);
   };
 
+  // Callback pour revenir à la liste des billets
   const handleBack = () => {
     setSelectedTicketId(null);
   };
 
+  // Recherche du billet sélectionné
   const selectedTicket = tickets.find((t) => t.id === selectedTicketId);
 
   return (
     <>
       <div id="home">
+        {/* Introduction du festival */}
         <Intro />
+
+        {/* Section de présentation des festivals */}
         <Festivals onNavigate={onNavigate} />
 
+        {/* Affiche les billets disponibles ou la page d'achat selon le contexte */}
         {!selectedTicket && <TicketsOffice onBuy={handleBuy} tickets={tickets} />}
 
         {selectedTicket && (
           <PurchasePage ticket={selectedTicket} onBack={handleBack} />
         )}
 
+        {/* Présentation des partenaires */}
         <Partners />
       </div>
     </>

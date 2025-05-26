@@ -8,6 +8,8 @@ type Props = {
 
 const AuthModal = ({ section, onClose }: Props) => {
   const [current, setCurrent] = useState<"login" | "signup">(section);
+  const [signupPassword, setSignupPassword] = useState("");
+  const [confirmSignupPassword, setConfirmSignupPassword] = useState("");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const { setUser } = useSession();
 
@@ -53,6 +55,16 @@ const AuthModal = ({ section, onClose }: Props) => {
       else alert("Erreur inconnue");
     }
   };
+  function checkPasswordStrength(password: string): string[] {
+    const errors = [];
+    if (password.length < 8) errors.push("au moins 8 caractères");
+    if (!/[A-Z]/.test(password)) errors.push("une majuscule");
+    if (!/[a-z]/.test(password)) errors.push("une minuscule");
+    if (!/[0-9]/.test(password)) errors.push("un chiffre");
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password))
+      errors.push("un caractère spécial");
+    return errors;
+  }
 
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,6 +78,11 @@ const AuthModal = ({ section, onClose }: Props) => {
       .value;
 
     try {
+      const errors = checkPasswordStrength(signupPassword);
+      if (errors.length > 0) {
+        alert("Le mot de passe doit contenir :\n- " + errors.join("\n- "));
+        return;
+      }
       const res = await fetch("/api/signup/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -195,8 +212,33 @@ const AuthModal = ({ section, onClose }: Props) => {
                     type="password"
                     name="password"
                     className="w-full px-4 py-2 rounded-lg border border-gris-granit"
+                    value={signupPassword}
+                    onChange={(e) => setSignupPassword(e.target.value)}
                     required
                   />
+                  <p className="text-xs text-gris-granit mt-1">
+                    Au moins 8 caractères, avec une majuscule, une minuscule, un
+                    chiffre et un caractère spécial.
+                  </p>
+                </div>
+                <div>
+                  <label className="block font-semibold mb-1">
+                    Confirmer le mot de passe
+                  </label>
+                  <input
+                    type="password"
+                    className="w-full px-4 py-2 rounded-lg border border-gris-granit"
+                    value={confirmSignupPassword}
+                    onChange={(e) => setConfirmSignupPassword(e.target.value)}
+                    required
+                  />
+                  {signupPassword &&
+                    confirmSignupPassword &&
+                    signupPassword !== confirmSignupPassword && (
+                      <p className="text-sm text-red-600 mt-1">
+                        Les mots de passe ne correspondent pas.
+                      </p>
+                    )}
                 </div>
                 <div>
                   <label className="block font-semibold mb-1">Catégorie</label>
