@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: "pip install -r requirements.txt && ./server/build.sh"
-    startCommand: "gunicorn admin.wsgi:application"
+    startCommand: "gunicorn admin.wsgi:application --chdir server"
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: "admin.settings"
