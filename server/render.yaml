@@ -18,11 +18,11 @@ services:
         sync: false
       - key: DATABASE_URL
         fromService:
-          name: dpg-d0q9r6ripnbc73e6avb0-a
+          name: nattmal-bd
           type: pserv
           property: connectionString
 
 databases:
-  - name: nattmal-db
+  - name: nattmal-bd
     plan: free
     postgresMajorVersion: "13"
