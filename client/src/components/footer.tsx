@@ -1,6 +1,6 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import FooterPlanDuSite from "./footerSiteMap";
-import ManualTicketForm from "./manualTicketForm";
+// import ManualTicketForm from "./manualTicketForm";
 
 const Footer = () => {
   return (
@@ -40,7 +40,7 @@ const Footer = () => {
           </p>
         </div>
       </div>
-      <ManualTicketForm />
+      {/* <ManualTicketForm /> */}
     </footer>
   );
 };
