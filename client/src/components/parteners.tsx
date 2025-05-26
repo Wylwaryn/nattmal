@@ -24,7 +24,7 @@ const Partners = () => {
   }, []);
 
   return (
-    <section id="partners" className="py-16 px-4 bg-parchemin-chaud border-section-right">
+    <section id="partners" className="py-16 px-4 bg-parchemin-ancien border-section-right">
       <h2 className="text-center text-3xl lg:text-6xl text-brun-chene font-title mb-12">Partenaires</h2>
 
       <div className="flex flex-wrap gap-4 max-w-6xl mx-auto justify-center">

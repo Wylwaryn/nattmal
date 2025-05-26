@@ -14,9 +14,7 @@ export default {
         'cuivre-dore': '#C28840',
         'vert-sapin': '#5F7261',
         'brun-chene': '#5C4033',
-        'parchemin-chaud': '#E2C799',
         'parchemin-ancien': '#D8CBB3',
-        'papyrus-use': '#D4B996',
       },
       fontFamily: {
         title: ['MedievalSharp', 'cursive'],

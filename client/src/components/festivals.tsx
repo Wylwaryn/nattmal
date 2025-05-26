@@ -10,7 +10,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
   return (
     <section
       id="festivals"
-      className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-papyrus-use border-section-right"
+      className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-parchemin-ancien border-section-right"
     >
 
       {/* Bloc 2 : Prochain festival */}
