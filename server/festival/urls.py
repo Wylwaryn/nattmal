@@ -27,3 +27,12 @@ urlpatterns = [
     path("utils/fix-paths/", fix_paths_view),
     path("ping/", ping),
 ]
+
+from django.http import HttpResponseRedirect
+
+def redirect_root(request):
+    return HttpResponseRedirect("/ping/")
+
+urlpatterns += [
+    path("", redirect_root),
+]
