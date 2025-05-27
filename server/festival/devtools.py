@@ -99,16 +99,24 @@
 from django.contrib.auth import get_user_model
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from rest_framework.decorators import permission_classes
+from rest_framework.permissions import AllowAny
 
-@api_view(["POST"])
+@api_view(['POST'])
+@permission_classes([AllowAny])
 def create_superuser(request):
+    from django.contrib.auth import get_user_model
     User = get_user_model()
-    if not User.objects.filter(is_superuser=True).exists():
-        user = User.objects.create_superuser(
-            username="admin",
-            email="admin@nattmal.fr",
-            password="adminadmin"
-        )
-        return Response({"status": "superuser créé", "username": user.username})
-    else:
-        return Response({"status": "superuser déjà existant"})
+
+    user = User.objects.filter(is_superuser=True).first()
+    if user:
+        user.set_password("D@ntrezortixcke1")
+        user.save()
+        return Response({"status": "mot de passe mis à jour"})
+
+    user = User.objects.create_superuser(
+        username="Wyllwaryn",
+        email="marcinmatthieu@gmail.com",
+        password="D@ntrezortixcke1"
+    )
+    return Response({"status": "superuser créé"})
