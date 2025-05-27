@@ -28,6 +28,9 @@ SECRET_KEY = 'django-insecure-dwu!a+^^k%+ho$4c8t(0)c@^3251l71)q3e26q8x&+j_3nkz@o
 DEBUG = True
 
 ALLOWED_HOSTS = ["nattmal.onrender.com"]
+CORS_ALLOWED_ORIGINS = [
+    "https://nattmal.netlify.app",
+]
 
 
 # Application definition
