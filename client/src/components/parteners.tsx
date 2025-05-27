@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { authFetch } from "../utils/authFetch";
 import type { Partner } from "../types/partenerListType";
+import { api } from "../utils/api";
 import PartnerCard from "./partenerCard";
 
 const Partners = () => {
@@ -12,7 +13,7 @@ const Partners = () => {
   useEffect(() => {
     const fetchPartners = async () => {
       try {
-        const res = await authFetch("/api/partners/");
+        const res = await authFetch(api("partners/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des partenaires");
         const data = await res.json();
         setPartnerList(data);

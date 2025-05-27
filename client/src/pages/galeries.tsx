@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api";
 
 interface GalleryEntry {
   year: string;
@@ -13,7 +14,7 @@ const Galeries = () => {
   useEffect(() => {
     const fetchGalleries = async () => {
       try {
-        const res = await authFetch("/api/galleries/");
+        const res = await authFetch(api("galleries/"));
         if (!res.ok) throw new Error("Erreur de chargement des galeries");
         const data = await res.json();
         setGalleryData(data);

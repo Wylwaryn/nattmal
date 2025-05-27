@@ -5,6 +5,7 @@ import TicketsOffice from "../components/ticketsOffice";
 import PurchasePage from "../components/purchasePage";
 import Partners from "../components/parteners";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api";
 
 // Interface TypeScript représentant un billet
 interface Ticket {
@@ -26,7 +27,7 @@ const Home = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
   useEffect(() => {
     const fetchTickets = async () => {
       try {
-        const res = await authFetch("/api/passes/");
+        const res = await authFetch(api("passes/"));
         if (!res.ok) throw new Error("Erreur chargement billets");
         const data = await res.json();
         setTickets(data);

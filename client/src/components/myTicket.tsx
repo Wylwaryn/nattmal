@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { api } from "../utils/api";
 
 interface Ticket {
   name: string;
@@ -14,7 +15,7 @@ const MyTickets = () => {
     const token = localStorage.getItem("accessToken");
     if (!token) return;
 
-    fetch("/api/my-tickets/", {
+    fetch(api("my-tickets/"), {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

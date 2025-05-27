@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSession } from "../hook/useSession";
+import { api } from "../utils/api";
 
 type Props = {
   section: "login" | "signup";
@@ -26,7 +27,7 @@ const AuthModal = ({ section, onClose }: Props) => {
       .value;
 
     try {
-      const res = await fetch("/api/login/", {
+      const res = await fetch(api("login/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identify, password }),
@@ -37,7 +38,7 @@ const AuthModal = ({ section, onClose }: Props) => {
       localStorage.setItem("accessToken", data.access);
       localStorage.setItem("refreshToken", data.refresh);
 
-      const resProfile = await fetch("/api/me/", {
+      const resProfile = await fetch(api("me/"), {
         headers: { Authorization: `Bearer ${data.access}` },
       });
 
@@ -83,7 +84,7 @@ const AuthModal = ({ section, onClose }: Props) => {
         alert("Le mot de passe doit contenir :\n- " + errors.join("\n- "));
         return;
       }
-      const res = await fetch("/api/signup/", {
+      const res = await fetch(api("signup/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, email, password, category }),
@@ -94,7 +95,7 @@ const AuthModal = ({ section, onClose }: Props) => {
       localStorage.setItem("accessToken", data.access);
       localStorage.setItem("refreshToken", data.refresh);
 
-      const resProfile = await fetch("/api/me/", {
+      const resProfile = await fetch(api("me/"), {
         headers: { Authorization: `Bearer ${data.access}` },
       });
 

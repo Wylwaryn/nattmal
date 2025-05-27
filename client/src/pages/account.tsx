@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
 import MyTickets from "../components/myTicket";
+import { api } from "../utils/api";
 
 // Fonction de vérification de la robustesse du mot de passe
 function checkPasswordStrength(password: string): string[] {
@@ -31,7 +32,7 @@ const Account = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await authFetch("/api/me/");
+        const res = await authFetch(api("me/"));
         if (!res.ok) throw new Error("Échec du chargement du profil");
         const data = await res.json();
         setUser({
@@ -69,7 +70,7 @@ const Account = () => {
     if (!token) return;
 
     try {
-      const res = await fetch("/api/delete-account/", {
+      const res = await fetch(api("delete-account/"), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -97,7 +98,7 @@ const Account = () => {
   const handleUsernameUpdate = async () => {
     const token = localStorage.getItem("accessToken");
     try {
-      const res = await fetch("/api/update-username/", {
+      const res = await fetch(api("update-username/"), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -127,7 +128,7 @@ const Account = () => {
 
     const token = localStorage.getItem("accessToken");
     try {
-      const res = await fetch("/api/change-password/", {
+      const res = await fetch(api("change-password/"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -220,7 +221,7 @@ const Account = () => {
             const newCategory = e.target.value;
             const token = localStorage.getItem("accessToken");
             try {
-              const res = await fetch("/api/update-category/", {
+              const res = await fetch(api("update-category/"), {
                 method: "PATCH",
                 headers: {
                   "Content-Type": "application/json",

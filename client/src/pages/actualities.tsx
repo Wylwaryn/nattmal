@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api";
 
 interface ActualitiesProps {
   onNavigate: (path: string) => void;
@@ -19,7 +20,7 @@ const Actualities = ({ onNavigate }: ActualitiesProps) => {
   useEffect(() => {
     const fetchActualities = async () => {
       try {
-        const res = await authFetch("/api/actualities/");
+        const res = await authFetch(api("actualities/"));
         if (!res.ok)
           throw new Error("Erreur lors du chargement des actualités");
         const data = await res.json();

@@ -2,6 +2,7 @@ import Programmation from "./programmation";
 import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
 import SnackMenuCard from "./snackMenuCard";
+import { api } from "../utils/api";
 
 interface Zone {
   id: string;
@@ -31,7 +32,7 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
     if (zone.zoneType === "snack") {
       const fetchSnacks = async () => {
         try {
-          const res = await authFetch("/api/snacks/");
+          const res = await authFetch(api("/snacks/"));
           if (!res.ok) throw new Error("Erreur lors du chargement des snacks");
           const data = await res.json();
           setSnacks(data);

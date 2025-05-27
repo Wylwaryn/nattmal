@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api";
 import useIsMobile from "../hook/useIsMobile";
 
 const dayMap: Record<string, number> = {
@@ -57,7 +58,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
   useEffect(() => {
     const fetchProgrammation = async () => {
       try {
-        const res = await authFetch("/api/programmation/");
+        const res = await authFetch(api("/programmation/"));
         if (!res.ok) throw new Error("Erreur lors du chargement de la programmation");
         const data = await res.json();
         setProgramList(data);

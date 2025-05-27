@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { loadStripe } from "@stripe/stripe-js";
+import { api } from "../utils/api";
 
 interface Ticket {
   id: number;
@@ -50,7 +51,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
 
     const total = ticket.price * peopleCount * (ticket.id === 1 ? dayCount : 1);
 
-    const res = await fetch("/api/create-checkout-session/", {
+    const res = await fetch(api("create-checkout-session/"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -73,7 +74,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
       if (!token) return;
 
       try {
-        const res = await fetch("/api/me/", {
+        const res = await fetch(api("me/"), {
           headers: {
             Authorization: `Bearer ${token}`,
           },

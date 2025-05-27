@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api";
 
 interface Artist {
   id: number;
@@ -18,7 +19,7 @@ const Artists = ({ preview }: ArtistsProps) => {
   useEffect(() => {
     const fetchArtists = async () => {
       try {
-        const res = await authFetch("/api/artists/");
+        const res = await authFetch(api("artists/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des artistes");
         const data = await res.json();
         setArtistsList(data);

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { authFetch } from "../utils/authFetch";
+import { api } from "../utils/api"
 import mapImage from "../assets/map-festival.png";
 import CheckboxFilter from "../components/map-filter";
 import ZoneInfoPanel from "../components/zoneInfoPanel";
@@ -31,7 +32,7 @@ const CarteInteractive = () => {
   useEffect(() => {
     const fetchZones = async () => {
       try {
-        const res = await authFetch("/api/zones/");
+        const res = await authFetch(api("/zones/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des zones");
         const data = await res.json();
         setZones(data);
