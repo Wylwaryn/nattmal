@@ -1,7 +1,7 @@
 # festival/urls.py
 from django.urls import path
 from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView, CreateCheckoutSessionView, StripeWebhookView, MyTicketsView, TicketsByEmailView
-from .devtools import simulate_webhook, create_manual_ticket, create_superuser
+from .devtools import create_superuser
 
 urlpatterns = [
     path("artists/", ArtistListAPIView.as_view(), name="artist-list"),
