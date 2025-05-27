@@ -29,7 +29,7 @@ const TicketsOffice = ({ tickets, onBuy }: Props) => {
             className="bg-bleu-nuit rounded-xl shadow-lg max-w-xs p-6 flex flex-col items-center text-bleu-ciel"
           >
             <img
-              src={ticket.picture}
+              src={`/passes/${ticket.picture.split("/").pop()}`}
               alt={ticket.name}
               className="w-48 h-28 object-contain mb-4"
             />
