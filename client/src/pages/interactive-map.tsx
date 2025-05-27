@@ -32,7 +32,7 @@ const CarteInteractive = () => {
   useEffect(() => {
     const fetchZones = async () => {
       try {
-        const res = await authFetch(api("/zones/"));
+        const res = await authFetch(api("zones/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des zones");
         const data = await res.json();
         setZones(data);
