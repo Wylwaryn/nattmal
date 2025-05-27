@@ -4,6 +4,11 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://https://nattmal.onrender.com/api/:splat"
+  to = "https://TON_BACKEND_URL/api/:splat"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
