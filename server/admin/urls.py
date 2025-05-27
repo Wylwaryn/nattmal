@@ -22,8 +22,14 @@ from django.conf.urls.static import static
 
 from django.urls import include
 
+from django.http import HttpResponseRedirect
+
+def redirect_root(request):
+    return HttpResponseRedirect("/ping/")
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('accounts.urls')),
     path("api/", include("festival.urls")),
+    path("", redirect_root),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
