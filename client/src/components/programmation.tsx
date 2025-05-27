@@ -58,7 +58,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
   useEffect(() => {
     const fetchProgrammation = async () => {
       try {
-        const res = await authFetch(api("/programmation/"));
+        const res = await authFetch(api("programmation/"));
         if (!res.ok) throw new Error("Erreur lors du chargement de la programmation");
         const data = await res.json();
         setProgramList(data);
