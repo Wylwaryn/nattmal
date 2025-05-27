@@ -3,6 +3,11 @@ from django.urls import path
 from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView, CreateCheckoutSessionView, StripeWebhookView, MyTicketsView, TicketsByEmailView, fix_paths_view
 from .devtools import create_superuser
 
+from django.http import JsonResponse
+
+def ping(request):
+    return JsonResponse({"status": "ok"})
+
 urlpatterns = [
     path("artists/", ArtistListAPIView.as_view(), name="artist-list"),
     path("partners/", PartnerListAPIView.as_view(), name="partner-list"),
@@ -20,4 +25,5 @@ urlpatterns = [
     # path("create-manual-ticket/", create_manual_ticket),
     path("create-superuser/", create_superuser),
     path("utils/fix-paths/", fix_paths_view),
+    path("ping/", ping),
 ]
