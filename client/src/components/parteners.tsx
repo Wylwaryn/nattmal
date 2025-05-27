@@ -49,7 +49,7 @@ const Partners = () => {
             className="bg-white rounded-lg overflow-hidden p-2 max-w-20 sm:max-w-40"
           >
             <img
-              src={partner.picture}
+              src={`/partners/${partner.picture.split("/").pop()}`}
               alt={partner.name}
               className="w-full h-auto object-contain"
             />

@@ -54,12 +54,19 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const [selectedScene, setSelectedScene] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
   const now = new Date(2025, 6, 17, 10, 45);
+  const getImagePath = (picture: string) => {
+    const filename = picture.split("/").pop() || picture;
+    if (picture.includes("artist")) return `/artists/${filename}`;
+    if (picture.includes("event")) return `/events/${filename}`;
+    return `/events/${filename}`; // fallback : mieux vaut afficher que rien
+  };
 
   useEffect(() => {
     const fetchProgrammation = async () => {
       try {
         const res = await authFetch(api("programmation/"));
-        if (!res.ok) throw new Error("Erreur lors du chargement de la programmation");
+        if (!res.ok)
+          throw new Error("Erreur lors du chargement de la programmation");
         const data = await res.json();
         setProgramList(data);
       } catch (err) {
@@ -106,28 +113,52 @@ const Programmation = ({ sceneName, preview }: Props) => {
 
       {!sceneName && (
         <div className="flex flex-wrap justify-center gap-4 mb-6">
-          <select className="border px-3 py-1 rounded" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          >
             <option value="">Par catégorie</option>
             {categories.map((cat) => (
-              <option key={cat} value={cat}>{cat}</option>
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
             ))}
           </select>
-          <select className="border px-3 py-1 rounded" value={selectedScene} onChange={(e) => setSelectedScene(e.target.value)}>
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedScene}
+            onChange={(e) => setSelectedScene(e.target.value)}
+          >
             <option value="">Par scène</option>
             {scenes.map((scene) => (
-              <option key={scene} value={scene}>{scene}</option>
+              <option key={scene} value={scene}>
+                {scene}
+              </option>
             ))}
           </select>
-          <select className="border px-3 py-1 rounded" value={selectedSlot} onChange={(e) => setSelectedSlot(e.target.value)}>
+          <select
+            className="border px-3 py-1 rounded"
+            value={selectedSlot}
+            onChange={(e) => setSelectedSlot(e.target.value)}
+          >
             <option value="">Par horaire</option>
             {slots.map((slot) => (
-              <option key={slot.value} value={slot.value}>{slot.label}</option>
+              <option key={slot.value} value={slot.value}>
+                {slot.label}
+              </option>
             ))}
           </select>
         </div>
       )}
 
-      <ul className={preview ? "flex flex-row justify-center gap-4 sm:px-4" : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"}>
+      <ul
+        className={
+          preview
+            ? "flex flex-row justify-center gap-4 sm:px-4"
+            : "flex gap-6 overflow-x-auto py-2 scrollbar-hide bg-brun-chene/40 px-4"
+        }
+      >
         {finalList.map((event) => {
           const [start, end] = parseSchedule(event.schedule);
           const isNow = start && end && now >= start && now <= end;
@@ -137,18 +168,32 @@ const Programmation = ({ sceneName, preview }: Props) => {
               key={event.id}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              className={preview ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel" : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"}
+              className={
+                preview
+                  ? "w-72 text-center border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
+                  : "min-w-48 text-center sm:w-60 border border-cuivre rounded-xl p-4 bg-bleu-nuit text-bleu-ciel"
+              }
             >
-              <img src={event.picture} alt={event.name} className="rounded mb-2" />
+              <img
+                src={getImagePath(event.picture)}
+                alt={event.name}
+                className="rounded mb-2"
+              />
               <h3 className="font-bold">{event.name}</h3>
-              {isNow && <span className="text-xs text-green-400 font-semibold">🟢 En cours</span>}
+              {isNow && (
+                <span className="text-xs text-green-400 font-semibold">
+                  🟢 En cours
+                </span>
+              )}
               <p className="text-sm">Scène : {event.zone}</p>
               <p className="text-sm">Horaire : {event.schedule}</p>
             </motion.li>
           );
         })}
         {filtered.length === 0 && (
-          <li className="text-center text-gray-400 italic">Aucun événement correspondant.</li>
+          <li className="text-center text-gray-400 italic">
+            Aucun événement correspondant.
+          </li>
         )}
       </ul>
     </section>

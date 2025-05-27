@@ -109,7 +109,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
 
         <div className="flex flex-col items-center">
           <img
-            src={ticket.picture}
+            src={`/passes/${ticket.picture.split("/").pop()}`}
             alt={ticket.name}
             className="w-40 h-24 object-contain mb-4"
           />

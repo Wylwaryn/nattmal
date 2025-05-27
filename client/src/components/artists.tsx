@@ -78,7 +78,7 @@ const Artists = ({ preview }: ArtistsProps) => {
             }
           >
             <img
-              src={artist.picture}
+              src={`/artists/${artist.picture.split("/").pop()}`}
               alt={artist.name}
               className="w-full h-auto mb-4 rounded"
             />
