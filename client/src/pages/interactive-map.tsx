@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { authFetch } from "../utils/authFetch";
 import { api } from "../utils/api"
-import mapImage from "../assets/map-festival.png";
+import mapImage from "/map-festival.png";
 import CheckboxFilter from "../components/map-filter";
 import ZoneInfoPanel from "../components/zoneInfoPanel";
 
