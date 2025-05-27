@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "../hook/useSession";
 import useScrollHeader from "../hook/useScrollHeader";
-import Logo from "../assets/logo.png";
+import Logo from "/logo.png";
 
 interface HeaderProps {
   onNavigate: (page: string) => void;
