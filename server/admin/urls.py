@@ -26,10 +26,16 @@ from django.http import HttpResponseRedirect
 
 def redirect_root(request):
     return HttpResponseRedirect("/ping/")
+from django.http import JsonResponse
+
+def ping(request):
+    return JsonResponse({"status": "ok"})
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('accounts.urls')),
     path("api/", include("festival.urls")),
+    path("ping/", ping),
     path("", redirect_root),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
