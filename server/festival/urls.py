@@ -1,6 +1,6 @@
 # festival/urls.py
 from django.urls import path
-from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView, CreateCheckoutSessionView, StripeWebhookView, MyTicketsView, TicketsByEmailView
+from .views import ArtistListAPIView, PartnerListAPIView, EventListAPIView,ActualityListView, PassListView, GalleryListView, SnackListView, ZoneListView, CreateCheckoutSessionView, StripeWebhookView, MyTicketsView, TicketsByEmailView, fix_paths_view
 from .devtools import create_superuser
 
 urlpatterns = [
@@ -19,4 +19,5 @@ urlpatterns = [
     # path("simulate-webhook/", simulate_webhook, name="simulate-webhook"),
     # path("create-manual-ticket/", create_manual_ticket),
     path("create-superuser/", create_superuser),
+    path("utils/fix-paths/", fix_paths_view),
 ]

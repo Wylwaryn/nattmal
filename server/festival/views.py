@@ -7,7 +7,8 @@ from django.shortcuts import render
 from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
+from django.views.decorators.http import require_GET
 from django.core.mail import send_mail
 from django.core.files.base import ContentFile
 
@@ -212,3 +213,19 @@ class TicketsByEmailView(APIView):
             for ticket in tickets
         ]
         return Response(data)
+
+@require_GET
+def fix_paths_view(request):
+    def fix(model, field_name, prefix):
+        for item in model.objects.all():
+            field = getattr(item, field_name)
+            if field and not field.name.startswith(prefix):
+                field.name = f"{prefix}/{field.name.split('/')[-1]}"
+                item.save()
+
+    fix(Artist, 'picture', 'artists')
+    fix(Partner, 'picture', 'partners')
+    fix(Event, 'picture', 'events')
+    fix(Pass, 'picture', 'passes')
+
+    return JsonResponse({"status": "ok", "message": "Chemins corrigés"})
