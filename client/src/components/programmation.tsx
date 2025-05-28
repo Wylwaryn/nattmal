@@ -33,6 +33,12 @@ function getTimeSlot(date: Date): string {
   return "Nuit";
 }
 
+interface Artist {
+  id: number;
+  name: string;
+  picture: string;
+}
+
 interface Event {
   id: number;
   name: string;
@@ -41,6 +47,7 @@ interface Event {
   schedule: string;
   picture: string;
   zone: string;
+  artist?: Artist; // ← ajoute ça
 }
 
 interface Props {
@@ -54,11 +61,17 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const [selectedScene, setSelectedScene] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
   const now = new Date(2025, 6, 17, 10, 45);
-  const getImagePath = (picture: string) => {
-    const filename = picture.split("/").pop() || picture;
-    if (picture.includes("artist")) return `/artists/${filename}`;
-    if (picture.includes("event")) return `/events/${filename}`;
-    return `/events/${filename}`; // fallback : mieux vaut afficher que rien
+  const getImagePath = (event: Event) => {
+    const filename = (path: string) => path.split("/").pop() || path;
+
+    if (
+      (event.category === "Concert" || event.category === "Danse") &&
+      event.artist?.picture
+    ) {
+      return `/artists/${filename(event.artist.picture)}`;
+    }
+
+    return `/events/${filename(event.picture)}`;
   };
 
   useEffect(() => {
