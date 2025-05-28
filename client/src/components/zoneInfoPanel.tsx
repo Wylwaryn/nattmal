@@ -81,7 +81,7 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
   };
 
   return (
-    <div className="items-center right-4 bg-white rounded-lg shadow-xl p-4 min-w-[280px] max-w-full z-50 border border-gray-300">
+    <div className="items-center right-4 bg-white rounded-lg shadow-xl p-4 min-w-[280px] max-w-[100vw] z-50 border border-gray-300">
       <div className="flex justify-between items-center mb-2">
         <h2 className="text-lg font-semibold">{zone.name}</h2>
         <button onClick={onClose} className="text-gray-500 hover:text-black">
