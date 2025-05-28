@@ -178,7 +178,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
           Contact
         </button>
       </nav>
-      <div className="fixed right-2 top-[5.5rem] z-10 text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full">
+      <div className="fixed right-2 top-[5.5rem] z-10 text-xs md:text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full">
         {!user ? (
           <>
             <button
