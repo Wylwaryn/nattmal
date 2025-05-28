@@ -185,6 +185,8 @@ const Programmation = ({ sceneName, preview }: Props) => {
                   🟢 En cours
                 </span>
               )}
+              <p className="text-sm">{event.category}</p>
+              <p className="text-sm">{event.name}</p>
               <p className="text-sm">Scène : {event.zone}</p>
               <p className="text-sm">Horaire : {event.schedule}</p>
             </motion.li>

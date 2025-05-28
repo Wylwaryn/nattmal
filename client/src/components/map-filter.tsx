@@ -6,7 +6,7 @@ interface Props {
 
 const CheckboxFilter = ({ filters, onToggleFilter, categories }: Props) => {
   return (
-    <div className="flex flex-wrap gap-4 my-6 p-4 bg-brun-chene rounded-lg">
+    <div className="flex flex-wrap gap-4 my-8 p-4 bg-brun-chene rounded-lg">
       {categories.map((cat) => (
         <label
           key={cat.value}

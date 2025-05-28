@@ -27,7 +27,7 @@ const Galeries = () => {
 
   return (
     <div className="px-4 py-12 max-w-screen-lg mx-auto font-serif text-bleu-nuit bg-parchemin-ancien border-section-left">
-      <h1 className="text-3xl font-title text-center text-brun-chene mb-12">
+      <h1 className="text-3xl font-title text-center text-brun-chene mb-12 mt-4">
         Galerie du festival
       </h1>
 

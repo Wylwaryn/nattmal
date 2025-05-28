@@ -16,7 +16,7 @@ const Contact = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12 font-serif text-bleu-nuit bg-parchemin-ancien border-section-left" id="contact">
-      <h1 className="text-3xl font-title text-center text-brun-chene mb-10">
+      <h1 className="text-3xl font-title text-center text-brun-chene mb-10 mt-4">
         Nous contacter
       </h1>
 

@@ -73,7 +73,7 @@ const Artists = ({ preview }: ArtistsProps) => {
             key={artist.id}
             className={
               preview
-                ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-20 sm:w-40"
+                ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-28 sm:w-40"
                 : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 min-w-36 sm:w-40"
             }
           >

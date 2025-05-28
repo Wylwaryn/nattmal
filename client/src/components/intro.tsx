@@ -17,7 +17,7 @@ const Intro = () => {
       }`}
     >
       <motion.div
-        className="max-w-3xl mx-auto text-center h-full intro-content rounded-md"
+        className="max-w-3xl mx-auto text-center h-full intro-content rounded-md mt-4"
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { authFetch } from "../utils/authFetch";
-import { api } from "../utils/api"
+import { api } from "../utils/api";
 import mapImage from "/map-festival.png";
 import CheckboxFilter from "../components/map-filter";
 import ZoneInfoPanel from "../components/zoneInfoPanel";
@@ -66,11 +66,13 @@ const CarteInteractive = () => {
         categories={categories}
       />
       <TransformWrapper
-        initialScale={1}
+        initialScale={0.9}
         minScale={0.5}
         maxScale={4}
-        wheel={{ step: 0.1 }}
         doubleClick={{ disabled: true }}
+        panning={{ disabled: true }} 
+        pinch={{ disabled: false }} 
+        wheel={{ disabled: true }} 
       >
         <TransformComponent wrapperClass="w-full h-full">
           <svg

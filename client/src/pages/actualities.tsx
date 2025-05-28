@@ -37,7 +37,7 @@ const Actualities = ({ onNavigate }: ActualitiesProps) => {
       className="max-w-3xl bg-parchemin-ancien border-section-right mx-auto px-4 py-12 font-serif text-bleu-nuit"
       id="actualities"
     >
-      <h1 className="text-3xl font-title text-center text-brun-chene mb-12">
+      <h1 className="text-3xl font-title text-center text-brun-chene mb-12 mt-4">
         Actualités du festival
       </h1>
 

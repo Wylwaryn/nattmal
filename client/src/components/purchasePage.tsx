@@ -189,7 +189,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                   Nom de chaque participant :
                 </label>
                 {Array.from({ length: peopleCount }).map((_, i) => (
-                  <div key={i} className="flex gap-2">
+                  <div key={i} className="flex flex-col lg:flex-row gap-2">
                     <input
                       type="text"
                       placeholder={`Prénom ${i + 1}`}
@@ -269,7 +269,7 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                   Nom de chaque participant :
                 </label>
                 {Array.from({ length: peopleCount }).map((_, i) => (
-                  <div key={i} className="flex gap-2">
+                  <div key={i} className="flex flex-col lg:flex-row gap-2">
                     <input
                       type="text"
                       placeholder={`Prénom ${i + 1}`}

@@ -46,7 +46,11 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
   const renderContent = () => {
     switch (zone.zoneType) {
       case "scene": {
-        return <Programmation sceneName={zone.name} />;
+        return (
+          <div className="overflow-x-auto max-w-full">
+            <Programmation sceneName={zone.name} />
+          </div>
+        );
       }
       case "snack":
         return (
