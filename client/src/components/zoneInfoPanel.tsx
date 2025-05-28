@@ -72,7 +72,7 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
       case "toilette":
         return <p>Merci de laisser ces zones propres</p>;
       case "boutique":
-        return <p>Description de la boutique “{zone.name}”.</p>;
+        return <p>{zone.name} Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat possimus dicta quod nobis, nostrum distinctio sint corrupti magni. Vitae eveniet quae inventore magni ipsa veritatis.</p>;
       case "entree":
         return <p>{zone.info}</p>;
       default:
