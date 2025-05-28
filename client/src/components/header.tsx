@@ -69,7 +69,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
       </div>
 
       {/* Colonne 2 : Titre */}
-      <div className="flex items-center justify-end max-h-20 basis-8/12 sm:basis-7/12 lg:basis-6/12">
+      <div className="flex items-center justify-end max-h-20 basis-7/12 sm:basis-6/12 lg:basis-5/12">
         <h1 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
         </h1>
@@ -121,7 +121,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
           w-full ${isOpen ? "flex" : "hidden"} 
           flex-col items-center gap-4 py-4 font-subtitle
           text-bleu-nuit md:text-sm xl:text-lg
-          lg:flex lg:flex-row lg:justify-end lg:items-center lg:w-auto lg:bg-transparent lg:py-0 lg:basis-5/12
+          lg:flex lg:flex-row lg:justify-end lg:items-center lg:w-auto lg:bg-transparent lg:py-0 lg:basis-6/12
         `}
       >
         <button
