@@ -26,7 +26,7 @@ const TicketsOffice = ({ tickets, onBuy }: Props) => {
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="bg-bleu-nuit rounded-xl shadow-lg max-w-xs p-6 flex flex-col items-center text-bleu-ciel"
+            className="bg-bleu-nuit rounded-xl shadow-lg w-72 p-6 flex flex-col items-center text-bleu-ciel"
           >
             <img
               src={`/passes/${ticket.picture.split("/").pop()}`}
