@@ -47,7 +47,7 @@ interface Event {
   schedule: string;
   picture: string;
   zone: string;
-  artist?: Artist; // ← ajoute ça
+  artist?: Artist;
 }
 
 interface Props {
@@ -188,7 +188,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
               }
             >
               <img
-                src={getImagePath(event.picture)}
+                src={getImagePath(event)}
                 alt={event.name}
                 className="rounded mb-2"
               />
