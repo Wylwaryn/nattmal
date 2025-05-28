@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "../hook/useSession";
 import useScrollHeader from "../hook/useScrollHeader";
+import { useSectionInView } from "../hook/useSectionInView";
 import Logo from "/logo.png";
 
 interface HeaderProps {
   onNavigate: (page: string) => void;
   activePage: string;
+  activeSession: string;
 }
 
 const Header = ({ onNavigate, activePage }: HeaderProps) => {
@@ -13,6 +15,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
   const headerRef = useRef<HTMLElement>(null);
   const { transform, isScrolling } = useScrollHeader(headerRef, false);
   const { user, setUser } = useSession();
+  const isTicketVisible = useSectionInView("tickets");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -144,6 +147,9 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         >
           Actualités
         </button>
+        <a href="#tickets" className={`subtitle hover:text-brun-chene ${
+            isTicketVisible ? "text-brun-chene underline" : ""
+          }`}>Billets</a>
         <button
           onClick={() => {
             onNavigate("galeries");
