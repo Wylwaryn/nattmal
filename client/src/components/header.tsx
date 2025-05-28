@@ -7,7 +7,6 @@ import Logo from "/logo.png";
 interface HeaderProps {
   onNavigate: (page: string) => void;
   activePage: string;
-  activeSession: string;
 }
 
 const Header = ({ onNavigate, activePage }: HeaderProps) => {
