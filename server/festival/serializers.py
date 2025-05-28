@@ -12,6 +12,7 @@ class PartnerSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'description', 'website', 'url', 'picture', 'type']
 
 class EventSerializer(serializers.ModelSerializer):
+    artist = ArtistSerializer(read_only=True)
     class Meta:
         model = Event
         fields = ['id', 'title', 'category', 'description', 'schedule', 'picture', 'artist', 'partner', 'zone']
