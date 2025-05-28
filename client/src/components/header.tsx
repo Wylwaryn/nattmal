@@ -131,7 +131,9 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
-            activePage === "accueil" ? "text-brun-chene underline" : ""
+            activePage === "accueil" && !isTicketVisible
+              ? "text-brun-chene underline"
+              : ""
           }`}
         >
           Accueil
@@ -142,14 +144,19 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
             setIsOpen(false);
           }}
           className={`subtitle hover:text-brun-chene ${
-            activePage === "actualités" ? "text-brun-chene underline" : ""
+            activePage === "actualities" ? "text-brun-chene underline" : ""
           }`}
         >
           Actualités
         </button>
-        <a href="#tickets" className={`subtitle hover:text-brun-chene ${
+        <a
+          href="#tickets"
+          className={`subtitle hover:text-brun-chene ${
             isTicketVisible ? "text-brun-chene underline" : ""
-          }`}>Billets</a>
+          }`}
+        >
+          Billets
+        </a>
         <button
           onClick={() => {
             onNavigate("galeries");
