@@ -68,7 +68,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
 
       {/* Colonne 2 : Titre */}
       <div className="flex items-center justify-end max-h-20 basis-8/12 sm:basis-7/12 lg:basis-6/12">
-        <h1 className="text-md sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
+        <h1 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
         </h1>
       </div>
