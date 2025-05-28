@@ -65,7 +65,7 @@ const Programmation = ({ sceneName, preview }: Props) => {
     const filename = (path: string) => path.split("/").pop() || path;
 
     if (
-      (event.category === "Concert" || event.category === "Danse") &&
+      ["Concert", "Danse", "DJ Set"].includes(event.category) &&
       event.artist?.picture
     ) {
       return `/artists/${filename(event.artist.picture)}`;
