@@ -32,7 +32,9 @@ const ContactUsager = () => {
           required
         ></textarea>
       </div>
-
+      {/* Le formulaire est présent mais l'envoi est désactivé
+      car le backend ne dispose pas d’un SMTP configuré.
+      Voir la vue côté backend (submit_contact_form) pour la suite prévue. */}
       <button
         type="submit"
         className="bg-cuivre-dore text-white font-semibold px-6 py-3 rounded-lg hover:bg-cuivre-dore/90 transition"
