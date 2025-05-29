@@ -15,18 +15,19 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
 
 from django.conf import settings
 from django.conf.urls.static import static
 
-from django.urls import include
+from django.urls import include, path
 
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
+
+from .views import submit_contact_form
+
 
 def redirect_root(request):
     return HttpResponseRedirect("/ping/")
-from django.http import JsonResponse
 
 def ping(request):
     return JsonResponse({"status": "ok"})
@@ -35,6 +36,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('accounts.urls')),
     path("api/", include("festival.urls")),
+    path('api/contact/', submit_contact_form, name='contact-form'),
     path("ping/", ping),
     path("", redirect_root),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
