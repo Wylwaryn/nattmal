@@ -301,6 +301,18 @@ const PurchasePage = ({ ticket, onBack }: Props) => {
                   </div>
                 ))}
               </div>
+              <div>
+                <label className="block mb-2 font-semibold">
+                  Email de contact
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-2 rounded bg-white text-black"
+                  required
+                />
+              </div>
 
               <p className="text-right text-lg font-bold text-cuivre">
                 Total : {ticket.price * peopleCount} €
