@@ -26,6 +26,8 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
   const translateX = origin.x + origin.width / 2 - window.innerWidth / 2;
   const translateY = origin.y + origin.height / 2 - window.innerHeight / 2;
 
+  
+
   return (
     <motion.div
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur flex items-center justify-center"
@@ -66,7 +68,7 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
 
         {/* Logo */}
         <img
-          src={partner.picture}
+          src={`/partners/${partner.picture}`}
           alt={partner.name}
           className="w-28 h-auto object-contain mx-auto mb-4"
         />
