@@ -18,6 +18,8 @@ from rest_framework.response import Response
 from rest_framework import status, permissions
 from rest_framework.permissions import IsAuthenticated
 
+from django.contrib.auth import get_user_model
+
 from .models import Artist, Partner, Event, Actuality, Pass, Gallery, Snack, Zone, Order, Ticket
 from .serializers import ArtistSerializer, PartnerSerializer, EventSerializer, ActualitySerializer, PassSerializer, GallerySerializer, SnackSerializer, ZoneSerializer
 
@@ -71,6 +73,7 @@ class CreateCheckoutSessionView(APIView):
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+User = get_user_model()
 @method_decorator(csrf_exempt, name='dispatch')
 class StripeWebhookView(APIView):
     permission_classes = [permissions.AllowAny]
@@ -115,6 +118,12 @@ Nous avons hâte de vous retrouver !
                     recipient_list=[email],
                     fail_silently=False,
                 )
+                try:
+                    user = User.objects.get(email=order.email)
+                    order.user = user
+                    order.save()
+                except User.DoesNotExist:
+                    pass
 
                 for name in order.participants:
                     qr_code_str = str(uuid4())
@@ -183,8 +192,7 @@ class MyTicketsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        email = request.user.email
-        tickets = Ticket.objects.filter(order__email=email)
+        tickets = Ticket.objects.filter(order__user=request.user)
         data = [
             {
                 "name": ticket.name,
@@ -195,24 +203,6 @@ class MyTicketsView(APIView):
         ]
         return Response(data)
 
-class TicketsByEmailView(APIView):
-    permission_classes = [permissions.AllowAny]
-
-    def get(self, request):
-        email = request.query_params.get("email")
-        if not email:
-            return Response({"detail": "Email requis."}, status=400)
-
-        tickets = Ticket.objects.filter(order__email=email)
-        data = [
-            {
-                "name": ticket.name,
-                "pass": ticket.order.name,
-                "pdf_url": ticket.pdf.url,
-            }
-            for ticket in tickets
-        ]
-        return Response(data)
 
 @require_GET
 def fix_paths_view(request):

@@ -15,9 +15,6 @@ urlpatterns = [
     path("create-checkout-session/", CreateCheckoutSessionView.as_view(), name="create-checkout-session"),
     path("stripe/webhook/", StripeWebhookView.as_view(), name="stripe-webhook"),
     path("my-tickets/", MyTicketsView.as_view(), name="my-tickets"),
-    path("tickets-by-email/", TicketsByEmailView.as_view(), name="tickets-by-email"),
-    # path("simulate-webhook/", simulate_webhook, name="simulate-webhook"),
-    # path("create-manual-ticket/", create_manual_ticket),
     path("create-superuser/", create_superuser),
     path("utils/fix-paths/", fix_paths_view),
 ]

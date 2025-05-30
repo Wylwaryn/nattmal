@@ -1,5 +1,6 @@
 from django.db import models
 from uuid import uuid4
+from django.conf import settings
 
 class Artist(models.Model):
     name = models.CharField(max_length=100)
@@ -103,6 +104,7 @@ class Gallery(models.Model):
         verbose_name_plural = "Galeries"
 
 class Order(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL)
     name = models.CharField(max_length=100)
     price = models.IntegerField()  # en centimes
     quantity = models.IntegerField()
