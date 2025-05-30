@@ -26,7 +26,10 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
   const translateX = origin.x + origin.width / 2 - window.innerWidth / 2;
   const translateY = origin.y + origin.height / 2 - window.innerHeight / 2;
 
-  
+  const getImagePath = (path: string) => {
+    const filename = path.split("/").pop() || path;
+    return `/partners/${filename}`;
+  };
 
   return (
     <motion.div
@@ -68,7 +71,7 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
 
         {/* Logo */}
         <img
-          src={`/partners/${partner.picture}`}
+          src={getImagePath(partner.picture)}
           alt={partner.name}
           className="w-28 h-auto object-contain mx-auto mb-4"
         />
