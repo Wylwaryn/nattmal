@@ -93,7 +93,7 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
               rel="noopener noreferrer"
               className="text-cuivre underline hover:text-rouge-ambre text-sm font-medium"
             >
-              Voir le site
+              {partner.website}
             </a>
           </div>
         ) : (
