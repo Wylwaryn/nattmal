@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { authFetch } from "../utils/authFetch";
 import { api } from "../utils/api";
 
+// Structure d'une galerie pour une édition donnée
 interface GalleryEntry {
   year: string;
   photos: string[];
@@ -11,6 +12,7 @@ interface GalleryEntry {
 const Galeries = () => {
   const [galleryData, setGalleryData] = useState<GalleryEntry[]>([]);
 
+  // Chargement des galeries au montage du composant
   useEffect(() => {
     const fetchGalleries = async () => {
       try {
@@ -31,6 +33,7 @@ const Galeries = () => {
         Galerie du festival
       </h1>
 
+      {/* Une section par année (édition) */}
       {galleryData.map((entry, index) => (
         <section key={index} className="mb-16">
           <h2 className="text-2xl font-bold text-cuivre-dore mb-6">

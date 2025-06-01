@@ -1,21 +1,23 @@
 import { useState, useRef, useEffect } from "react";
-import { useSession } from "../hook/useSession";
-import useScrollHeader from "../hook/useScrollHeader";
-import { useSectionInView } from "../hook/useSectionInView";
-import Logo from "/logo.png";
+import { useSession } from "../hook/useSession"; // Hook custom pour gérer la session utilisateur
+import useScrollHeader from "../hook/useScrollHeader"; // Hook custom pour cacher/montrer le header en scrollant
+import { useSectionInView } from "../hook/useSectionInView"; // Hook custom pour savoir si une section est visible à l'écran
+import Logo from "/logo.png"; // Logo du festival
 
+// Props attendues par le Header : une fonction de navigation + la page active
 interface HeaderProps {
   onNavigate: (page: string) => void;
   activePage: string;
 }
 
 const Header = ({ onNavigate, activePage }: HeaderProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  const { transform, isScrolling } = useScrollHeader(headerRef, false);
-  const { user, setUser } = useSession();
-  const isTicketVisible = useSectionInView("tickets");
+  const [isOpen, setIsOpen] = useState(false); // État du menu burger
+  const headerRef = useRef<HTMLElement>(null); // Référence pour appliquer le comportement scroll
+  const { transform, isScrolling } = useScrollHeader(headerRef, false); // Hook scroll
+  const { user, setUser } = useSession(); // Données de session utilisateur
+  const isTicketVisible = useSectionInView("tickets"); // Permet de détecter si la section "Billets" est visible
 
+  // Gestion du menu burger : fermeture en cas de clic extérieur ou touche Échap
   useEffect(() => {
     if (!isOpen) return;
 
@@ -26,7 +28,6 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (target.closest("button, nav")) return;
-
       setIsOpen(false);
     };
 
@@ -50,7 +51,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
       }}
       className="fixed top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-nuit min-h-20 lg:max-h-20"
     >
-      {/* Colonne 1 : Logo */}
+      {/* Colonne 1 : Logo, clic vers l'accueil */}
       <div className="flex items-center h-20 basis-2/12 sm:basis-1/12 lg:basis-1/12">
         <button
           onClick={() => {
@@ -68,14 +69,14 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         </button>
       </div>
 
-      {/* Colonne 2 : Titre */}
+      {/* Colonne 2 : Titre centré */}
       <div className="flex items-center justify-end max-h-20 basis-8/12 sm:basis-7/12 lg:basis-5/12">
         <h1 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
         </h1>
       </div>
 
-      {/* Colonne 3 : Bouton burger */}
+      {/* Colonne 3 : Bouton menu burger pour mobile */}
       <div className="flex items-center justify-end max-h-20 basis-1/12 sm:basis-4/12 lg:hidden">
         <button
           className="lg:hidden p-2"
@@ -114,16 +115,12 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         </button>
       </div>
 
-      {/* Navigation : un seul bloc, responsive */}
+      {/* Menu de navigation principal */}
       <nav
         id="main-nav"
-        className={`
-          w-full ${isOpen ? "flex" : "hidden"} 
-          flex-col items-center gap-4 py-4 font-subtitle
-          text-bleu-nuit md:text-sm xl:text-lg
-          lg:flex lg:flex-row lg:justify-end lg:items-center lg:w-auto lg:bg-transparent lg:py-0 lg:basis-6/12
-        `}
+        className={`w-full ${isOpen ? "flex" : "hidden"} flex-col items-center gap-4 py-4 font-subtitle text-bleu-nuit md:text-sm xl:text-lg lg:flex lg:flex-row lg:justify-end lg:items-center lg:w-auto lg:bg-transparent lg:py-0 lg:basis-6/12`}
       >
+        {/* Boutons de navigation vers les différentes pages */}
         <button
           onClick={() => {
             onNavigate("accueil");
@@ -148,6 +145,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         >
           Actualités
         </button>
+        {/* Scroll vers la section tickets */}
         <a
           href="#tickets"
           className={`subtitle hover:text-brun-chene ${
@@ -190,6 +188,8 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
           Contact
         </button>
       </nav>
+
+      {/* Barre utilisateur (login/signup ou compte/déconnexion selon session) */}
       <div className="fixed right-2 top-[5.5rem] z-10 text-xs md:text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full">
         {!user ? (
           <>

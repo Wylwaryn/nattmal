@@ -8,7 +8,7 @@ const Transport = () => {
         Accès & Transports
       </h1>
 
-      {/* Voiture */}
+      {/* 🅿️ Accès en voiture */}
       <section>
         <h2 className="text-xl font-bold text-cuivre-dore mb-2">
           Venir en voiture
@@ -76,7 +76,7 @@ const Transport = () => {
         </ul>
       </section>
 
-      {/* Train */}
+      {/* 🚆 Accès en train */}
       <section>
         <h2 className="text-xl font-bold text-cuivre-dore mb-2">
           Venir en train
@@ -93,7 +93,7 @@ const Transport = () => {
         </p>
       </section>
 
-      {/* Navette */}
+      {/* 🚌 Navette spéciale */}
       <section>
         <h2 className="text-xl font-bold text-cuivre-dore mb-2">Navette</h2>
         <p>
@@ -103,7 +103,7 @@ const Transport = () => {
         </p>
       </section>
 
-      {/* Covoiturage */}
+      {/* 🤝 Covoiturage */}
       <section>
         <h2 className="text-xl font-bold text-cuivre-dore mb-2">Covoiturage</h2>
         <p>

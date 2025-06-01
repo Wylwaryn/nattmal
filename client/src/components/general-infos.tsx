@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 interface GeneralsInfosProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string) => void; // Fonction pour naviguer vers une autre page (carte, prochain festival, etc.)
 }
 
 const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
@@ -10,16 +10,18 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
       id="infos"
       className="text-bleu-nuit font-serif gap-6 flex flex-col justify-center text-center"
     >
+      {/* Titre principal */}
       <h1 className="text-3xl font-title text-center mb-8 text-brun-chene">
         Infos Pratiques
       </h1>
 
-      {/* Liens pratiques */}
+      {/* Section : liens rapides */}
       <section className="flex flex-col items-center">
         <h2 className="text-xl font-bold text-cuivre-dore mb-2">
           Liens pratiques
         </h2>
         <div className="flex flex-wrap justify-around gap-4 w-3/4 sm:w-full lg:w-1/2">
+          {/* Bouton vers la carte interactive */}
           <motion.button
             onClick={() => onNavigate("map")}
             initial={{ opacity: 0, x: -40 }}
@@ -30,6 +32,8 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
           >
             Carte interactive
           </motion.button>
+
+          {/* Bouton vers le prochain festival */}
           <motion.button
             onClick={() => onNavigate("next-festival")}
             initial={{ opacity: 0, x: 40 }}
@@ -43,8 +47,10 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
         </div>
       </section>
 
-      {/* Infos pratiques diverses */}
+      {/* Bloc central : infos pratiques par thématique */}
       <div className="w-2/3 flex flex-col gap-6 self-center">
+
+        {/* Camping */}
         <section>
           <h2 className="text-xl font-bold text-cuivre-dore mb-2">Camping</h2>
           <p>
@@ -54,6 +60,7 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
           </p>
         </section>
 
+        {/* Objets interdits */}
         <section>
           <h2 className="text-xl font-bold text-cuivre-dore mb-2">
             Objets interdits
@@ -65,6 +72,7 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
           </p>
         </section>
 
+        {/* Accessibilité */}
         <section>
           <h2 className="text-xl font-bold text-cuivre-dore mb-2">
             Accessibilité
@@ -77,6 +85,7 @@ const GeneralsInfos = ({ onNavigate }: GeneralsInfosProps) => {
           </p>
         </section>
 
+        {/* Règlement intérieur */}
         <section>
           <h2 className="text-xl font-bold text-cuivre-dore mb-2">
             Règles générales

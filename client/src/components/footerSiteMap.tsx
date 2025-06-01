@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+// Données du plan de site : chaque section a un titre et une liste de liens
 const footerSections = [
   {
     title: "Infos",
@@ -38,6 +39,7 @@ const footerSections = [
 ];
 
 const FooterPlanDuSite = () => {
+  // openIndex stocke l’index de la section actuellement ouverte (en mobile)
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
@@ -48,18 +50,19 @@ const FooterPlanDuSite = () => {
 
       {footerSections.map((section, index) => (
         <div key={index} className="border-t border-gris-granit py-2">
-          {/* Titre de section (accordéon sur mobile, statique sur lg+) */}
+          {/* Titre de section : clicable en mobile pour déplier les liens */}
           <button
             className="w-full flex justify-between items-center font-bold text-cuivre-dore lg:cursor-default lg:pb-1"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
           >
             <span>{section.title}</span>
+            {/* Symbole accordéon visible uniquement sur mobile */}
             <span className="text-xl lg:hidden">
               {openIndex === index ? "−" : "+"}
             </span>
           </button>
 
-          {/* Liste des liens */}
+          {/* Liste des liens : visible si la section est ouverte ou sur desktop */}
           <ul
             className={`
               space-y-2 pl-2 pt-2

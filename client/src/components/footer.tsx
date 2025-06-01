@@ -1,13 +1,14 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import FooterPlanDuSite from "./footerSiteMap";
-// import ManualTicketForm from "./manualTicketForm";
+// import ManualTicketForm from "./manualTicketForm"; // (optionnel, désactivé ici)
 
 const Footer = () => {
   return (
     <footer className="bg-bleu-nuit text-bleu-ciel py-10 px-4 font-serif">
+      {/* Wrapper principal en 3 colonnes, responsive */}
       <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
 
-        {/* Colonne gauche : infos pratiques */}
+        {/* Colonne 1 : Infos pratiques */}
         <div className="text-sm space-y-2">
           <h3 className="text-lg font-semibold mb-4">Infos pratiques</h3>
           <p>📍 Lieu : Forêt de Norðheim</p>
@@ -16,12 +17,12 @@ const Footer = () => {
           <p>📞 Contact : contact@nattmal.fr</p>
         </div>
 
-        {/* Colonne centrale : plan du site */}
+        {/* Colonne 2 : Plan du site (via composant FooterPlanDuSite) */}
         <div className="text-sm">
           <FooterPlanDuSite />
         </div>
 
-        {/* Colonne droite : réseaux sociaux */}
+        {/* Colonne 3 : Réseaux sociaux + copyright */}
         <div className="text-sm space-y-4">
           <h3 className="text-lg font-semibold mb-4 text-center md:text-right">Suivez-nous</h3>
           <div className="flex justify-center md:justify-end gap-5">
@@ -40,6 +41,8 @@ const Footer = () => {
           </p>
         </div>
       </div>
+
+      {/* Zone désactivée pour un futur formulaire manuel de billets */}
       {/* <ManualTicketForm /> */}
     </footer>
   );

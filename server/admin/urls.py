@@ -1,43 +1,37 @@
-"""
-URL configuration for server project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
-
 from django.conf import settings
 from django.conf.urls.static import static
-
 from django.urls import include, path
-
 from django.http import HttpResponseRedirect, JsonResponse
 
 from .views import submit_contact_form
 
-
-def redirect_root(request):
-    return HttpResponseRedirect("/ping/")
-
+# Simple endpoint pour vérifier que le backend est bien en ligne (ping/ → status ok)
 def ping(request):
     return JsonResponse({"status": "ok"})
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/', include('accounts.urls')),
-    path("api/", include("festival.urls")),
-    path('api/contact/', submit_contact_form, name='contact-form'),
-    path("ping/", ping),
-    path("", redirect_root),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Redirection par défaut vers /ping/ si on accède à la racine du domaine
+def redirect_root(request):
+    return HttpResponseRedirect("/ping/")
 
+urlpatterns = [
+    path('admin/', admin.site.urls),  # Interface d'administration Django
+
+    # Routes liées à l'authentification, au profil, etc. (login, signup, me, etc.)
+    path('api/', include('accounts.urls')),
+
+    # Routes principales du festival (artistes, events, billets, etc.)
+    path('api/', include('festival.urls')),
+
+    # Formulaire de contact (usager, bénévole, artiste, etc.)
+    path('api/contact/', submit_contact_form, name='contact-form'),
+
+    # Route de test/monitoring (GET /ping → {"status": "ok"})
+    path("ping/", ping),
+
+    # Redirige "/" vers "/ping/"
+    path("", redirect_root),
+]
+
+# Sert les fichiers médias en développement
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

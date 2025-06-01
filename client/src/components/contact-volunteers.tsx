@@ -1,10 +1,12 @@
 const ContactBenevole = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
+      {/* Message d’introduction */}
       <p className="italic text-gris-granit mb-4">
         Vous souhaitez participer au festival en tant que bénévole ? Remplissez ce formulaire et nous vous recontacterons rapidement.
       </p>
 
+      {/* Champ : Nom complet */}
       <div>
         <label className="block font-semibold mb-1">Nom complet</label>
         <input
@@ -14,6 +16,7 @@ const ContactBenevole = () => {
         />
       </div>
 
+      {/* Champ : Email */}
       <div>
         <label className="block font-semibold mb-1">Email</label>
         <input
@@ -23,6 +26,7 @@ const ContactBenevole = () => {
         />
       </div>
 
+      {/* Champ : Téléphone (optionnel) */}
       <div>
         <label className="block font-semibold mb-1">Téléphone (optionnel)</label>
         <input
@@ -31,6 +35,7 @@ const ContactBenevole = () => {
         />
       </div>
 
+      {/* Champ : Motivation */}
       <div>
         <label className="block font-semibold mb-1">Motivation</label>
         <textarea
@@ -40,9 +45,12 @@ const ContactBenevole = () => {
           required
         ></textarea>
       </div>
-      {/* Le formulaire est présent mais l'envoi est désactivé
-      car le backend ne dispose pas d’un SMTP configuré.
-      Voir la vue côté backend (submit_contact_form) pour la suite prévue. */}
+
+      {/* Bouton de soumission (pas encore fonctionnel) */}
+      {/* 
+        Le formulaire est en place visuellement, mais aucun traitement JS ni appel backend n’est encore connecté.
+        Dans un futur développement, ce bouton pourrait envoyer une requête vers une route Django (POST) avec SMTP configuré.
+      */}
       <button
         type="submit"
         className="bg-cuivre-dore text-white font-semibold px-6 py-3 rounded-lg hover:bg-cuivre-dore/90 transition"

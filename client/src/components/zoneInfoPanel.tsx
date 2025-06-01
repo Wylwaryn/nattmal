@@ -4,6 +4,7 @@ import { authFetch } from "../utils/authFetch";
 import SnackMenuCard from "./snackMenuCard";
 import { api } from "../utils/api";
 
+// Type de zone (scène, snack, etc.)
 interface Zone {
   id: string;
   name: string;
@@ -12,6 +13,8 @@ interface Zone {
   zoneType: string;
   info: string;
 }
+
+// Type de snack lié à une zone
 interface Snack {
   id: string;
   name: string;
@@ -20,14 +23,16 @@ interface Snack {
   accompagnements: string[];
   zone_name: string;
 }
+
 interface Props {
-  zone: Zone;
-  onClose: () => void;
+  zone: Zone;           // Zone à afficher
+  onClose: () => void;  // Fonction pour fermer le panneau
 }
 
 const ZoneInfoPanel = ({ zone, onClose }: Props) => {
-  const [snacks, setSnacks] = useState<Snack[]>([]);
+  const [snacks, setSnacks] = useState<Snack[]>([]); // Liste des snacks si la zone en contient
 
+  // Charger les snacks si la zone est de type snack
   useEffect(() => {
     if (zone.zoneType === "snack") {
       const fetchSnacks = async () => {
@@ -43,15 +48,16 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
       fetchSnacks();
     }
   }, [zone]);
+
+  // Choisit dynamiquement le contenu à afficher selon le type de zone
   const renderContent = () => {
     switch (zone.zoneType) {
-      case "scene": {
+      case "scene":
         return (
           <div className="overflow-x-auto max-w-full">
             <Programmation sceneName={zone.name} />
           </div>
         );
-      }
       case "snack":
         return (
           <div className="flex flex-col lg:flex-row items-center gap-6">
@@ -82,12 +88,14 @@ const ZoneInfoPanel = ({ zone, onClose }: Props) => {
 
   return (
     <div className="items-center right-4 bg-white rounded-lg shadow-xl p-4 min-w-[280px] max-w-[100vw] z-50 border border-gray-300">
+      {/* En-tête du panneau avec bouton de fermeture */}
       <div className="flex justify-between items-center mb-2">
         <h2 className="text-lg font-semibold">{zone.name}</h2>
         <button onClick={onClose} className="text-gray-500 hover:text-black">
           ✕
         </button>
       </div>
+      {/* Contenu selon le type de zone */}
       {renderContent()}
     </div>
   );

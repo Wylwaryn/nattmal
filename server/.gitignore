@@ -39,3 +39,6 @@ media/
 # --- VSCode / IDE ---
 .vscode/
 .idea/
+
+# a servi pour le transfert des fichiers temporaires JSON vers la base de donnée.
+import_data.py

@@ -5,22 +5,28 @@ import ContactBenevole from "../components/contact-volunteers";
 import ContactArtiste from "../components/contact-artists";
 
 const Contact = () => {
+  // Type de formulaire affiché (par défaut : usager)
   const [type, setType] = useState("usager");
+
+  // Permet de préremplir le type depuis une redirection (via sessionStorage)
   useEffect(() => {
-  const stored = sessionStorage.getItem("contactSection");
-  if (stored) {
-    setType(stored);
-    sessionStorage.removeItem("contactSection");
-  }
-}, []);
+    const stored = sessionStorage.getItem("contactSection");
+    if (stored) {
+      setType(stored);
+      sessionStorage.removeItem("contactSection");
+    }
+  }, []);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12 font-serif text-bleu-nuit bg-parchemin-ancien border-section-left" id="contact">
+    <div
+      className="max-w-3xl mx-auto px-4 py-12 font-serif text-bleu-nuit bg-parchemin-ancien border-section-left"
+      id="contact"
+    >
       <h1 className="text-3xl font-title text-center text-brun-chene mb-10 mt-4">
         Nous contacter
       </h1>
 
-      {/* Mini-navigation interne */}
+      {/* Navigation pour choisir le type de formulaire */}
       <div className="flex justify-center gap-4 mb-10 flex-wrap">
         <button
           onClick={() => setType("usager")}
@@ -64,7 +70,7 @@ const Contact = () => {
         </button>
       </div>
 
-      {/* Affichage du formulaire adapté */}
+      {/* Affichage du formulaire selon le type choisi */}
       {type === "usager" && <ContactUsager />}
       {type === "partenaire" && <ContactPartenaire />}
       {type === "benevole" && <ContactBenevole />}

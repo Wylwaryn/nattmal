@@ -1,24 +1,28 @@
 import { useState, useEffect } from "react";
 
+// Composant principal pour la page "Informations légales"
 const Legal = () => {
   const [section, setSection] = useState("mentions");
 
+  // Permet de gérer les ancres (hash) dans l'URL pour afficher la bonne section au chargement
   useEffect(() => {
-  const anchor = window.location.hash.replace("#", "");
-  if (anchor && ["mentions", "cgv", "confidentialite"].includes(anchor)) {
-    setSection(anchor);
-  }
-}, []);
+    const anchor = window.location.hash.replace("#", "");
+    if (anchor && ["mentions", "cgv", "confidentialite"].includes(anchor)) {
+      setSection(anchor);
+    }
+  }, []);
+
   return (
     <div
       className="max-w-3xl mx-auto px-4 py-12 font-serif text-bleu-nuit bg-parchemin-ancien border-section-left space-y-10"
       id="legal"
     >
+      {/* Titre principal */}
       <h1 className="text-3xl font-title text-brun-chene text-center mb-8">
         Informations légales
       </h1>
 
-      {/* Navigation interne */}
+      {/* Navigation entre les sections */}
       <div className="flex justify-center gap-4 mb-6 flex-wrap">
         <button
           onClick={() => setSection("mentions")}
@@ -52,7 +56,7 @@ const Legal = () => {
         </button>
       </div>
 
-      {/* Contenu conditionnel */}
+      {/* Affichage conditionnel du contenu selon la section sélectionnée */}
       {section === "mentions" && (
         <section className="space-y-4 text-left">
           <h2 className="text-2xl font-bold text-cuivre-dore">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { authFetch } from "../utils/authFetch";
-import { api } from "../utils/api";
+import { motion } from "framer-motion"; // Librairie d'animation pour React
+import { authFetch } from "../utils/authFetch"; // Fetch personnalisé avec authentification
+import { api } from "../utils/api"; // Générateur d'URL d'API (ex: /api/artists/)
 
 interface Artist {
   id: number;
@@ -10,19 +10,20 @@ interface Artist {
 }
 
 interface ArtistsProps {
-  preview?: boolean;
+  preview?: boolean; // Mode d'affichage limité à 3 artistes
 }
 
 const Artists = ({ preview }: ArtistsProps) => {
-  const [artistsList, setArtistsList] = useState<Artist[]>([]);
+  const [artistsList, setArtistsList] = useState<Artist[]>([]); // Liste complète récupérée via l'API
 
   useEffect(() => {
+    // Appel de l'API à l'affichage initial pour récupérer la liste des artistes
     const fetchArtists = async () => {
       try {
         const res = await authFetch(api("artists/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des artistes");
         const data = await res.json();
-        setArtistsList(data);
+        setArtistsList(data); // Stocke les artistes dans le state
       } catch (err) {
         console.error(err);
       }
@@ -30,8 +31,10 @@ const Artists = ({ preview }: ArtistsProps) => {
     fetchArtists();
   }, []);
 
+  // En mode preview, on limite l'affichage à 3 artistes
   const visibleArtists = preview ? artistsList.slice(0, 3) : artistsList;
 
+  // Définition des animations (plus rapide en preview)
   const previewAnim = {
     initial: { opacity: 0, scale: 0.8 },
     animate: {
@@ -54,11 +57,14 @@ const Artists = ({ preview }: ArtistsProps) => {
 
   return (
     <section id="artists" className="py-4 sm:py-8 lg:py-12">
+      {/* Titre affiché uniquement hors preview */}
       {!preview && (
         <h2 className="text-center text-cuivre text-4xl md:text-6xl font-title mb-2 sm:mb-12 text-rouge-ambre">
           ARTISTES
         </h2>
       )}
+
+      {/* Liste des artistes : horizontale (scroll) en plein, grille en preview */}
       <ul
         className={
           preview
@@ -77,6 +83,7 @@ const Artists = ({ preview }: ArtistsProps) => {
                 : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 min-w-36 sm:w-40"
             }
           >
+            {/* Affiche l'image de l'artiste (chemin nettoyé) */}
             <img
               src={`/artists/${artist.picture.split("/").pop()}`}
               alt={artist.name}

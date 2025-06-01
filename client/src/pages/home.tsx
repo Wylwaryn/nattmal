@@ -55,7 +55,7 @@ const Home = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
     <>
       <div id="home">
         {/* Introduction du festival */}
-        <Intro />
+        <Intro onNavigate={onNavigate} />
 
         {/* Section de présentation des festivals */}
         <Festivals onNavigate={onNavigate} />

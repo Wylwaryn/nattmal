@@ -1,10 +1,12 @@
 const ContactArtiste = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
+      {/* Introduction explicative */}
       <p className="italic text-gris-granit mb-4">
         Vous êtes musicien·ne, performeur·se ou artisan·e et souhaitez participer au Náttmál Festival ? Présentez-nous votre proposition ici.
       </p>
 
+      {/* Champ : nom ou nom de scène */}
       <div>
         <label className="block font-semibold mb-1">Nom / Nom de scène</label>
         <input
@@ -14,6 +16,7 @@ const ContactArtiste = () => {
         />
       </div>
 
+      {/* Champ : email de contact */}
       <div>
         <label className="block font-semibold mb-1">Email de contact</label>
         <input
@@ -23,6 +26,7 @@ const ContactArtiste = () => {
         />
       </div>
 
+      {/* Champ : lien vers travail ou page perso (optionnel) */}
       <div>
         <label className="block font-semibold mb-1">Site / Réseaux sociaux</label>
         <input
@@ -32,6 +36,7 @@ const ContactArtiste = () => {
         />
       </div>
 
+      {/* Champ : contenu de la proposition artistique */}
       <div>
         <label className="block font-semibold mb-1">Votre proposition</label>
         <textarea
@@ -41,9 +46,9 @@ const ContactArtiste = () => {
           required
         ></textarea>
       </div>
-      {/* Le formulaire est présent mais l'envoi est désactivé
-      car le backend ne dispose pas d’un SMTP configuré.
-      Voir la vue côté backend (submit_contact_form) pour la suite prévue. */}
+
+      {/* Bouton d’envoi (non connecté actuellement) */}
+      {/* Prévu pour future intégration côté backend avec traitement SMTP */}
       <button
         type="submit"
         className="bg-cuivre-dore text-white font-semibold px-6 py-3 rounded-lg hover:bg-cuivre-dore/90 transition"

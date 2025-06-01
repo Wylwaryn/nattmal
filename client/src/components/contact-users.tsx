@@ -1,10 +1,12 @@
 const ContactUsager = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
+      {/* Message introductif */}
       <p className="italic text-gris-granit mb-4">
         Une question, une remarque, un souci ? Utilisez ce formulaire pour nous écrire.
       </p>
 
+      {/* Champ : Nom */}
       <div>
         <label className="block font-semibold mb-1">Nom</label>
         <input
@@ -14,6 +16,7 @@ const ContactUsager = () => {
         />
       </div>
 
+      {/* Champ : Adresse email */}
       <div>
         <label className="block font-semibold mb-1">Adresse email</label>
         <input
@@ -23,6 +26,7 @@ const ContactUsager = () => {
         />
       </div>
 
+      {/* Champ : Message de l’utilisateur */}
       <div>
         <label className="block font-semibold mb-1">Votre message</label>
         <textarea
@@ -32,9 +36,11 @@ const ContactUsager = () => {
           required
         ></textarea>
       </div>
-      {/* Le formulaire est présent mais l'envoi est désactivé
-      car le backend ne dispose pas d’un SMTP configuré.
-      Voir la vue côté backend (submit_contact_form) pour la suite prévue. */}
+
+      {/* 
+        Bouton de soumission (non fonctionnel actuellement)
+        Prévu pour un futur traitement backend avec envoi par email via SMTP (voir `submit_contact_form`)
+      */}
       <button
         type="submit"
         className="bg-cuivre-dore text-white font-semibold px-6 py-3 rounded-lg hover:bg-cuivre-dore/90 transition"

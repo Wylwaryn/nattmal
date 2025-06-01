@@ -14,17 +14,17 @@ const AuthModal = ({ section, onClose }: Props) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const { setUser } = useSession();
 
+  // Permet de synchroniser l’onglet actif avec la valeur du prop `section`
   useEffect(() => {
     setCurrent(section);
   }, [section]);
 
+  // Connexion utilisateur
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const identify = (form.elements.namedItem("identify") as HTMLInputElement)
-      .value;
-    const password = (form.elements.namedItem("password") as HTMLInputElement)
-      .value;
+    const identify = (form.elements.namedItem("identify") as HTMLInputElement).value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
 
     try {
       const res = await fetch(api("login/"), {
@@ -34,16 +34,17 @@ const AuthModal = ({ section, onClose }: Props) => {
       });
 
       if (!res.ok) throw new Error("Échec de la connexion");
+
       const data = await res.json();
       localStorage.setItem("accessToken", data.access);
       localStorage.setItem("refreshToken", data.refresh);
 
+      // Récupération du profil utilisateur une fois connecté
       const resProfile = await fetch(api("me/"), {
         headers: { Authorization: `Bearer ${data.access}` },
       });
+      if (!resProfile.ok) throw new Error("Erreur lors du chargement du profil");
 
-      if (!resProfile.ok)
-        throw new Error("Erreur lors du chargement du profil");
       const profile = await resProfile.json();
       setUser(profile);
 
@@ -56,27 +57,26 @@ const AuthModal = ({ section, onClose }: Props) => {
       else alert("Erreur inconnue");
     }
   };
+
+  // Vérification des critères de sécurité du mot de passe
   function checkPasswordStrength(password: string): string[] {
     const errors = [];
     if (password.length < 8) errors.push("au moins 8 caractères");
     if (!/[A-Z]/.test(password)) errors.push("une majuscule");
     if (!/[a-z]/.test(password)) errors.push("une minuscule");
     if (!/[0-9]/.test(password)) errors.push("un chiffre");
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password))
-      errors.push("un caractère spécial");
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) errors.push("un caractère spécial");
     return errors;
   }
 
+  // Inscription utilisateur
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const username = (form.elements.namedItem("username") as HTMLInputElement)
-      .value;
+    const username = (form.elements.namedItem("username") as HTMLInputElement).value;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
-    const password = (form.elements.namedItem("password") as HTMLInputElement)
-      .value;
-    const category = (form.elements.namedItem("category") as HTMLSelectElement)
-      .value;
+    const password = (form.elements.namedItem("password") as HTMLInputElement).value;
+    const category = (form.elements.namedItem("category") as HTMLSelectElement).value;
 
     try {
       const errors = checkPasswordStrength(signupPassword);
@@ -84,6 +84,7 @@ const AuthModal = ({ section, onClose }: Props) => {
         alert("Le mot de passe doit contenir :\n- " + errors.join("\n- "));
         return;
       }
+
       const res = await fetch(api("signup/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -91,6 +92,7 @@ const AuthModal = ({ section, onClose }: Props) => {
       });
 
       if (!res.ok) throw new Error("Échec de l’inscription");
+
       const data = await res.json();
       localStorage.setItem("accessToken", data.access);
       localStorage.setItem("refreshToken", data.refresh);
@@ -98,9 +100,8 @@ const AuthModal = ({ section, onClose }: Props) => {
       const resProfile = await fetch(api("me/"), {
         headers: { Authorization: `Bearer ${data.access}` },
       });
+      if (!resProfile.ok) throw new Error("Erreur lors du chargement du profil");
 
-      if (!resProfile.ok)
-        throw new Error("Erreur lors du chargement du profil");
       const profile = await resProfile.json();
       setUser(profile);
 
@@ -117,19 +118,24 @@ const AuthModal = ({ section, onClose }: Props) => {
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
       <div className="bg-parchemin-ancien text-bleu-nuit font-serif border-section-left rounded-xl p-6 w-full max-w-md relative">
+        {/* Bouton de fermeture */}
         <button className="absolute top-3 right-4 text-xl" onClick={onClose}>
           ✕
         </button>
 
+        {/* Titre */}
         <h1 className="text-2xl text-center text-brun-chene font-title mb-6">
           {current === "login" ? "Connexion" : "Inscription"}
         </h1>
+
+        {/* Message de confirmation */}
         {successMessage ? (
           <p className="text-center text-vert-sapin-grise font-semibold text-lg fade-in">
             {successMessage}
           </p>
         ) : (
           <>
+            {/* Onglets de navigation entre login/signup */}
             <div className="flex justify-center gap-4 mb-6">
               <button
                 onClick={() => setCurrent("login")}
@@ -152,6 +158,8 @@ const AuthModal = ({ section, onClose }: Props) => {
                 Inscription
               </button>
             </div>
+
+            {/* Formulaire de connexion */}
             {current === "login" ? (
               <form className="space-y-4 text-left" onSubmit={handleLogin}>
                 <div>
@@ -166,9 +174,7 @@ const AuthModal = ({ section, onClose }: Props) => {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold mb-1">
-                    Mot de passe
-                  </label>
+                  <label className="block font-semibold mb-1">Mot de passe</label>
                   <input
                     type="password"
                     name="password"
@@ -184,11 +190,10 @@ const AuthModal = ({ section, onClose }: Props) => {
                 </button>
               </form>
             ) : (
+              // Formulaire d’inscription
               <form className="space-y-4 text-left" onSubmit={handleSignup}>
                 <div>
-                  <label className="block font-semibold mb-1">
-                    Nom d'utilisateur
-                  </label>
+                  <label className="block font-semibold mb-1">Nom d'utilisateur</label>
                   <input
                     type="text"
                     name="username"
@@ -206,9 +211,7 @@ const AuthModal = ({ section, onClose }: Props) => {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold mb-1">
-                    Mot de passe
-                  </label>
+                  <label className="block font-semibold mb-1">Mot de passe</label>
                   <input
                     type="password"
                     name="password"
@@ -218,14 +221,11 @@ const AuthModal = ({ section, onClose }: Props) => {
                     required
                   />
                   <p className="text-xs text-gris-granit mt-1">
-                    Au moins 8 caractères, avec une majuscule, une minuscule, un
-                    chiffre et un caractère spécial.
+                    Au moins 8 caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial.
                   </p>
                 </div>
                 <div>
-                  <label className="block font-semibold mb-1">
-                    Confirmer le mot de passe
-                  </label>
+                  <label className="block font-semibold mb-1">Confirmer le mot de passe</label>
                   <input
                     type="password"
                     className="w-full px-4 py-2 rounded-lg border border-gris-granit"

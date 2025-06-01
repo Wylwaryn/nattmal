@@ -96,27 +96,27 @@
 
 #     return Response({"detail": "Billet généré.", "pdf_url": ticket.pdf.url})
 
-from django.contrib.auth import get_user_model
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-from rest_framework.decorators import permission_classes
-from rest_framework.permissions import AllowAny
+# from django.contrib.auth import get_user_model
+# from rest_framework.decorators import api_view
+# from rest_framework.response import Response
+# from rest_framework.decorators import permission_classes
+# from rest_framework.permissions import AllowAny
 
-@api_view(['POST'])
-@permission_classes([AllowAny])
-def create_superuser(request):
-    from django.contrib.auth import get_user_model
-    User = get_user_model()
+# @api_view(['POST'])
+# @permission_classes([AllowAny])
+# def create_superuser(request):
+#     from django.contrib.auth import get_user_model
+#     User = get_user_model()
 
-    user = User.objects.filter(is_superuser=True).first()
-    if user:
-        user.set_password("D@ntrezortixcke1")
-        user.save()
-        return Response({"status": "mot de passe mis à jour"})
+#     user = User.objects.filter(is_superuser=True).first()
+#     if user:
+#         user.set_password("D@ntrezortixcke1")
+#         user.save()
+#         return Response({"status": "mot de passe mis à jour"})
 
-    user = User.objects.create_superuser(
-        username="Wyllwaryn",
-        email="marcinmatthieu@gmail.com",
-        password="D@ntrezortixcke1"
-    )
-    return Response({"status": "superuser créé"})
+#     user = User.objects.create_superuser(
+#         username="Wyllwaryn",
+#         email="marcinmatthieu@gmail.com",
+#         password="D@ntrezortixcke1"
+#     )
+#     return Response({"status": "superuser créé"})

@@ -1,10 +1,12 @@
 const ContactPartenaire = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
+      {/* Message d’introduction */}
       <p className="italic text-gris-granit mb-4">
         Vous représentez une structure, une entreprise ou une organisation et souhaitez devenir partenaire du festival ? Contactez-nous ici.
       </p>
 
+      {/* Champ : Nom de la structure */}
       <div>
         <label className="block font-semibold mb-1">Nom de la structure</label>
         <input
@@ -14,6 +16,7 @@ const ContactPartenaire = () => {
         />
       </div>
 
+      {/* Champ : Nom du contact */}
       <div>
         <label className="block font-semibold mb-1">Nom du contact</label>
         <input
@@ -23,6 +26,7 @@ const ContactPartenaire = () => {
         />
       </div>
 
+      {/* Champ : Email */}
       <div>
         <label className="block font-semibold mb-1">Email</label>
         <input
@@ -32,6 +36,7 @@ const ContactPartenaire = () => {
         />
       </div>
 
+      {/* Champ : Objet de la demande */}
       <div>
         <label className="block font-semibold mb-1">Objet de la demande</label>
         <textarea
@@ -41,9 +46,11 @@ const ContactPartenaire = () => {
           required
         ></textarea>
       </div>
-      {/* Le formulaire est présent mais l'envoi est désactivé
-      car le backend ne dispose pas d’un SMTP configuré.
-      Voir la vue côté backend (submit_contact_form) pour la suite prévue. */}
+
+      {/* 
+        Bouton de soumission (actuellement non connecté à un backend)
+        À relier plus tard à un endpoint Django pour traitement de la demande
+      */}
       <button
         type="submit"
         className="bg-cuivre-dore text-white font-semibold px-6 py-3 rounded-lg hover:bg-cuivre-dore/90 transition"

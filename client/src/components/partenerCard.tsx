@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect } from "react";
 import type { Partner } from "../types/partenerListType";
 
+// Props attendues : partenaire à afficher, fonction de fermeture, et position d’origine (pour l’animation)
 interface Props {
   partner: Partner;
   onClose: () => void;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const PartnerCard = ({ partner, onClose, origin }: Props) => {
+  // Permet de fermer la carte avec la touche "Échap"
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -18,14 +20,16 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  // Si l'origine n'est pas définie (ex: aucun élément cliqué), ne rien afficher
   if (!origin) return null;
 
-  // Calculs pour scale + translate
-  const targetWidth = 384; // valeur logique pour max-w-md (~24rem)
-  const scale = origin.width / targetWidth;
+  // Préparation des calculs pour l'animation de zoom depuis la position d'origine
+  const targetWidth = 384; // largeur finale cible (max-w-md en tailwind)
+  const scale = origin.width / targetWidth; // facteur de zoom
   const translateX = origin.x + origin.width / 2 - window.innerWidth / 2;
   const translateY = origin.y + origin.height / 2 - window.innerHeight / 2;
 
+  // Récupère uniquement le nom du fichier depuis le chemin complet
   const getImagePath = (path: string) => {
     const filename = path.split("/").pop() || path;
     return `/partners/${filename}`;
@@ -38,6 +42,7 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
+      {/* Carte principale : animée à l’ouverture et à la fermeture */}
       <motion.div
         initial={{
           scale: scale,
@@ -61,7 +66,7 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
         }}
         className="relative w-full max-w-md min-h-[20rem] bg-bleu-nuit text-white rounded-2xl shadow-xl p-6 mx-4 overflow-hidden"
       >
-        {/* Bouton fermer */}
+        {/* Bouton de fermeture (croix) */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-cuivre hover:text-rouge-ambre text-xl font-bold z-10"
@@ -69,22 +74,22 @@ const PartnerCard = ({ partner, onClose, origin }: Props) => {
           ✕
         </button>
 
-        {/* Logo */}
+        {/* Image/logo du partenaire */}
         <img
           src={getImagePath(partner.picture)}
           alt={partner.name}
           className="w-28 h-auto object-contain mx-auto mb-4"
         />
 
-        {/* Nom */}
+        {/* Nom du partenaire */}
         <h3 className="text-center text-xl font-title mb-2">{partner.name}</h3>
 
-        {/* Description */}
+        {/* Description textuelle du partenaire */}
         <p className="text-center font-serif text-sm text-white/90 mb-4 px-2">
           {partner.description}
         </p>
 
-        {/* Lien ou non */}
+        {/* Lien vers le site si disponible, sinon texte informatif */}
         {partner.url !== "#" ? (
           <div className="text-center mt-4">
             <a

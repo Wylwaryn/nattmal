@@ -3,7 +3,7 @@ import { authFetch } from "../utils/authFetch";
 import MyTickets from "../components/myTicket";
 import { api } from "../utils/api";
 
-// Fonction de vérification de la robustesse du mot de passe
+// Vérification de la robustesse d’un mot de passe
 function checkPasswordStrength(password: string): string[] {
   const errors = [];
   if (password.length < 8) errors.push("au moins 8 caractères");
@@ -15,20 +15,24 @@ function checkPasswordStrength(password: string): string[] {
 }
 
 const Account = () => {
+  // État utilisateur chargé depuis l'API
   const [user, setUser] = useState<{
     username: string;
     email: string;
     category: string;
   } | null>(null);
 
+  // Suppression de compte : confirmation
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmInput, setConfirmInput] = useState("");
 
+  // Édition de profil
   const [editedUsername, setEditedUsername] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  // Chargement initial du profil utilisateur
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -42,17 +46,14 @@ const Account = () => {
         });
         setEditedUsername(data.username);
       } catch (err) {
-        if (err instanceof Error) {
-          alert(err.message);
-        } else {
-          alert("Erreur inconnue");
-        }
+        alert(err instanceof Error ? err.message : "Erreur inconnue");
         setUser(null);
       }
     };
     fetchProfile();
   }, []);
 
+  // Déconnexion : suppression des tokens
   const handleLogout = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
@@ -60,9 +61,9 @@ const Account = () => {
     setUser(null);
   };
 
+  // Suppression de compte avec confirmation (nom d'utilisateur)
   const handleDelete = async () => {
-    if (!user) return;
-    if (confirmInput !== user.username) {
+    if (!user || confirmInput !== user.username) {
       alert("Le champ ne correspond pas à votre nom d'utilisateur");
       return;
     }
@@ -82,19 +83,15 @@ const Account = () => {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
       setUser(null);
-
       setTimeout(() => {
         window.location.href = "/";
       }, 1500);
     } catch (err) {
-      if (err instanceof Error) {
-        alert(err.message);
-      } else {
-        alert("Erreur inconnue");
-      }
+      alert(err instanceof Error ? err.message : "Erreur inconnue");
     }
   };
 
+  // Mise à jour du nom d'utilisateur
   const handleUsernameUpdate = async () => {
     const token = localStorage.getItem("accessToken");
     try {
@@ -114,6 +111,7 @@ const Account = () => {
     }
   };
 
+  // Mise à jour du mot de passe avec validation
   const handlePasswordUpdate = async () => {
     if (newPassword !== confirmPassword) {
       alert("Les mots de passe ne correspondent pas.");
@@ -157,7 +155,7 @@ const Account = () => {
         Mon compte
       </h1>
 
-      {/* Informations utilisateur */}
+      {/* Nom d'utilisateur modifiable */}
       <div className="space-y-4 text-left">
         <label className="block">
           <span className="font-semibold">Nom d'utilisateur :</span>
@@ -178,8 +176,11 @@ const Account = () => {
         <p>
           <span className="font-semibold">Email :</span> {user.email}
         </p>
+
+        {/* Liste des billets associés à l’utilisateur */}
         <MyTickets />
 
+        {/* Bloc changement de mot de passe */}
         <label className="block">
           <span className="font-semibold">Changer de mot de passe :</span>
           <input
@@ -214,6 +215,7 @@ const Account = () => {
           </button>
         </label>
 
+        {/* Sélecteur de rôle (modifiable uniquement depuis l'espace utilisateur) */}
         <p className="font-semibold">Rôle :</p>
         <select
           value={user.category}
@@ -245,7 +247,7 @@ const Account = () => {
         </select>
       </div>
 
-      {/* Boutons de déconnexion et suppression */}
+      {/* Déconnexion et suppression de compte */}
       <div className="flex flex-col gap-4 mt-6">
         <button
           onClick={handleLogout}

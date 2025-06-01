@@ -12,9 +12,9 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
       id="festivals"
       className="w-full px-[clamp(1rem,5vw,3rem)] py-16 flex flex-col gap-16 bg-parchemin-ancien border-section-right"
     >
-
-      {/* Bloc 2 : Prochain festival */}
+      {/* Bloc principal : "Prochain festival" */}
       <motion.div id="next-festival" className="w-full flex flex-col gap-12">
+        {/* Titre animé */}
         <motion.h2
           initial={{ opacity: 0, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -25,8 +25,10 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
           Prochain festival
         </motion.h2>
 
+        {/* Deux cartes côte à côte (ou en colonne sur mobile) */}
         <motion.div className="flex flex-col lg:flex-row gap-8 w-full">
-          {/* Carte Artistes */}
+
+          {/* Carte 1 : Artistes */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -35,9 +37,8 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
             className="flex-1 bg-gris-granit/50 backdrop-blur-sm rounded-xl lg:w-1/2 p-6 shadow-lg flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-3xl font-title mb-4 text-brun-chene">
-                Artistes
-              </h3>
+              <h3 className="text-3xl font-title mb-4 text-brun-chene">Artistes</h3>
+              {/* Composant enfants : liste partielle des artistes */}
               <Artists preview />
               <p className="text-base font-body text-white/90">
                 Un aperçu des groupes et musiciens invités pour cette édition.
@@ -54,7 +55,7 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
             </button>
           </motion.div>
 
-          {/* Carte Programmation */}
+          {/* Carte 2 : Programmation */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -63,9 +64,8 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
             className="flex-1 bg-gris-granit/50 backdrop-blur-sm lg:w-1/2 rounded-xl p-6 shadow-lg flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-3xl font-title mb-4 text-brun-chene">
-                Programmation
-              </h3>
+              <h3 className="text-3xl font-title mb-4 text-brun-chene">Programmation</h3>
+              {/* Composant enfants : aperçu filtré de la programmation */}
               <Programmation preview />
               <p className="text-base font-body text-white/90">
                 Les moments forts du festival : concerts, ateliers, rituels...
@@ -74,17 +74,14 @@ const Festivals = ({ onNavigate }: FestivalProps) => {
             <button
               onClick={() => {
                 onNavigate("next-festival");
-                window.history.replaceState(
-                  {},
-                  "",
-                  "/next-festival#programmation"
-                );
+                window.history.replaceState({}, "", "/next-festival#programmation");
               }}
               className="mt-6 self-start px-4 py-2 text-white rounded-lg shadow buttons-infos"
             >
               En savoir plus
             </button>
           </motion.div>
+
         </motion.div>
       </motion.div>
     </section>

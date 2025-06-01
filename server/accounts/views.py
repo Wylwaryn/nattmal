@@ -3,21 +3,21 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status, permissions
 from rest_framework_simplejwt.tokens import RefreshToken
+import re
 
 User = get_user_model()
 
-import re
-
+# Fonction utilitaire pour valider la robustesse d’un mot de passe
 def is_strong_password(password: str) -> bool:
     return (
         len(password) >= 8 and
-        re.search(r"[A-Z]", password) and         # au moins une majuscule
-        re.search(r"[a-z]", password) and         # au moins une minuscule
-        re.search(r"[0-9]", password) and         # au moins un chiffre
-        re.search(r"[!@#$%^&*(),.?\":{}|<>]", password)  # au moins un caractère spécial
+        re.search(r"[A-Z]", password) and         # majuscule
+        re.search(r"[a-z]", password) and         # minuscule
+        re.search(r"[0-9]", password) and         # chiffre
+        re.search(r"[!@#$%^&*(),.?\":{}|<>]", password)  # spécial
     )
 
-
+# Connexion d’un utilisateur avec identifiant (nom ou email)
 class LoginView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -28,7 +28,7 @@ class LoginView(APIView):
         user = authenticate(request, username=identify, password=password)
 
         if user is None:
-            # tentative via email
+            # Si pas trouvé par username, tentative via email
             try:
                 user_obj = User.objects.get(email=identify)
                 user = authenticate(request, username=user_obj.username, password=password)
@@ -41,8 +41,10 @@ class LoginView(APIView):
                 "refresh": str(refresh),
                 "access": str(refresh.access_token),
             })
+
         return Response({"detail": "Identifiants invalides."}, status=status.HTTP_401_UNAUTHORIZED)
 
+# Vue de récupération des infos du profil connecté
 class ProfileView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -53,15 +55,8 @@ class ProfileView(APIView):
             "email": user.email,
             "category": user.category,
         })
-    
-class DeleteAccountView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
 
-    def delete(self, request):
-        user = request.user
-        user.delete()
-        return Response({"detail": "Compte supprimé"}, status=status.HTTP_204_NO_CONTENT)
-
+# Inscription d’un utilisateur
 class SignupView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -73,23 +68,28 @@ class SignupView(APIView):
         category = data.get("category", "user")
 
         if not all([username, email, password]):
-            return Response({"detail": "Champs manquants."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "Champs manquants."}, status=400)
+
         if not is_strong_password(password):
             return Response({
                 "detail": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
-            }, status=status.HTTP_400_BAD_REQUEST)
+            }, status=400)
+
         if User.objects.filter(username=username).exists():
-            return Response({"detail": "Nom d'utilisateur déjà utilisé."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "Nom d'utilisateur déjà utilisé."}, status=400)
+
         if User.objects.filter(email=email).exists():
-            return Response({"detail": "Email déjà utilisé."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "Email déjà utilisé."}, status=400)
 
         user = User.objects.create_user(username=username, email=email, password=password, category=category)
         refresh = RefreshToken.for_user(user)
+
         return Response({
             "refresh": str(refresh),
             "access": str(refresh.access_token),
         }, status=status.HTTP_201_CREATED)
 
+# Suppression de compte avec vérification du mot de passe
 class DeleteAccountView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -98,11 +98,12 @@ class DeleteAccountView(APIView):
         password = request.data.get("password")
 
         if not password or not user.check_password(password):
-            return Response({"detail": "Mot de passe incorrect."}, status=status.HTTP_403_FORBIDDEN)
+            return Response({"detail": "Mot de passe incorrect."}, status=403)
 
         user.delete()
         return Response({"detail": "Compte supprimé"}, status=status.HTTP_204_NO_CONTENT)
 
+# Mise à jour de la catégorie de l’utilisateur (visiteur, bénévole, etc.)
 class UpdateCategoryView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -117,7 +118,8 @@ class UpdateCategoryView(APIView):
         user.category = new_category
         user.save()
         return Response({"detail": "Catégorie mise à jour"}, status=200)
-    
+
+# Mise à jour du nom d’utilisateur
 class UpdateUsernameView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -125,6 +127,7 @@ class UpdateUsernameView(APIView):
         new_username = request.data.get("username")
         if not new_username:
             return Response({"detail": "Nom d'utilisateur requis."}, status=400)
+
         if User.objects.filter(username=new_username).exists():
             return Response({"detail": "Ce nom d'utilisateur est déjà utilisé."}, status=400)
 
@@ -133,6 +136,7 @@ class UpdateUsernameView(APIView):
         user.save()
         return Response({"detail": "Nom d'utilisateur mis à jour."}, status=200)
 
+# Modification du mot de passe
 class ChangePasswordView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
@@ -144,10 +148,11 @@ class ChangePasswordView(APIView):
         if not user.check_password(old_password):
             return Response({"detail": "Mot de passe actuel incorrect."}, status=403)
 
-        # if not is_strong_password(new_password):
-        #     return Response({
-        #         "detail": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
-        #     }, status=400)
+        # vérification de la robustesse du mot de passe.
+        if not is_strong_password(new_password):
+            return Response({
+                "detail": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial."
+            }, status=400)
 
         user.set_password(new_password)
         user.save()
