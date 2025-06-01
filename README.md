@@ -23,8 +23,42 @@ Installation : https://nodejs.org/en/download
 ## 📁 Structure du projet
 ```
 nattmal/
-├── client/        # Frontend React (Vite)
-├── server/        # Backend Django
+├── client/                # Frontend React (Vite)
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── public/
+│   └── index.html
+│
+├── server/                # Backend Django
+│   ├── admin/             # Projet principal Django
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   │
+│   ├── accounts/          # App Django pour gestion des comptes
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── models.py
+│   │
+│   ├── festival/          # App principale : logique métier
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   ├── devtools.py
+│   │   └── management/commands/
+│   │
+│   └── media/             # Fichiers uploadés (tickets PDF, images…)
+│
+├── .env                   # Variables d’environnement locales
+├── render.yaml            # Déploiement Render
+└── README.md
+
 ```
 
 ---
