@@ -1,4 +1,4 @@
-const ContactPartenaire = () => {
+const ContactPartner = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
       {/* Message d’introduction */}
@@ -61,4 +61,4 @@ const ContactPartenaire = () => {
   );
 };
 
-export default ContactPartenaire;
+export default ContactPartner;

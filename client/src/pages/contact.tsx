@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import ContactUsager from "../components/contact-users";
-import ContactPartenaire from "../components/contact-partners";
-import ContactBenevole from "../components/contact-volunteers";
-import ContactArtiste from "../components/contact-artists";
+import ContactUser from "../components/contact-users";
+import ContactPartner from "../components/contact-partners";
+import Contactvolunteer from "../components/contact-volunteers";
+import Contactartist from "../components/contact-artists";
 
 const Contact = () => {
-  // Type de formulaire affiché (par défaut : usager)
-  const [type, setType] = useState("usager");
+  // Type de formulaire affiché (par défaut : user)
+  const [type, setType] = useState("user");
 
   // Permet de préremplir le type depuis une redirection (via sessionStorage)
   useEffect(() => {
@@ -29,29 +29,29 @@ const Contact = () => {
       {/* Navigation pour choisir le type de formulaire */}
       <div className="flex justify-center gap-4 mb-10 flex-wrap">
         <button
-          onClick={() => setType("usager")}
+          onClick={() => setType("user")}
           className={`px-4 py-2 rounded-lg border font-semibold transition ${
-            type === "usager"
+            type === "user"
               ? "buttons-nav-active text-white"
               : "bg-white/30 text-bleu-nuit"
           }`}
         >
-          Usager
+          Visiteur
         </button>
         <button
-          onClick={() => setType("partenaire")}
+          onClick={() => setType("partner")}
           className={`px-4 py-2 rounded-lg border font-semibold transition ${
-            type === "partenaire"
+            type === "partner"
               ? "buttons-nav-active text-white"
               : "bg-white/30 text-bleu-nuit"
           }`}
         >
-          Partenaire
+          partenaire
         </button>
         <button
-          onClick={() => setType("benevole")}
+          onClick={() => setType("volunteer")}
           className={`px-4 py-2 rounded-lg border font-semibold transition ${
-            type === "benevole"
+            type === "volunteer"
               ? "buttons-nav-active text-white"
               : "bg-white/30 text-bleu-nuit"
           }`}
@@ -59,22 +59,22 @@ const Contact = () => {
           Bénévole
         </button>
         <button
-          onClick={() => setType("artiste")}
+          onClick={() => setType("artist")}
           className={`px-4 py-2 rounded-lg border font-semibold transition ${
-            type === "artiste"
+            type === "artist"
               ? "buttons-nav-active text-white"
               : "bg-white/30 text-bleu-nuit"
           }`}
         >
-          Artiste
+          artiste
         </button>
       </div>
 
       {/* Affichage du formulaire selon le type choisi */}
-      {type === "usager" && <ContactUsager />}
-      {type === "partenaire" && <ContactPartenaire />}
-      {type === "benevole" && <ContactBenevole />}
-      {type === "artiste" && <ContactArtiste />}
+      {type === "user" && <ContactUser />}
+      {type === "partner" && <ContactPartner />}
+      {type === "volunteer" && <Contactvolunteer />}
+      {type === "artist" && <Contactartist />}
     </div>
   );
 };

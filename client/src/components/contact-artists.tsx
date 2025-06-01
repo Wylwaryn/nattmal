@@ -1,4 +1,4 @@
-const ContactArtiste = () => {
+const ContactArtist = () => {
   return (
     <form className="space-y-6 text-left max-w-xl mx-auto">
       {/* Introduction explicative */}
@@ -59,4 +59,4 @@ const ContactArtiste = () => {
   );
 };
 
-export default ContactArtiste;
+export default ContactArtist;
