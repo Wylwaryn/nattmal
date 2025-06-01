@@ -17,8 +17,8 @@ from .views import (
     fix_paths_view,
 )
 
-# Import d’un outil de dev pour créer un superuser rapidement
-from .devtools import create_superuser
+# # Import d’un outil de dev pour créer un superuser rapidement
+# from .devtools import create_superuser
 
 # Définition des routes accessibles via /api/ (inclus depuis admin/urls.py)
 urlpatterns = [
@@ -56,7 +56,7 @@ urlpatterns = [
     path("my-tickets/", MyTicketsView.as_view(), name="my-tickets"),
 
     # Route interne pour créer un superuser en dev (optionnel)
-    path("create-superuser/", create_superuser),
+    # path("create-superuser/", create_superuser),
 
     # Utilitaire pour corriger les chemins de fichiers en base (PDF par exemple)
     path("utils/fix-paths/", fix_paths_view),
