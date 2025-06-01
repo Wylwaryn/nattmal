@@ -28,6 +28,7 @@ const Account = () => {
 
   // Édition de profil
   const [editedUsername, setEditedUsername] = useState("");
+  const [editedEmail, setEditedEmail] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -45,6 +46,7 @@ const Account = () => {
           category: data.category,
         });
         setEditedUsername(data.username);
+        setEditedEmail(data.email);
       } catch (err) {
         alert(err instanceof Error ? err.message : "Erreur inconnue");
         setUser(null);
@@ -106,6 +108,24 @@ const Account = () => {
       if (!res.ok) throw new Error("Erreur lors de la mise à jour du pseudo");
       alert("Nom d'utilisateur mis à jour !");
       setUser((prev) => prev && { ...prev, username: editedUsername });
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Erreur inconnue");
+    }
+  };
+  const handleEmailUpdate = async () => {
+    const token = localStorage.getItem("accessToken");
+    try {
+      const res = await fetch(api("update-email/"), {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ email: editedEmail }),
+      });
+      if (!res.ok) throw new Error("Erreur lors de la mise à jour du pseudo");
+      alert("Nom d'utilisateur mis à jour !");
+      setUser((prev) => prev && { ...prev, email: editedEmail });
     } catch (err) {
       alert(err instanceof Error ? err.message : "Erreur inconnue");
     }
@@ -174,7 +194,21 @@ const Account = () => {
         </label>
 
         <p>
-          <span className="font-semibold">Email :</span> {user.email}
+          <label className="block">
+            <span className="font-semibold">Email :</span> 
+            <input
+            type="text"
+            className="w-full px-4 py-2 rounded-lg border border-gris-granit mt-1"
+            value={editedEmail}
+            onChange={(e) => setEditedEmail(e.target.value)}
+          />
+          <button
+            onClick={handleEmailUpdate}
+            className="mt-2 bg-bleu-ciel text-white py-2 px-4 rounded-lg hover:bg-bleu-ciel/80 transition"
+          >
+            Enregistrer
+          </button>
+          </label>
         </p>
 
         {/* Liste des billets associés à l’utilisateur */}

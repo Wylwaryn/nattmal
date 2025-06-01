@@ -136,6 +136,22 @@ class UpdateUsernameView(APIView):
         user.save()
         return Response({"detail": "Nom d'utilisateur mis à jour."}, status=200)
 
+class UpdateEmailView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def patch(self, request):
+        new_email = request.data.get("email")
+        if not new_email:
+            return Response({"detail": "Email requis."}, status=400)
+
+        if User.objects.filter(email=new_email).exists():
+            return Response({"detail": "Cet email est déjà lié à un compte"}, status=400)
+
+        user = request.user
+        user.email = new_email
+        user.save()
+        return Response({"detail": "Email mis à jour."}, status=200)
+
 # Modification du mot de passe
 class ChangePasswordView(APIView):
     permission_classes = [permissions.IsAuthenticated]
