@@ -178,23 +178,18 @@ Nous avons hâte de vous retrouver !
 # Vues en lecture seule : listent les objets publics du site
 # ------------------------------------------------------------
 
-class ArtistListAPIView(APIView):
-    def get(self, request):
-        artists = Artist.objects.all()
-        serializer = ArtistSerializer(artists, many=True)
-        return Response(serializer.data)
+class ArtistListAPIView(ListAPIView):
+    queryset = Artist.objects.all()
+    serializer_class = ArtistSerializer
 
-class PartnerListAPIView(APIView):
-    def get(self, request):
-        partners = Partner.objects.all()
-        serializer = PartnerSerializer(partners, many=True)
-        return Response(serializer.data)
+class PartnerListAPIView(ListAPIView):
+    queryset = Partner.objects.all()
+    serializer_class = PartnerSerializer
 
-class EventListAPIView(APIView):
-    def get(self, request):
-        events = Event.objects.all()
-        serializer = EventSerializer(events, many=True)
-        return Response(serializer.data)
+class EventListAPIView(ListAPIView):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+
 
 class ActualityListView(ListAPIView):
     queryset = Actuality.objects.all()
