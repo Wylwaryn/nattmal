@@ -8,7 +8,7 @@ const Contact = () => {
   // Type de formulaire affiché (par défaut : user)
   const [type, setType] = useState("user");
 
-  // Permet de préremplir le type depuis une redirection (via sessionStorage)
+  // Permet de présélectionner le type depuis une redirection (via sessionStorage)
   useEffect(() => {
     const stored = sessionStorage.getItem("contactSection");
     if (stored) {
