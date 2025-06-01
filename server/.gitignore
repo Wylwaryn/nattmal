@@ -42,3 +42,7 @@ media/
 
 # a servi pour le transfert des fichiers temporaires JSON vers la base de donnée.
 import_data.py
+
+# fichiers à utiliser en dev pour test
+
+devtools.py
