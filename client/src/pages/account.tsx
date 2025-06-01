@@ -124,7 +124,7 @@ const Account = () => {
         body: JSON.stringify({ email: editedEmail }),
       });
       if (!res.ok) throw new Error("Erreur lors de la mise à jour du pseudo");
-      alert("Nom d'utilisateur mis à jour !");
+      alert("Email mis à jour !");
       setUser((prev) => prev && { ...prev, email: editedEmail });
     } catch (err) {
       alert(err instanceof Error ? err.message : "Erreur inconnue");
