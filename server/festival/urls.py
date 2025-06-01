@@ -14,7 +14,6 @@ from .views import (
     CreateCheckoutSessionView,
     StripeWebhookView,
     MyTicketsView,
-    TicketsByEmailView,  # ← non utilisé dans ce fichier, peut être retiré si inutile
     fix_paths_view,
 )
 
