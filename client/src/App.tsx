@@ -76,14 +76,6 @@ function App() {
 
     setActivePage(page);
 
-    // Gestion des sous-sections mémorisées pour contact et legal
-    if (page === "contact" && section) {
-      sessionStorage.setItem("contactSection", section);
-    }
-    if (page === "legal" && section) {
-      sessionStorage.setItem("legalSection", section);
-    }
-
     // Mise à jour de l'URL sans recharger la page
     window.history.pushState({}, "", `/${path}`);
   };
