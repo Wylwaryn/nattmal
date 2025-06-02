@@ -32,6 +32,25 @@ const CarteInteractive = () => {
   const [selectedZone, setSelectedZone] = useState<Zone | null>(null); // Zone sélectionnée
   const infoRef = useRef<HTMLDivElement | null>(null); // Pour scroll auto vers l'encart info
 
+  const getColorByType = (type: string) => {
+    switch (type) {
+      case "scene":
+        return "#fde68a"; // jaune clair
+      case "snack":
+        return "#bbf7d0"; // vert menthe
+      case "toilette":
+        return "#bfdbfe"; // bleu ciel
+      case "entree":
+        return "#e9d5ff"; // violet pastel
+      case "kids":
+        return "#fcd34d"; // jaune vif
+      case "boutique":
+        return "#e5e7eb"; // gris clair
+      default:
+        return "#fef3c7"; // crème
+    }
+  };
+
   // Chargement initial des zones depuis l'API
   useEffect(() => {
     const fetchZones = async () => {
@@ -69,7 +88,6 @@ const CarteInteractive = () => {
 
   return (
     <section className="flex flex-col relative w-full min-h-[600px] items-center rounded-xl shadow-lg overflow-hidden">
-      
       {/* Filtres par type de zone */}
       <CheckboxFilter
         filters={filters}
@@ -110,14 +128,14 @@ const CarteInteractive = () => {
                   cx={zone.x}
                   cy={zone.y}
                   r={30}
-                  fill="#b45309"
+                  fill={getColorByType(zone.zoneType)}
                   className="cursor-pointer hover:fill-rouge-ambre"
                 />
                 <text
                   x={zone.x}
                   y={zone.y + 5}
                   textAnchor="middle"
-                  fill="white"
+                  fill="#000"
                   fontSize="14"
                   fontFamily="Vollkorn, serif"
                 >
