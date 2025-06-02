@@ -1,5 +1,6 @@
 from pathlib import Path
 from decouple import config
+from dotenv import load_dotenv
 import os
 import dj_database_url
 from datetime import timedelta
@@ -70,11 +71,14 @@ TEMPLATES = [
 
 # === BASE DE DONNÉES (via DATABASE_URL) ===
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
 DATABASES = {
     'default': dj_database_url.config(default=None, conn_max_age=600)
 }
-if DATABASES['default'] is None:
-    raise Exception("🚨 La variable d'environnement DATABASE_URL est manquante !")
+# if DATABASES['default'] is None:
+#     raise Exception("🚨 La variable d'environnement DATABASE_URL est manquante !")
 
 # === VALIDATEURS DE MOT DE PASSE ===
 

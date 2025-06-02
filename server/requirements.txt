@@ -9,10 +9,16 @@ django-cors-headers==4.7.0
 djangorestframework==3.16.0
 djangorestframework_simplejwt==5.5.0
 idna==3.10
+iniconfig==2.1.0
+packaging==25.0
 pillow==11.2.1
+pluggy==1.6.0
 psycopg2-binary==2.9.10
 PyJWT==2.9.0
+pytest==8.3.5
+pytest-django==4.11.1
 python-decouple==3.8
+python-dotenv==1.1.0
 qrcode==8.2
 reportlab==4.4.1
 requests==2.32.3
