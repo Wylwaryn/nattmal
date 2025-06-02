@@ -11,7 +11,7 @@ def test_create_pass():
     pass_obj = Pass.objects.create(
         name="Weekend",
         description="Pass complet",
-        price=49.99,
+        price=55,
         picture=SimpleUploadedFile("pic.jpg", b"image")
     )
     assert str(pass_obj) == "Weekend"
