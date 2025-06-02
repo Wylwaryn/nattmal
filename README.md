@@ -128,3 +128,26 @@ npm run dev
 ## 📄 Licences & crédits
 Projet fictif dans le cadre d’une mise en situation professionnelle.
 Design & code © 2025
+
+## 🧪 Tests
+
+Lancer les tests unitaires avec Django :
+
+```bash
+cd server
+python manage.py test
+
+
+2. **Ajout de lien vers la démo (si dispo)** :
+```md
+## 🌐 Démo en ligne
+
+- Frontend : [https://nattmal.netlify.app](https://nattmal.netlify.app)
+- Backend API : [https://nattmal-backend.onrender.com/api](https://nattmal-backend.onrender.com/api)
+
+
+
+## 📚 Ressources complémentaires
+
+- [Dossier de veille technique](./veille_techno.md)
+- [Guide de déploiement détaillé](./README_DEPLOY.md)
