@@ -5,10 +5,10 @@ const footerSections = [
   {
     title: "Infos",
     links: [
-      { label: "Transport", href: "#" },
+      { label: "Transport", href: "/infos#transport" },
       { label: "Carte", href: "/map" },
-      { label: "Actualités", href: "#" },
-      { label: "Infos générales", href: "#" },
+      { label: "Newsletter", href: "/acualities" },
+      { label: "Infos générales", href: "/infos#generales" },
     ],
   },
   {
@@ -16,15 +16,13 @@ const footerSections = [
     links: [
       { label: "Programmation", href: "/next-festival#programmation" },
       { label: "Artistes", href: "/next-festival#artists" },
-      { label: "Galerie", href: "#" },
+      { label: "Galerie", href: "/galeries" },
     ],
   },
   {
     title: "Services",
     links: [
       { label: "Billetterie", href: "/#tickets" },
-      { label: "Newsletter", href: "#" },
-      { label: "Accréditation Média", href: "#" },
       { label: "Partenaires", href: "/#partners" },
     ],
   },
