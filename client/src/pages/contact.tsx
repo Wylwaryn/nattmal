@@ -46,7 +46,7 @@ const Contact = () => {
               : "bg-white/30 text-bleu-nuit"
           }`}
         >
-          partenaire
+          Partenaire
         </button>
         <button
           onClick={() => setType("volunteer")}
@@ -66,7 +66,7 @@ const Contact = () => {
               : "bg-white/30 text-bleu-nuit"
           }`}
         >
-          artiste
+          Artiste
         </button>
       </div>
 
