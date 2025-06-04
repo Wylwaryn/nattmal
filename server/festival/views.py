@@ -79,6 +79,8 @@ class CreateCheckoutSessionView(APIView):
 
             # Enregistrement de l'ID de session dans la commande
             order.stripe_session_id = session.id
+            if request.user.is_authenticated:
+                order.user = request.user
             order.save()
 
             return Response({"id": session.id})
@@ -135,14 +137,6 @@ Nous avons hâte de vous retrouver !
                     recipient_list=[email],
                     fail_silently=False,
                 )
-
-                # Lier la commande à un utilisateur s’il existe
-                try:
-                    user = User.objects.get(email=order.email)
-                    order.user = user
-                    order.save()
-                except User.DoesNotExist:
-                    pass
 
                 # Génération d’un ticket PDF avec QR code pour chaque participant
                 for name in order.participants:
