@@ -79,6 +79,7 @@ class CreateCheckoutSessionView(APIView):
 
             # Enregistrement de l'ID de session dans la commande
             order.stripe_session_id = session.id
+            # Lier la commande à l’utilisateur si connecté
             if request.user.is_authenticated:
                 order.user = request.user
             order.save()
