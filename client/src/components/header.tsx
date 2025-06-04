@@ -147,7 +147,7 @@ const Header = ({ onNavigate, activePage }: HeaderProps) => {
         </button>
         {/* Scroll vers la section tickets */}
         <a
-          href="#tickets"
+          href="/#tickets"
           className={`subtitle hover:text-brun-chene ${
             isTicketVisible ? "text-brun-chene underline" : ""
           }`}
