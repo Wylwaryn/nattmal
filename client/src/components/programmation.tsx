@@ -101,10 +101,10 @@ const Programmation = ({ sceneName, preview }: Props) => {
   const categories = Array.from(new Set(programList.map((p) => p.category)));
   const scenes = Array.from(new Set(programList.map((p) => p.zone)));
   const slots = [
-    { label: "Matin 8 - 12", value: "Matin" },
-    { label: "Après-midi 12 - 17", value: "Après-midi" },
-    { label: "Soir 17 - 22", value: "Soir" },
-    { label: "Nuit 22 - 8", value: "Nuit" },
+    { label: "Matin 8h - 12h", value: "Matin" },
+    { label: "Après-midi 12h - 17h", value: "Après-midi" },
+    { label: "Soir 17h - 22h", value: "Soir" },
+    { label: "Nuit 22h - 8h", value: "Nuit" },
   ];
 
   // Filtrage des événements selon les critères
