@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion"; // Librairie d'animation React simple et performante
 
-// Props attendues : fonction de navigation pour changer de page (SPA)
-interface introProps {
-  onNavigate: (page: string) => void;
-}
-
-const Intro = ({ onNavigate }: introProps) => {
+const Intro = () => {
   const [visible, setVisible] = useState(false); // Gère l'effet de fade-in général
 
   // Lance le fade-in progressif après un court délai
@@ -50,18 +45,6 @@ const Intro = ({ onNavigate }: introProps) => {
           nordique. Musiques tribales, danses anciennes, rituels oubliés… Entre
           fjords et tambours, ressens le souffle des dieux.
         </motion.p>
-
-        {/* Bouton animé vers la carte interactive */}
-        <motion.button
-          onClick={() => onNavigate("map")}
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
-          className="w-48 font-bold px-6 py-3 rounded-2xl shadow-lg self-center buttons-sections"
-        >
-          Carte interactive
-        </motion.button>
       </motion.div>
     </section>
   );

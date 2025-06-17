@@ -75,9 +75,8 @@ h6,
   width: 100%;
 }
 
-.bg-radial-footer {
-  background-image: radial-gradient(circle at 50% -100%, rgb(194, 136, 64) 0%, rgba(192, 76, 59, 0.5) 100%);
-  width: 100%;
+.bg-radial-nav {
+  background-image: radial-gradient(circle at 50% -50%, rgb(192, 76, 59) 0%, rgb(194, 136, 64) 75%);
 }
 
 .bg-radial-dore {

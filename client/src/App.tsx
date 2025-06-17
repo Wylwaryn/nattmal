@@ -83,7 +83,7 @@ function App() {
   return (
     <SessionProvider>
       <div className="relative min-h-screen z-0">
-        <Header activePage={activePage} onNavigate={navigate} />
+        <Header onNavigate={navigate} />
         <main className="pt-20">
           {/* Affichage conditionnel selon la page active */}
           {activePage === "accueil" && <Home onNavigate={navigate} />}
