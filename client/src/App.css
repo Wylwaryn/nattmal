@@ -69,21 +69,8 @@ h6,
 .header__logo, .header__title, .header__burger {
   transition: all 0.3s ease-in-out;
 }
-.header.shrinked {
-  max-height: 2.4rem;
-}
-.header.shrinked .header__logo {
-  max-height: 2.5rem;
-}
-.header.shrinked .header__title {
-  font-size: 1.25rem;
-}
-.header.shrinked .header__burger svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
 .header.expanded {
-  max-height: 5rem;
+  height: 5rem;
 }
 .header.expanded .header__logo {
   max-height: 5rem;
@@ -91,9 +78,44 @@ h6,
 .header.expanded .header__title {
   font-size: 2rem;
 }
+@media (max-width: 640px) {
+  .header.expanded .header__title {
+    font-size: 1rem;
+  }
+}
 .header.expanded .header__burger svg {
   width: 1.75rem;
   height: 1.75rem;
+}
+@media (max-width: 640px) {
+  .header.expanded .header__burger svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+.header.shrinked {
+  height: 2.4rem;
+}
+.header.shrinked .header__logo {
+  max-height: 2.5rem;
+}
+.header.shrinked .header__title {
+  font-size: 1.25rem;
+}
+@media (max-width: 640px) {
+  .header.shrinked .header__title {
+    font-size: 1rem;
+  }
+}
+.header.shrinked .header__burger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+@media (max-width: 640px) {
+  .header.shrinked .header__burger svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 .nav-title {

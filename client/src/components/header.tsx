@@ -45,7 +45,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
       </div>
 
       {/* Titre */}
-      <div className="flex items-center justify-center basis-7/12 sm:basis-9/12 lg:basis-10/12 transition-all duration-300">
+      <div className="flex items-center justify-center basis-8/12 sm:basis-9/12 lg:basis-10/12 transition-all duration-300">
         <h1
           className={clsx(
             "header__title font-title tracking-wide text-center transition-all duration-300"
@@ -56,7 +56,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
       </div>
 
       {/* Burger */}
-      <div className="flex items-center justify-center px-4 basis-1/12 z-50">
+      <div className="flex items-center justify-center basis-1/12 z-50">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Ouvrir/fermer le menu"
