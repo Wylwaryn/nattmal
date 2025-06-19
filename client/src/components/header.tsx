@@ -1,33 +1,32 @@
 import { useRef, useState } from "react";
-import { useSession } from "../hook/useSession"; // Hook custom pour gérer la session utilisateur
-import useScrollHeader from "../hook/useScrollHeader"; // Hook custom pour cacher/montrer le header en scrollant
-import Logo from "/logo.png"; // Logo du festival
+import { useSession } from "../hook/useSession";
+import useScrollHeader from "../hook/useScrollHeader";
+import Logo from "/logo.png";
 import Navbar from "./navbar";
+import clsx from "clsx";
 
-// Props attendues par le Header : une fonction de navigation + la page active
 interface HeaderProps {
   onNavigate: (page: string) => void;
 }
 
 const Header = ({ onNavigate }: HeaderProps) => {
-  const headerRef = useRef<HTMLElement>(null); // Référence pour appliquer le comportement scroll
+  const headerRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const { transform, isScrolling } = useScrollHeader(headerRef, false); // Hook scroll
-  const { user, setUser } = useSession(); // Données de session utilisateur
+  const { user, setUser } = useSession();
+  const { shrinkProgress } = useScrollHeader(); // ← important
 
   return (
     <header
       ref={headerRef}
-      style={{
-        transform,
-        transition: isScrolling
-          ? "none"
-          : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className="fixed top-0 w-full z-50 flex flex-wrap items-center lg:px-4 bg-radial-header text-bleu-nuit min-h-20 lg:max-h-20"
+      className={clsx(
+        "header",
+        "fixed top-0 w-full z-50 flex flex-wrap items-center lg:px-4",
+        "bg-radial-header text-bleu-nuit transition-all duration-300", // styles constants
+        shrinkProgress < 1 ? "expanded" : "shrinked" // classes dynamiques
+      )}
     >
-      {/* Colonne 1 : Logo, clic vers l'accueil */}
-      <div className="flex items-center h-20 basis-2/12 sm:basis-1/12">
+      {/* Logo */}
+      <div className="flex items-center basis-2/12 sm:basis-1/12 transition-all duration-300">
         <button
           onClick={() => {
             onNavigate("accueil");
@@ -38,24 +37,30 @@ const Header = ({ onNavigate }: HeaderProps) => {
           <img
             src={Logo}
             alt="Logo du festival"
-            className="w-auto max-h-20 p-2 rounded-full"
+            className={clsx(
+              "header__logo w-auto p-2 rounded-full transition-all duration-300"
+            )}
           />
         </button>
       </div>
 
-      {/* Colonne 2 : Titre centré */}
-      <div className="flex items-center justify-center max-h-20 basis-7/12 sm:basis-9/12 lg:basis-10/12">
-        <h1 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-title tracking-wide text-center">
+      {/* Titre */}
+      <div className="flex items-center justify-center basis-7/12 sm:basis-9/12 lg:basis-10/12 transition-all duration-300">
+        <h1
+          className={clsx(
+            "header__title font-title tracking-wide text-center transition-all duration-300"
+          )}
+        >
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
         </h1>
       </div>
 
-      {/* Bouton burger pour ouvrir la nav */}
-      <div className="flex items-center justify-center h-20 px-4 basis-1/12 z-50">
+      {/* Burger */}
+      <div className="flex items-center justify-center px-4 basis-1/12 z-50">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Ouvrir/fermer le menu"
-          className="p-2 text-bleu-nuit hover:text-brun-chene transition"
+          className="header__burger p-2 text-bleu-nuit hover:text-brun-chene transition-all duration-300"
         >
           {isOpen ? (
             <svg
@@ -89,14 +94,15 @@ const Header = ({ onNavigate }: HeaderProps) => {
         </button>
       </div>
 
-      {/* Menu de navigation principal */}
-      <Navbar 
-        onNavigate={onNavigate} 
+      {/* Nav */}
+      <Navbar
+        onNavigate={onNavigate}
         activePage="accueil"
         isOpen={isOpen}
-        setIsOpen={setIsOpen} />
+        setIsOpen={setIsOpen}
+      />
 
-      {/* Barre utilisateur (login/signup ou compte/déconnexion selon session) */}
+      {/* Utilisateur */}
       <div className="fixed right-2 top-[5.5rem] z-10 text-xs md:text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full">
         {!user ? (
           <>
