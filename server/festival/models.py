@@ -5,6 +5,7 @@ from django.conf import settings
 class Artist(models.Model):
     name = models.CharField(max_length=100)
     picture = models.ImageField(upload_to='artists/')
+    youtube = models.CharField(max_length=100, blank=True, null=True)
 
     def __str__(self):
         return self.name

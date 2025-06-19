@@ -10,11 +10,12 @@ from datetime import timedelta
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-dwu!a+^^k%+ho$4c8t(0)c@^3251l71)q3e26q8x&+j_3nkz@o'  # ⚠️ à cacher en prod
 DEBUG = True  # ⚠️ mettre False en production
-ALLOWED_HOSTS = ["nattmal.onrender.com"]
+ALLOWED_HOSTS = ["nattmal.onrender.com", "127.0.0.1", "localhost",]
 
 # CORS autorisé depuis le frontend hébergé
 CORS_ALLOWED_ORIGINS = [
     "https://nattmal.netlify.app",
+     "http://localhost:5173",
 ]
 
 # === APPS ===

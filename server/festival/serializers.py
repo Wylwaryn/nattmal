@@ -6,7 +6,7 @@ from .models import Artist, Partner, Event, Actuality, Pass, Gallery, Snack, Zon
 class ArtistSerializer(serializers.ModelSerializer):
     class Meta:
         model = Artist
-        fields = ['id', 'name', 'picture']
+        fields = ['id', 'name', 'picture', 'youtube']
 
 # Sérialiseur pour le modèle Partner
 class PartnerSerializer(serializers.ModelSerializer):

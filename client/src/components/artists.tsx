@@ -2,19 +2,24 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion"; // Librairie d'animation pour React
 import { authFetch } from "../utils/authFetch"; // Fetch personnalisé avec authentification
 import { api } from "../utils/api"; // Générateur d'URL d'API (ex: /api/artists/)
-
-interface Artist {
-  id: number;
-  name: string;
-  picture: string;
-}
+import { AnimatePresence } from "framer-motion";
+import ArtistCard from "./artistCard";
+import type { Artist } from "../types/artistListType";
+import clsx from "clsx";
 
 interface ArtistsProps {
   preview?: boolean; // Mode d'affichage limité à 3 artistes
 }
 
 const Artists = ({ preview }: ArtistsProps) => {
-  const [artistsList, setArtistsList] = useState<Artist[]>([]); // Liste complète récupérée via l'API
+  const [artistsList, setArtistsList] = useState<Artist[]>([]);
+  const [selectedArtist, setSelectedArtist] = useState<Artist | null>(null);
+  const [origin, setOrigin] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   useEffect(() => {
     // Appel de l'API à l'affichage initial pour récupérer la liste des artistes
@@ -23,6 +28,7 @@ const Artists = ({ preview }: ArtistsProps) => {
         const res = await authFetch(api("artists/"));
         if (!res.ok) throw new Error("Erreur lors du chargement des artistes");
         const data = await res.json();
+        console.log(data);
         setArtistsList(data); // Stocke les artistes dans le state
       } catch (err) {
         console.error(err);
@@ -73,26 +79,45 @@ const Artists = ({ preview }: ArtistsProps) => {
         }
       >
         {visibleArtists.map((artist) => (
-          <motion.li
+          <motion.button
+            key={artist.id}
             initial={anim.initial}
             whileInView={anim.animate}
-            key={artist.id}
-            className={
-              preview
-                ? "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 w-28 sm:w-40"
-                : "flex flex-col items-center border-2 border-cuivre text-bleu-ciel bg-bleu-nuit rounded-xl p-2 min-w-36 sm:w-40"
-            }
+            layoutId={`artist-${artist.id}`}
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              setOrigin({
+                x: rect.left,
+                y: rect.top,
+                width: rect.width,
+                height: rect.height,
+              });
+              setSelectedArtist(artist);
+            }}
+            className={clsx(
+              "bg-bleu-nuit border-2 border-cuivre text-bleu-ciel rounded-xl p-2",
+              preview ? "w-28 sm:w-40" : "min-w-36 sm:w-40"
+            )}
           >
-            {/* Affiche l'image de l'artiste (chemin nettoyé) */}
             <img
               src={`/artists/${artist.picture.split("/").pop()}`}
               alt={artist.name}
               className="w-full h-auto mb-4 rounded"
             />
             <p className="font-semibold text-center">{artist.name}</p>
-          </motion.li>
+          </motion.button>
         ))}
       </ul>
+      <AnimatePresence>
+        {selectedArtist && (
+          <ArtistCard
+            key="card"
+            artist={selectedArtist}
+            origin={origin}
+            onClose={() => setSelectedArtist(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
