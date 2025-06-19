@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'rest_framework',            # API Django REST
     'festival',                  # app principale
     'accounts',                  # gestion utilisateurs
+    "contact",                   # gestion de l'envoie des formulaires
 ]
 
 # === MIDDLEWARE ===

@@ -4,8 +4,6 @@ from django.conf.urls.static import static
 from django.urls import include, path
 from django.http import HttpResponseRedirect, JsonResponse
 
-from .views import submit_contact_form
-
 # Simple endpoint pour vérifier que le backend est bien en ligne (ping/ → status ok)
 def ping(request):
     return JsonResponse({"status": "ok"})
@@ -24,7 +22,7 @@ urlpatterns = [
     path('api/', include('festival.urls')),
 
     # Formulaire de contact (usager, bénévole, artiste, etc.)
-    path('api/contact/', submit_contact_form, name='contact-form'),
+    path('api/', include('contact.urls')),
 
     # Route de test/monitoring (GET /ping → {"status": "ok"})
     path("ping/", ping),
