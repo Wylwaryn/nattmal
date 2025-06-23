@@ -66,7 +66,7 @@ h6,
   font-family: "MedievalSharp";
 }
 
-.header-logo, .header-title, .header-burger {
+.header-logo, .header-title, .header-burger, .header-login {
   transition: all 0.3s ease-in-out;
 }
 .header.expanded {
@@ -93,6 +93,9 @@ h6,
     height: 1.3rem;
   }
 }
+.header.expanded .header-login {
+  top: 5.5rem;
+}
 .header.shrinked {
   height: 2.4rem;
 }
@@ -116,6 +119,9 @@ h6,
     width: 1rem;
     height: 1rem;
   }
+}
+.header.shrinked .header-login {
+  top: 2.6rem;
 }
 
 .nav-title {
