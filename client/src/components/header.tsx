@@ -38,7 +38,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
             src={Logo}
             alt="Logo du festival"
             className={clsx(
-              "header__logo w-auto p-2 rounded-full transition-all duration-300"
+              "header-logo w-auto p-2 rounded-full transition-all duration-300"
             )}
           />
         </button>
@@ -48,7 +48,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
       <div className="flex items-center justify-center basis-8/12 sm:basis-9/12 lg:basis-10/12 transition-all duration-300">
         <h1
           className={clsx(
-            "header__title font-title tracking-wide text-center transition-all duration-300"
+            "header-title font-title tracking-wide text-center transition-all duration-300"
           )}
         >
           Náttmál Festival – ᚾᚨᛏᛏᛘᚨᛚ
@@ -60,7 +60,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
         <button
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="Ouvrir/fermer le menu"
-          className="header__burger p-2 text-bleu-nuit hover:text-brun-chene transition-all duration-300"
+          className="header-burger p-2 text-bleu-nuit hover:text-brun-chene transition-all duration-300"
         >
           {isOpen ? (
             <svg
