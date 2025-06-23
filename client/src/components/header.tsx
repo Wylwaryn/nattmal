@@ -103,7 +103,7 @@ const Header = ({ onNavigate }: HeaderProps) => {
       />
 
       {/* Utilisateur */}
-      <div className="fixed right-2 top-[5.5rem] z-10 text-xs md:text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full">
+      <div className={clsx("header-login fixed right-2 z-10 text-xs md:text-sm font-medium text-bleu-ciel bg-brun-chene/50 px-1 font-serif rounded-full", shrinkProgress > 1 ? "expanded" : "shrinked")}>
         {!user ? (
           <>
             <button
