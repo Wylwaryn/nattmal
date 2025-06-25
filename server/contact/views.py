@@ -19,7 +19,6 @@ def submit_contact_form(request):
 
     # Construction du corps du message
     body_lines = [f"{k}: {v}" for k, v in data.items()]
-    body_lines.append(f"(Adresse de contact de l’expéditeur : {email})")
     body = "\n".join(body_lines)
 
     # Simulation d’un email
