@@ -12,7 +12,7 @@ interface Props {
 
 const SnackMenuCard = ({ snack }: Props) => {
   return (
-    <div className="flex flex-col h-96 border-2 border-cuivre rounded-lg bg-vert-sapin/20 p-4 shadow-lg w-full max-w-md">
+    <div className="flex flex-col h-104 border-2 border-cuivre rounded-lg bg-vert-sapin/20 p-4 shadow-lg w-full max-w-md">
       {/* Nom du stand */}
       <h3 className="text-2xl font-bold text-rouge-ambre mb-1">{snack.name}</h3>
 
