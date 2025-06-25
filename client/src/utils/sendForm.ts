@@ -1,6 +1,8 @@
+import { api } from "./api";
+
 export const sendForm = async (data: Record<string, string>): Promise<{ success: boolean; message: string }> => {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/submit/", {
+    const res = await fetch(api("submit/"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
