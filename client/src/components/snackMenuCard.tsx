@@ -17,12 +17,12 @@ const SnackMenuCard = ({ snack }: Props) => {
       <h3 className="text-2xl font-bold text-rouge-ambre mb-1">{snack.name}</h3>
 
       {/* Type du snack en sous-titre */}
-      <p className="text-sm text-gris-granit mb-4 italic">
+      <p className="text-sm text-gris-granit mb-2 italic">
         Type : {snack.type}
       </p>
 
       {/* Liste des plats */}
-      <div className="mb-4">
+      <div className="mb-2">
         <h4 className="text-lg font-semibold text-brun-chene mb-2">Plats</h4>
         <ul className="list-disc list-inside space-y-1">
           {snack.plats.map((plat, i) => (
