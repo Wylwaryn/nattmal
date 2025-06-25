@@ -17,13 +17,21 @@ def submit_contact_form(request):
     if form_type not in ["artiste", "partenaire", "usager", "benevole"] or not email:
         return HttpResponseBadRequest("Champs invalides")
 
-    # Pour test : afficher les données dans la console au lieu d’envoyer un mail
-    print("===== FORMULAIRE REÇU =====")
-    print(f"Type: {form_type}")
-    print(f"Email: {email}")
-    print("Contenu complet :")
-    for k, v in data.items():
-        print(f"{k}: {v}")
-    print("============================")
+    # Construction du corps du message
+    body_lines = [f"{k}: {v}" for k, v in data.items()]
+    body_lines.append(f"(Adresse de contact de l’expéditeur : {email})")
+    body = "\n".join(body_lines)
 
-    return JsonResponse({"message": "Formulaire reçu (test local sans envoi)!"})
+    # Simulation d’un email
+    simulated_email = f"""\
+===== SIMULATION ENVOI EMAIL =====
+À      : contact-festival@nattmal.fr
+De     : no-reply.contact@nattmal.fr
+Objet  : Nouveau message [{form_type}]
+
+Contenu :
+{body}
+==================================
+"""
+
+    return JsonResponse({"message": simulated_email})
